@@ -6,6 +6,11 @@
       "description": "Parametric CAD, fabrication-ready DXF/PDF packages and photoreal Blender renders for architectural signage."
     },
     {
+      "slug": "product-visualization",
+      "label": "3D Product Visualization & E-commerce Listings",
+      "description": "Photoreal product renders and listing infographics generated from one true-to-scale model, so every image and every number agrees."
+    },
+    {
       "slug": "applied-ai",
       "label": "Applied AI & Decision Science",
       "description": "Operations research, statistics and decision models applied to real business questions."
@@ -25,7 +30,7 @@
       "date": "2026-10-25",
       "status": "client review",
       "cover": "/images/projects/halo-lit-channel-letter-sign/cover.webp",
-      "coverAlt": "Night street render of a brick facade with a halo-lit sign above the entrance (lettering blurred pending client approval)",
+      "coverAlt": "Night street render of a brick facade with the halo-lit channel-letter sign above the entrance",
       "ogImage": "/images/projects/halo-lit-channel-letter-sign/og.jpg",
       "gallery": [
         {
@@ -56,7 +61,7 @@
       "sections": {
         "problem": "A street-front venue needed an exterior halo-lit sign, 2361 mm wide, with a specific lighting behaviour: the LED glow lands on the wall *behind* the letters, not on the letter faces. The client also went through a revision cycle after seeing the first render (decorative lines removed, text re-justified), so CAD, cut files and drawings had to stay in sync across versions.",
         "approach": "- Built the full 3D geometry parametrically: reverse channel letters with **100 mm** depth, **38 mm** standoff and a **50×30 mm** raceway.\n- Iterated to v2 per client feedback and re-exported cut-ready **DXF** for both versions, plus a dimensioned technical PDF.\n- Instead of a generic studio render, built a night scene from scratch in Blender (streetlight, wet pavement reflection, halo glow) and a 6-angle detail set for the presentation deck.",
-        "result": "A client-facing presentation package — not just CAD files — that lets the business see the sign installed at night before committing to fabrication, reducing the risk of a costly post-install redesign.\n\n> Client identity is withheld and lettering is blurred in these images while approval is pending."
+        "result": "A client-facing presentation package — not just CAD files — that lets the business see the sign installed at night before committing to fabrication, reducing the risk of a costly post-install redesign."
       }
     },
     {
@@ -67,7 +72,7 @@
       "date": "2026-10-28",
       "status": "client review",
       "cover": "/images/projects/lobby-3d-logo-sign-metal-finishes/cover.webp",
-      "coverAlt": "Office lobby render with wood ceiling, reception desk and a gold halo-lit logo sign (logo blurred pending client approval)",
+      "coverAlt": "Office lobby render with wood ceiling, reception desk and a gold halo-lit 3D logo sign on the concrete wall",
       "ogImage": "/images/projects/lobby-3d-logo-sign-metal-finishes/og.jpg",
       "gallery": [
         {
@@ -103,7 +108,7 @@
       "sections": {
         "problem": "A company needed its multi-part logo produced as a 3D wall sign for an office lobby — but only had a single reference render, no CAD source and no vector logo. The decision-maker also wanted to compare finishes in a realistic room, not on a blank studio wall.",
         "approach": "- Reverse-engineered the full piece geometry in FreeCAD from the reference image (1500 mm wide) and produced cut-ready DXF for every part plus a technical PDF with a standoff mounting plan (52 pins, ≥2 per piece).\n- Wrote a scripted Blender scene (run headless from a shell batch) so camera, material and room are parameters: **7 angles × 2 finishes = 14 renders** at 2000 px, gold/brass vs. brushed stainless, ~2700 K warm halo, 20 mm standoff.\n- Documented the open item (vector logo still needed from the client) instead of guessing and re-doing work later.",
-        "result": "A QA-passed fabrication package ready the moment the vector logo arrives, and a 14-image comparison set where every frame shares the same geometry and light — so the finish decision is apples-to-apples.\n\n> Client identity is withheld and the logo is blurred / cropped in these images while approval is pending."
+        "result": "A QA-passed fabrication package ready the moment the vector logo arrives, and a 14-image comparison set where every frame shares the same geometry and light — so the finish decision is apples-to-apples."
       }
     },
     {
@@ -114,13 +119,13 @@
       "date": "2026-10-25",
       "status": "client review",
       "cover": "/images/projects/hexagon-metal-logo-sign-halo-lit/cover.webp",
-      "coverAlt": "Office reception render with concrete wall, wood ceiling, desk and plants; the halo-lit logo sign is blurred pending client approval",
+      "coverAlt": "Office reception render with concrete wall, wood ceiling, desk and plants; the brushed-stainless hexagon logo sign glows with a cold-white halo",
       "ogImage": "/images/projects/hexagon-metal-logo-sign-halo-lit/og.jpg",
       "gallery": [
         {
           "src": "/images/projects/hexagon-metal-logo-sign-halo-lit/cover.webp",
-          "alt": "Wide reception render, logo blurred",
-          "caption": "Reception scene — board-formed concrete, wood ceiling, cold-white halo. Logo blurred."
+          "alt": "Wide reception render with the halo-lit hexagon logo sign",
+          "caption": "Reception scene — board-formed concrete, wood ceiling, cold-white halo behind the stainless logo."
         },
         {
           "src": "/images/projects/hexagon-metal-logo-sign-halo-lit/stroke-detail-steel.webp",
@@ -146,7 +151,7 @@
       "sections": {
         "problem": "An industrial company wanted its hexagon logo built as a metal wall sign for the reception, about **1.2 m** wide, matching a reference render it had (brushed metal, cold-white halo, concrete wall). There was no vector logo — only that image — and the client asked for a copper option alongside stainless.",
         "approach": "- Redrew the logo from the reference as a parametric model: three large block letters filling a pointed hexagon (80 mm deep channel letters) and a two-word tagline running along the lower edges (40 mm deep), all faces in one plane. Overall **1200 × 1338 × 118 mm** off the wall.\n- Halo-lit build: 3 mm brushed No.4 stainless faces, 1.2 mm stainless returns, 4.5 mm polycarbonate backs, 24 V halo LED modules (≈195 modules, ~140 W, 2 × 100 W PSUs).\n- **No raceway**: every piece mounts on its own standoffs — 37 pins, at least 2 per piece and 3 on the large letters. Delivered a cut DXF (faces, backs, drill points), a 1:1 mounting-template DXF, a dimensioned technical PDF with BOM (~32 kg), plus STEP files for the fabricator on request.\n- Rendered in a scripted Blender office scene: stainless × 3 views, copper × 2.",
-        "result": "A QA-passed v1 package (all 19 cut contours checked against the CAD perimeters, every piece with ≥2 pins) now in client review. Render checks drove real design changes: the tagline at 70 mm cap height was unreadable on a 1.3 m logo, so it went to a condensed font at 125 mm; flat-cut tagline letters blended into the wall, so they became 40 mm channel letters with their own small halo. Open items are listed rather than guessed: the client's vector logo, wall type (concrete vs. drywall backing), finish choice and halo colour temperature.\n\n> Client identity is withheld; the logo is blurred or cropped in these images while approval is pending."
+        "result": "A QA-passed v1 package (all 19 cut contours checked against the CAD perimeters, every piece with ≥2 pins) now in client review. Render checks drove real design changes: the tagline at 70 mm cap height was unreadable on a 1.3 m logo, so it went to a condensed font at 125 mm; flat-cut tagline letters blended into the wall, so they became 40 mm channel letters with their own small halo. Open items are listed rather than guessed: the client's vector logo, wall type (concrete vs. drywall backing), finish choice and halo colour temperature."
       }
     },
     {
@@ -157,13 +162,13 @@
       "date": "2026-10-25",
       "status": "renders approved · quote pending",
       "cover": "/images/projects/cafe-storefront-channel-letter-sign/cover.webp",
-      "coverAlt": "Café façade render at dusk: cream 3D letters on dark bronze raceways under a warm wall-wash light (brand name blurred)",
+      "coverAlt": "Café façade render at dusk: cream two-line 3D letters on dark bronze raceways under a warm wall-wash light",
       "ogImage": "/images/projects/cafe-storefront-channel-letter-sign/og.jpg",
       "gallery": [
         {
           "src": "/images/projects/cafe-storefront-channel-letter-sign/cover.webp",
-          "alt": "Frontal render of the two-line café sign, upper line blurred",
-          "caption": "Frontal view — cream faces, dark bronze raceways, eave wall-wash light. Brand line blurred."
+          "alt": "Frontal render of the two-line café sign",
+          "caption": "Frontal view — cream faces, dark bronze raceways, eave wall-wash light."
         },
         {
           "src": "/images/projects/cafe-storefront-channel-letter-sign/lower-line-raceway.webp",
@@ -194,7 +199,169 @@
       "sections": {
         "problem": "A café wanted its two-line name built as dimensional letters on the façade — **non-illuminated** (no light inside the letters), lit from outside by a wall-wash, with no backing panel: the letters had to sit on raceway profiles standing off the wall. The name contains a Turkish dotted capital **İ**, which generic sign templates and fonts routinely get wrong.",
         "approach": "- Generated the geometry parametrically in FreeCAD from the font outlines: 400 mm upper line, 200 mm lower line, **80 mm** letter depth, two aluminium raceways (128 / 90 mm high, 30 mm deep). Overall **1886 × 807 × 110 mm**.\n- Materials specified for fabrication: 3 mm opaque cream acrylic faces, 1.27 mm dark-bronze aluminium returns, 2 mm aluminium raceway box profile, stainless fixings.\n- Exported a **layered cut DXF** (CUT / ENGRAVE / RACEWAY, units in mm), one STEP/STL per letter, and a dimensioned technical PDF with a bill of materials (acrylic area, return-band length, estimated weight).\n- Rendered the sign in Blender with a warm eave wall-wash from five angles for approval.",
-        "result": "The client approved the renders; the fabrication files are ready and the package is waiting on a price quote. QA caught a real bug before anything left the studio: the first DXF had contour edges joined in the wrong order (zig-zag outlines, one perimeter measured 6305 mm instead of 2253 mm). The generator was fixed and v2 was verified by checking **contour area × 80 mm against the STL volume** for each letter, plus layer counts and drawing units.\n\n> Client identity is withheld; the brand line is blurred or cropped out of these images, and only the generic lower line of the DXF is shown."
+        "result": "The client approved the renders; the fabrication files are ready and the package is waiting on a price quote. QA caught a real bug before anything left the studio: the first DXF had contour edges joined in the wrong order (zig-zag outlines, one perimeter measured 6305 mm instead of 2253 mm). The generator was fixed and v2 was verified by checking **contour area × 80 mm against the STL volume** for each letter, plus layer counts and drawing units."
+      }
+    },
+    {
+      "slug": "storefront-sign-etsy-listing-gallery",
+      "title": "Storefront channel-letter sign — complete Etsy listing gallery",
+      "category": "product-visualization",
+      "summary": "A full Etsy listing gallery for a ready-made BAKERY word sign: nine photoreal scenes, color and halo variants, a size chart and a mounting template — all generated from one parametric model.",
+      "date": "2026-11-02",
+      "status": "delivered",
+      "cover": "/images/projects/storefront-sign-etsy-listing-gallery/cover.webp",
+      "coverAlt": "Blue-hour render of a brick bakery storefront with warm-white trimless channel letters spelling BAKERY above the shop window",
+      "ogImage": "/images/projects/storefront-sign-etsy-listing-gallery/og.jpg",
+      "gallery": [
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/cover.webp",
+          "alt": "Bakery storefront at blue hour, three-quarter view",
+          "caption": "Hero — blue hour, three-quarter view, lit shop interior."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/rainy-night.webp",
+          "alt": "Frontal night view of the storefront in the rain",
+          "caption": "Rainy night, frontal — wet-pavement reflections."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/golden-hour.webp",
+          "alt": "Storefront at golden hour",
+          "caption": "Golden hour — same scene, sun-lit fascia."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/from-below.webp",
+          "alt": "Letters seen from street level looking up",
+          "caption": "From below — how a passer-by sees the letters."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/profile-rain.webp",
+          "alt": "Profile view of the lit letters along a wet street",
+          "caption": "Profile — 4 in (100 mm) return depth, rain."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/trimless-edge.webp",
+          "alt": "Macro of the trimless letter edge against brick",
+          "caption": "Trimless edge macro — no plastic trim cap, routed and bonded face."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/daytime.webp",
+          "alt": "Daytime street view with the sign unlit",
+          "caption": "Daytime, unlit — face color and satin-black returns in daylight."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/halo-gold.webp",
+          "alt": "Halo-lit gold variant of the sign at night",
+          "caption": "Halo-lit variant — gold faces, light washing the wall behind."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/halo-profile.webp",
+          "alt": "Profile of the halo-lit gold letters",
+          "caption": "Halo variant in profile — standoff gap and halo spill."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/color-options-card.webp",
+          "alt": "Four-panel card: red, yellow, pink and warm-white face options",
+          "caption": "Color options card — built from four real renders, not recolored mockups."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/size-chart-card.webp",
+          "alt": "Size chart showing the word at 10, 12, 15 and 18 inch letter heights",
+          "caption": "Size chart — 10 / 12 / 15 / 18 in letter heights, widths derived from the CAD."
+        },
+        {
+          "src": "/images/projects/storefront-sign-etsy-listing-gallery/mounting-template-card.webp",
+          "alt": "Mounting template card with the letter outlines and stud points",
+          "caption": "Paper mounting template — stud positions taken from the same geometry."
+        }
+      ],
+      "tags": [
+        "FreeCAD",
+        "Parametric CAD",
+        "Blender Cycles",
+        "Kaggle GPU",
+        "Python",
+        "Pillow",
+        "Etsy listing",
+        "Channel letters"
+      ],
+      "links": [],
+      "sections": {
+        "problem": "A US Etsy sign & decor seller sells ready-made word signs (\"buy it as shown\" — no design round with the buyer) and needed a complete listing gallery for a new one: **BAKERY**, as premium front-lit channel letters. A listing like this has to answer every buyer question in pictures — how it looks at night and by day, what colors exist, how big it is, how it mounts — and the numbers on the info cards must match the product that actually gets fabricated.",
+        "approach": "- Built one **parametric FreeCAD model** from a spec: Fraunces Soft (rounded serif) letters, **18 in (457 mm)** cap height, 2768 × 481 mm overall, **4 in (100 mm)** deep, trimless construction (4.5 mm LED acrylic face routed and bonded, no plastic trim cap), satin-black aluminum returns, 12 studs on 12 mm spacers, no raceway. Contour QA, cut DXF and a technical PDF came out of the same run.\n- Rendered a from-scratch American neighborhood storefront in **Blender Cycles** on a free **Kaggle T4 GPU**: 9 scenes (blue hour, rainy night, golden hour, from below, profile in rain, trimless-edge macro, daytime unlit, halo-lit gold front and profile).\n- Rendered the 4 face colors (red, yellow, pink, warm white) as real renders of the same camera, then composed the color card from them.\n- Generated the **size chart** (10 / 12 / 15 / 18 in) and the **paper mounting template** with Python straight from the CAD geometry, so widths and stud points cannot drift from the model.",
+        "result": "A listing set of 9 scene renders and 3 info cards (color options, size chart, mounting template), plus the 4 color-variant renders behind the color card — delivered together with the cut DXF and mounting-template DXF. Because every image and every dimension comes from one model, the seller can reuse the pipeline for the next word in the series (only the text and the spec change), and the info cards are guaranteed to agree with what ships."
+      }
+    },
+    {
+      "slug": "wallpaper-true-scale-room-renders",
+      "title": "Wallpaper product line — true-scale room renders + listing infographic cards",
+      "category": "product-visualization",
+      "summary": "Room renders and a 4-card Etsy infographic set for a floral wallpaper, with the pattern projected at real-world scale so a 26.5\" roll reads true size — and roll counts computed, not guessed.",
+      "date": "2026-11-17",
+      "status": "first pattern delivered",
+      "cover": "/images/projects/wallpaper-true-scale-room-renders/cover.webp",
+      "coverAlt": "Living-room render with blue delphinium floral wallpaper behind a dark leather sofa, side table and potted plant",
+      "ogImage": "/images/projects/wallpaper-true-scale-room-renders/og.jpg",
+      "gallery": [
+        {
+          "src": "/images/projects/wallpaper-true-scale-room-renders/cover.webp",
+          "alt": "Living room with the blue delphinium wallpaper",
+          "caption": "Living room — pattern at true scale behind a full-size sofa."
+        },
+        {
+          "src": "/images/projects/wallpaper-true-scale-room-renders/room-bedroom.webp",
+          "alt": "Bedroom with the floral wallpaper behind the bed",
+          "caption": "Bedroom — same world-scale projection, different room."
+        },
+        {
+          "src": "/images/projects/wallpaper-true-scale-room-renders/room-dining.webp",
+          "alt": "Dining room with the floral wallpaper",
+          "caption": "Dining room."
+        },
+        {
+          "src": "/images/projects/wallpaper-true-scale-room-renders/product-roll.webp",
+          "alt": "Unrolled wallpaper roll on a wooden floor",
+          "caption": "Product roll — the printed 26.5\" roll itself."
+        },
+        {
+          "src": "/images/projects/wallpaper-true-scale-room-renders/measure-wall.webp",
+          "alt": "Empty room with a papered 11 by 8 ft wall and a door",
+          "caption": "Measurement scene — 132 × 96 in wall; seams and door positions exported for the measuring card."
+        },
+        {
+          "src": "/images/projects/wallpaper-true-scale-room-renders/card-mural-measure.webp",
+          "alt": "Mural example card showing a 132 inch wall split into five 26.5 inch rolls",
+          "caption": "\"Mural example\" card — wall, door and five rolls drawn to one scale."
+        },
+        {
+          "src": "/images/projects/wallpaper-true-scale-room-renders/card-order-manual.webp",
+          "alt": "Order manual card with roll-size and roll-quantity tables",
+          "caption": "Order manual — roll height and roll count tables computed from the 26.5\" roll width."
+        },
+        {
+          "src": "/images/projects/wallpaper-true-scale-room-renders/card-material.webp",
+          "alt": "Material card with canvas, smooth and fabric finishes",
+          "caption": "Material card — three finishes, each side panel printed at one roll width."
+        },
+        {
+          "src": "/images/projects/wallpaper-true-scale-room-renders/card-pattern-rooms.webp",
+          "alt": "Pattern card with a full-height strip and three room renders",
+          "caption": "Pattern & rooms card."
+        }
+      ],
+      "tags": [
+        "Blender Cycles",
+        "Kaggle GPU",
+        "Python",
+        "Pillow",
+        "World-space texturing",
+        "Infographics",
+        "Etsy listing"
+      ],
+      "links": [],
+      "sections": {
+        "problem": "A US Etsy sign & decor seller was launching a wallpaper line and needed, for every pattern, room renders plus four listing infographics (how to measure, order manual, material details, pattern in rooms). The usual mockup shortcut — stretching the pattern over a wall photo — makes flowers look twice or half their real size, so buyers are surprised when the roll arrives; and hand-made order tables tend to contradict the roll width.",
+        "approach": "- Projected the seamless tile in **world space, not UV**: one pattern repeat is a fixed real-world length on every wall, so the motif is the same physical size in the living room, bedroom, dining room, on the product roll and on the measurement wall — a 26.5\" roll reads as 26.5\".\n- Scripted the scenes in **Blender Cycles** and rendered them headless on a free **Kaggle GPU**; the measurement render also exports its wall corners, roll seams and door position (`measure_proj.json`) so the measuring card overlays the render exactly.\n- Generated the four 3000 × 3000 cards with **Python/Pillow** from one spec: the roll-count table is computed (*N* rolls cover up to ⌊*N* × 26.5⌋ in of wall width), roll length comes from a wall-height table, and the worked example on the card is calculated, not typed.\n- Re-running the script for the next pattern only needs a new tile and its repeat size.",
+        "result": "A complete listing set for the first pattern — 4 room renders, a product-roll shot, material swatches and 4 infographic cards — where the pattern scale, the roll widths and the order tables all agree. The same pipeline is set up to batch the rest of the catalog: drop in a tile, set the repeat, render, generate cards."
       }
     },
     {
