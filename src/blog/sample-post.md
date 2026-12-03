@@ -1,6 +1,8 @@
 ---
 title: "Understanding Streams in Programming"
 uploadDate: "11-10-2024"
+category: "learning-notes"
+tags: ["Java", "Streams"]
 ---
 
 # Understanding Streams in Programming

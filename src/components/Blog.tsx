@@ -1,10 +1,11 @@
 // src/components/Blog.tsx
 import React, { useEffect, useState, useMemo } from 'react';
 import { Box, Typography, Link as MuiLink, Card, CardContent, Chip } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import frontMatter from 'front-matter';
 import { useTheme } from '@mui/material/styles';
 import Seo from './Seo';
+import { BLOG_CATEGORIES, categoryLabel, normalizeTags, PostMeta } from '../blog/categories';
 
 declare const require: {
   context(
@@ -18,63 +19,89 @@ declare const require: {
 };
 
 const markdownFiles = require.context('../blog', false, /\.md$/);
+const SLUGS: string[] = markdownFiles.keys().map((fileName: string) => fileName.replace('./', '').replace('.md', ''));
 
-interface Post {
+interface PostInfo {
   slug: string;
   title: string;
-}
-
-interface Metadata {
-  [key: string]: {
-    uploadDate: string;
-    title?: string;
-  };
+  uploadDate: string;
+  category?: string;
+  tags: string[];
+  summary?: string;
 }
 
 const Blog: React.FC = () => {
   const theme = useTheme();
-
-  const posts: Post[] = markdownFiles.keys().map((fileName: string) => {
-    const slug = fileName.replace('./', '').replace('.md', '');
-    return { slug, title: slug.replace(/-/g, ' ') };
-  });
-
-  const [metadata, setMetadata] = useState<Metadata>({});
+  const [searchParams, setSearchParams] = useSearchParams();
+  const active = searchParams.get('category') || 'all';
+  const [metadata, setMetadata] = useState<Record<string, PostInfo>>({});
 
   useEffect(() => {
-    posts.forEach((post: Post) => {
-      import(`../blog/${post.slug}.md`)
-        .then((res) => {
-          fetch(res.default)
-            .then((response) => response.text())
-            .then((text) => {
-              const { attributes } = frontMatter<{ uploadDate: string; title?: string }>(text);
-              setMetadata((prev) => ({
-                ...prev,
-                [post.slug]: {
-                  uploadDate: attributes.uploadDate,
-                  title: attributes.title || post.title,
-                },
-              }));
-            });
-        });
+    SLUGS.forEach((slug) => {
+      import(`../blog/${slug}.md`).then((res) => {
+        fetch(res.default)
+          .then((response) => response.text())
+          .then((text) => {
+            const { attributes } = frontMatter<PostMeta>(text);
+            setMetadata((prev) => ({
+              ...prev,
+              [slug]: {
+                slug,
+                title: attributes.title || slug.replace(/[-_]/g, ' '),
+                uploadDate: attributes.uploadDate || '',
+                category: attributes.category,
+                tags: normalizeTags(attributes.tags),
+                summary: attributes.summary,
+              },
+            }));
+          });
+      });
     });
   }, []);
 
   const sortedPosts = useMemo(() => {
-    return [...posts].sort((a, b) => {
-      const dateA = metadata[a.slug]?.uploadDate ? new Date(metadata[a.slug].uploadDate).getTime() : 0;
-      const dateB = metadata[b.slug]?.uploadDate ? new Date(metadata[b.slug].uploadDate).getTime() : 0;
+    const all: PostInfo[] = SLUGS.map((slug) => metadata[slug] || { slug, title: slug.replace(/[-_]/g, ' '), uploadDate: '', tags: [] });
+    return all.sort((a, b) => {
+      const dateA = a.uploadDate ? new Date(a.uploadDate).getTime() : 0;
+      const dateB = b.uploadDate ? new Date(b.uploadDate).getTime() : 0;
       return dateB - dateA;
     });
-  }, [posts, metadata]);
+  }, [metadata]);
+
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {};
+    sortedPosts.forEach((p) => {
+      if (p.category) c[p.category] = (c[p.category] || 0) + 1;
+    });
+    return c;
+  }, [sortedPosts]);
+
+  const visible = active === 'all' ? sortedPosts : sortedPosts.filter((p) => p.category === active);
+  const activeCat = BLOG_CATEGORIES.find((c) => c.key === active);
+
+  const setCategory = (key: string) => {
+    if (key === 'all') setSearchParams({});
+    else setSearchParams({ category: key });
+  };
+
+  const filterChipSx = (selected: boolean) => ({
+    fontFamily: 'monospace',
+    fontSize: '0.75rem',
+    fontWeight: selected ? 700 : 500,
+    cursor: 'pointer',
+    backgroundColor: selected
+      ? theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.16)' : 'rgba(0, 123, 255, 0.10)'
+      : 'transparent',
+    color: selected ? theme.palette.primary.main : theme.palette.text.secondary,
+    border: `1px solid ${selected ? theme.palette.primary.main : theme.palette.divider}`,
+  });
 
   return (
     <Box sx={{ width: '100%', py: theme.spacing(4) }}>
-      <Seo title="Writing — Yiğit Çelik" description="Postmortems and notes on backend architecture, local LLMs and systems engineering." path="/blog" />
-      <Box sx={{ mb: theme.spacing(4) }}>
+      <Seo title="Writing — Yiğit Çelik" description="Engineering case studies, learning notes with simulations, and 3D & CAD work — every number from a run I executed." path="/blog" />
+      <Box sx={{ mb: theme.spacing(3) }}>
         <Chip
-          label="ENGINEERING LOGS & POSTMORTEMS"
+          label="ENGINEERING LOGS & LEARNING NOTES"
           size="small"
           sx={{
             fontFamily: 'monospace',
@@ -86,19 +113,46 @@ const Blog: React.FC = () => {
             mb: 1.5,
           }}
         />
-        <Typography
-          variant="h4"
-          sx={{ fontWeight: 700, color: theme.palette.text.primary, mb: 1 }}
-        >
+        <Typography variant="h4" sx={{ fontWeight: 700, color: theme.palette.text.primary, mb: 1 }}>
           Writing & Case Studies
         </Typography>
         <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
-          Documented architectural decisions, production postmortems, and system design notes.
+          Make it, measure it, write it down: case studies, learning notes with simulations, and 3D & CAD work.
         </Typography>
       </Box>
 
+      <Box role="toolbar" aria-label="Filter posts by category" sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 1.5 }}>
+        <Chip
+          label={`All (${sortedPosts.length})`}
+          size="small"
+          clickable
+          onClick={() => setCategory('all')}
+          aria-pressed={active === 'all'}
+          sx={filterChipSx(active === 'all')}
+        />
+        {BLOG_CATEGORIES.map((c) => (
+          <Chip
+            key={c.key}
+            label={`${c.label} (${counts[c.key] || 0})`}
+            size="small"
+            clickable
+            onClick={() => setCategory(c.key)}
+            aria-pressed={active === c.key}
+            sx={filterChipSx(active === c.key)}
+          />
+        ))}
+      </Box>
+      <Typography variant="caption" component="p" sx={{ color: theme.palette.text.secondary, mb: theme.spacing(3), minHeight: '1.5em' }}>
+        {activeCat ? activeCat.description : '\u00a0'}
+      </Typography>
+
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: theme.spacing(2) }}>
-        {sortedPosts.map((post) => (
+        {visible.length === 0 && (
+          <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
+            No posts in this category yet.
+          </Typography>
+        )}
+        {visible.map((post) => (
           <Card
             key={post.slug}
             elevation={0}
@@ -127,12 +181,12 @@ const Blog: React.FC = () => {
                     '&:hover': { color: theme.palette.primary.main },
                   }}
                 >
-                  {metadata[post.slug]?.title || post.title}
+                  {post.title}
                 </MuiLink>
 
-                {metadata[post.slug]?.uploadDate && (
+                {post.uploadDate && (
                   <Chip
-                    label={new Date(metadata[post.slug].uploadDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    label={new Date(post.uploadDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                     size="small"
                     sx={{
                       fontFamily: 'monospace',
@@ -144,6 +198,39 @@ const Blog: React.FC = () => {
                   />
                 )}
               </Box>
+              {post.summary && (
+                <Typography variant="body2" sx={{ color: theme.palette.text.secondary, mt: 1, lineHeight: 1.6 }}>
+                  {post.summary}
+                </Typography>
+              )}
+              {(post.category || post.tags.length > 0) && (
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mt: 1.25 }}>
+                  {post.category && categoryLabel(post.category) && (
+                    <Chip
+                      label={categoryLabel(post.category)}
+                      size="small"
+                      clickable
+                      onClick={() => setCategory(post.category as string)}
+                      sx={{
+                        fontFamily: 'monospace',
+                        fontSize: '0.68rem',
+                        height: 22,
+                        color: theme.palette.primary.main,
+                        backgroundColor: theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.10)' : 'rgba(0, 123, 255, 0.06)',
+                      }}
+                    />
+                  )}
+                  {post.tags.map((t) => (
+                    <Chip
+                      key={t}
+                      label={t}
+                      size="small"
+                      variant="outlined"
+                      sx={{ fontSize: '0.68rem', height: 22, color: theme.palette.text.secondary, borderColor: theme.palette.divider }}
+                    />
+                  ))}
+                </Box>
+              )}
             </CardContent>
           </Card>
         ))}
