@@ -1,0 +1,159 @@
+{
+  "updated": "2026-12-03",
+  "statuses": {
+    "exploring": "Thinking it through, reading, sketching. May never happen.",
+    "building": "Actively being made.",
+    "shipped": "Done and published; follow the link."
+  },
+  "groups": [
+    {
+      "slug": "products",
+      "title": "Products",
+      "description": "Small tools that grow out of the client work.",
+      "items": [
+        {
+          "title": "Nesting / cutting-stock tool for sign shops",
+          "why": "Sign shops cut letters out of expensive acrylic and aluminium sheets; packing parts tighter is saved material on every job.",
+          "status": "exploring"
+        },
+        {
+          "title": "DXF sign template packs",
+          "why": "Cut-ready, tested letter and logo templates a shop can download and use instead of redrawing the same shapes.",
+          "status": "exploring"
+        },
+        {
+          "title": "CAD as an API / MCP endpoint",
+          "why": "Expose the parametric sign pipeline (spec in → geometry, drawing, DXF out) so other software and AI agents can call it directly.",
+          "status": "exploring"
+        },
+        {
+          "title": "Job queue → agent task queue (open source)",
+          "why": "Extend my PostgreSQL-backed job queue into a queue for AI agent tasks: retries, budgets and an audit trail without extra infrastructure.",
+          "status": "exploring",
+          "link": { "label": "Job Queue", "url": "/projects/job-queue" }
+        }
+      ]
+    },
+    {
+      "slug": "engineering",
+      "title": "Engineering studies & demos queue",
+      "description": "Small, measured studies. Each one answers a single question with numbers and states its limits.",
+      "items": [
+        {
+          "title": "Cutting stock: nesting channel-letter DXFs onto sheets",
+          "why": "A simple heuristic vs. OR-Tools on real sign geometry, measured as % material saved.",
+          "status": "building"
+        },
+        {
+          "title": "Choosing a freelance niche with TOPSIS",
+          "why": "MCDM on my own market data, plus how much the ranking moves when the weights change.",
+          "status": "building"
+        },
+        {
+          "title": "MCDM toolkit: AHP + TOPSIS vendor selection",
+          "why": "Make a multi-criteria decision reproducible, with a consistency check and sensitivity analysis.",
+          "status": "shipped",
+          "link": { "label": "Project", "url": "/projects/vendor-selection-mcdm" }
+        },
+        {
+          "title": "Vehicle routing (CVRP) for field service",
+          "why": "Route technicians with capacity limits and compare against a naive baseline.",
+          "status": "shipped",
+          "link": { "label": "Project", "url": "/projects/field-service-route-optimizer" }
+        },
+        {
+          "title": "Intermittent demand forecasting audit",
+          "why": "Forecasting spare parts that sell twice a year, where most standard accuracy metrics mislead.",
+          "status": "shipped",
+          "link": { "label": "Write-up", "url": "/blog/forecasting-a-part-that-moves-twice-a-year" }
+        },
+        {
+          "title": "Lead-finding agent case study",
+          "why": "OpenStreetMap + website reading + scoring + a personalised email draft, judged by how many leads were actually useful.",
+          "status": "exploring"
+        },
+        {
+          "title": "Evaluation harness for an LLM application",
+          "why": "A real labelled dataset, an LLM judge calibrated against human labels, and a regression gate in CI.",
+          "status": "exploring"
+        },
+        {
+          "title": "Measured RAG: a retrieval ablation",
+          "why": "BM25 vs. dense vs. hybrid vs. reranker on one corpus, with recall@k, faithfulness, cost and latency side by side.",
+          "status": "exploring"
+        },
+        {
+          "title": "CPU quantization benchmark",
+          "why": "A small model at F16 / Q8 / Q5 / Q4 on x86 vs. ARM: tokens/s, RAM and how much accuracy each step costs.",
+          "status": "exploring"
+        }
+      ],
+      "backlog": {
+        "title": "Longer list (AI / ML engineering portfolio map)",
+        "items": [
+          "Production-grade eval harness for an LLM app",
+          "Measured RAG: retrieval ablation report",
+          "Tool-using agent with a sandbox and a budget",
+          "Local inference optimisation (CPU quantization benchmark)",
+          "LoRA / QLoRA fine-tune vs. prompting, honestly benchmarked",
+          "LLM serving on a small VPS with observability",
+          "ML experiment tracking + model registry (classic MLOps)",
+          "Data engineering pipeline with data-quality gates",
+          "Computer vision: a measured image-rectification pipeline",
+          "Speech: Turkish ASR evaluation + diarization",
+          "Small-scale training: a scaling / ablation study",
+          "Recommender systems: honest offline evaluation and leakage hunting"
+        ]
+      }
+    },
+    {
+      "slug": "research",
+      "title": "Research directions",
+      "description": "Where I expect to spend the Lisbon semester (from February 2027).",
+      "items": [
+        {
+          "title": "ML pipelines",
+          "why": "End-to-end: framing, baseline, metric, deployment and monitoring, not just the model.",
+          "status": "exploring"
+        },
+        {
+          "title": "Operations research",
+          "why": "Cutting stock, routing and scheduling applied to small manufacturers and workshops.",
+          "status": "exploring"
+        },
+        {
+          "title": "MCDM",
+          "why": "Multi-criteria decisions where the weights are argued for, tested for sensitivity, and possibly exposed as a tool that software can call.",
+          "status": "exploring"
+        },
+        {
+          "title": "Gamification",
+          "why": "Whether game mechanics measurably change behaviour, and how to design studies that can tell.",
+          "status": "exploring"
+        }
+      ]
+    },
+    {
+      "slug": "business",
+      "title": "Business-model notes",
+      "description": "How the work could compound over time. Notes, not a plan.",
+      "items": [
+        {
+          "title": "1. Productized services",
+          "why": "Fixed-scope, fixed-deliverable visualization and CAD packages. Repeatable, and every job improves the pipeline.",
+          "status": "building"
+        },
+        {
+          "title": "2. Semi-passive digital products",
+          "why": "Package what keeps repeating across jobs (templates, DXF packs, small tools) so it can be sold without custom work each time.",
+          "status": "exploring"
+        },
+        {
+          "title": "3. API",
+          "why": "Once the pipeline is stable, offer it as an endpoint that shops, other developers and agents can call.",
+          "status": "exploring"
+        }
+      ]
+    }
+  ]
+}

@@ -125,6 +125,20 @@ for (const p of projects) {
 render({ route: '/blog', title: 'Writing — Yiğit Çelik', description: 'Postmortems and notes on backend architecture, local LLMs and systems engineering.' });
 add('/blog');
 
+render({
+  route: '/now',
+  title: 'Now — Yiğit Çelik',
+  description: 'What Yiğit Çelik is working on right now: 3D sign & product visualization, one shipped artifact a week, operations research and ML engineering.',
+});
+add('/now', JSON.parse(fs.readFileSync(path.join(root, 'src/data/now.json'), 'utf8')).updated);
+
+render({
+  route: '/ideas',
+  title: 'Ideas & directions — Yiğit Çelik',
+  description: 'Product ideas, engineering studies, research directions and business-model notes Yiğit Çelik is exploring — with an honest status for each.',
+});
+add('/ideas', JSON.parse(fs.readFileSync(path.join(root, 'src/data/ideas.json'), 'utf8')).updated);
+
 const blogDir = path.join(root, 'src/blog');
 for (const f of fs.readdirSync(blogDir).filter((x) => x.endsWith('.md'))) {
   const slug = f.replace(/\.md$/, '');
