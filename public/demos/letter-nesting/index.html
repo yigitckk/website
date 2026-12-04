@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nesting real letter faces onto stock sheets</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --acc:#0b72d9; --panel:#f8fafc; --sheet:#f1f5f9; --sheetline:#94a3b8; --box:#cbd5e1; --bad:#dc2626; }
+  :root.dark { --bg:#12151c; --fg:#e5e7eb; --muted:#9ca3af; --line:#2a2f3a; --acc:#38bdf8; --panel:#171b24; --sheet:#1b202b; --sheetline:#475569; --box:#475569; --bad:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:14px; font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  h1 { font-size:15px; margin:0 0 8px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+  .ctl { flex:1 1 170px; }
+  label { display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-bottom:3px; }
+  label b { color:var(--fg); font-variant-numeric:tabular-nums; }
+  select, input[type=range] { width:100%; }
+  select { font:inherit; font-size:13px; padding:4px; border-radius:6px; border:1px solid var(--line); background:var(--panel); color:var(--fg); }
+  input[type=range] { accent-color:var(--acc); }
+  .seg { display:flex; flex-wrap:wrap; gap:4px; margin-top:10px; }
+  .seg button { font:inherit; font-size:12.5px; padding:5px 10px; border-radius:6px; border:1px solid var(--line); background:var(--panel); color:var(--fg); cursor:pointer; }
+  .seg button.on { border-color:var(--acc); box-shadow:inset 0 0 0 1px var(--acc); font-weight:600; }
+  .seg button.run { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .stat .k { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .stat .v { font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; margin-top:10px; }
+  .note { font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .msg { font-size:12.5px; color:var(--muted); min-height:1.2em; margin-top:6px; }
+  .msg.err { color:var(--bad); }
+  table { border-collapse:collapse; width:100%; font-size:12px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:right; padding:3px 6px; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+  canvas { width:100%; display:block; }
+  @media (max-width:560px){ .stats{grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+<h1>Nest real channel-letter faces onto stock sheets</h1>
+<div class="row">
+  <div class="ctl"><label>Parts</label><select id="set"></select></div>
+  <div class="ctl"><label>Sheet (mm)</label><select id="sheet">
+    <option value="2440x1220">2440 × 1220 (8 × 4 ft)</option>
+    <option value="3050x1500">3050 × 1500</option>
+    <option value="3050x2030">3050 × 2030</option>
+  </select></div>
+  <div class="ctl"><label>Gap (kerf + safety) <b id="spV"></b></label><input id="sp" type="range" min="2" max="15" step="1" value="5"></div>
+  <div class="ctl"><label>Grid cell (bottom-left only)</label><select id="cell">
+    <option value="5">5 mm (fast)</option><option value="2.5">2.5 mm (as in benchmark, slower)</option></select></div>
+</div>
+<div class="seg" id="algos">
+  <button data-a="shelf">Shelf rows (by hand)</button>
+  <button data-a="raster_bl" class="on">Bottom-left, true shape</button>
+  <button data-a="cpsat_bbox">CP-SAT on rectangles (precomputed)</button>
+  <button data-a="sparrow_trueshape">sparrow true shape (precomputed)</button>
+  <button class="run" id="run">▶ Nest</button>
+</div>
+<div class="stats">
+  <div class="stat"><div class="k">Sheets</div><div class="v" id="sSheets">–</div></div>
+  <div class="stat"><div class="k">Parts / full sheets</div><div class="v" id="sUs">–</div></div>
+  <div class="stat"><div class="k">Parts / used length</div><div class="v" id="sUc">–</div></div>
+  <div class="stat"><div class="k">Placed · time</div><div class="v" id="sT">–</div></div>
+</div>
+<div class="msg" id="msg"></div>
+<div class="panel"><canvas id="cv" height="300" role="img" aria-label="Sheets with nested letter parts"></canvas>
+  <div class="note">Grey dashed boxes are the bounding rectangles a rectangle packer works with. “Used length”: on every sheet, cut straight across after the right-most part (+5 mm edge) and keep the rest as offcut. The in-browser bottom-left grid is conservative (a cell counts as taken if the part, grown by half the gap, might touch it), so real gaps are never smaller than the slider value; the Python version also re-checks every layout with exact polygons.</div>
+</div>
+<div class="panel" id="benchP"><b style="font-size:12.5px">Python benchmark, same 109 faces, 5 mm gap (exact polygon check on every layout)</b>
+  <table id="bench"></table>
+  <div class="note" id="benchNote"></div>
+</div>
+<script>
+(function(){
+  const qs = new URLSearchParams(location.search);
+  const th = qs.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (th === 'dark') document.documentElement.classList.add('dark');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const $ = id => document.getElementById(id);
+  const MARGIN = 5;
+  const COLORS = { shelf:'#9ca3af', raster_bl:'#f59e0b', cpsat_bbox:'#2563eb', sparrow_trueshape:'#059669' };
+  const LABEL = { shelf:'Shelf rows', maxrects:'MaxRects (bbox)', raster_bl:'Bottom-left, true shape', cpsat_bbox:'CP-SAT (bbox)', sparrow_trueshape:'sparrow (true shape)' };
+  let DATA, algo = 'raster_bl', job = null, runId = 0;
+
+  // ---------- geometry ----------
+  const gcache = new Map();
+  function geom(p, rot){
+    const key = p.id + '|' + rot;
+    if (gcache.has(key)) return gcache.get(key);
+    const rings = [p.o, ...p.h].map(f => { const r = [];
+      for (let i = 0; i < f.length; i += 2) { const x = f[i], y = f[i+1];
+        r.push(rot === 0 ? [x, y] : rot === 90 ? [-y, x] : rot === 180 ? [-x, -y] : [y, -x]); }
+      return r; });
+    let mx = Infinity, my = Infinity, Mx = -Infinity, My = -Infinity;
+    for (const [x, y] of rings[0]) { mx = Math.min(mx, x); my = Math.min(my, y); Mx = Math.max(Mx, x); My = Math.max(My, y); }
+    for (const r of rings) for (const v of r) { v[0] -= mx; v[1] -= my; }
+    const g = { rings, w: Mx - mx, h: My - my };
+    gcache.set(key, g); return g;
+  }
+
+  // ---------- shelf (same rule as nesting/rects.py) ----------
+  function shelfPass(parts, W, H, s, acrossShort){
+    const UW = W - 2*MARGIN + s, UH = H - 2*MARGIN + s;
+    const U = acrossShort ? UH : UW, V = acrossShort ? UW : UH;
+    const items = [];
+    for (const p of parts) {
+      const pref = acrossShort ? 90 : 0; let pick = null;
+      for (const rot of [pref, 90 - pref]) { const g = geom(p, rot);
+        const du = acrossShort ? g.h : g.w, dv = acrossShort ? g.w : g.h;
+        pick = { p, rot, du: du + s, dv: dv + s };
+        if (du + s <= U && dv + s <= V) break; }
+      if (pick.du > U || pick.dv > V) return null;
+      items.push(pick);
+    }
+    items.sort((a, b) => (b.dv - a.dv) || (b.du - a.du));
+    const out = []; let sheet = 0, u = 0, v = 0, row = 0;
+    for (const it of items) {
+      if (u + it.du > U) { u = 0; v += row; row = 0; }
+      if (v + it.dv > V) { sheet++; u = 0; v = 0; row = 0; }
+      const x = acrossShort ? v : u, y = acrossShort ? u : v;
+      out.push({ p: it.p, sheet, rot: it.rot, x: MARGIN + x, y: MARGIN + y });
+      u += it.du; row = Math.max(row, it.dv);
+    }
+    return out;
+  }
+  function* shelf(parts, W, H, s){
+    let best = null;
+    for (const across of [false, true]) { const out = shelfPass(parts, W, H, s, across); if (!out) continue;
+      const m = metrics(out, W, H);
+      if (!best || m.sheets < best.m.sheets || (m.sheets === best.m.sheets && m.consumed < best.m.consumed)) best = { out, m }; }
+    if (!best) throw new Error('a part does not fit this sheet');
+    const placed = [];
+    for (const pl of best.out) { placed.push(pl); yield placed; }
+  }
+
+  // ---------- raster bottom-left (same rule as nesting/raster.py) ----------
+  const mcanvas = document.createElement('canvas');
+  function mask(g, grow, c){
+    const nx = Math.ceil((g.w + 2*grow) / c), ny = Math.ceil((g.h + 2*grow) / c);
+    mcanvas.width = nx; mcanvas.height = ny;
+    const ctx = mcanvas.getContext('2d', { willReadFrequently: true });
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, nx, ny);
+    ctx.setTransform(1/c, 0, 0, 1/c, grow/c, grow/c);
+    ctx.beginPath();
+    for (const r of g.rings) { ctx.moveTo(r[0][0], r[0][1]); for (let i = 1; i < r.length; i++) ctx.lineTo(r[i][0], r[i][1]); ctx.closePath(); }
+    ctx.fillStyle = '#000'; ctx.fill('evenodd');
+    ctx.lineWidth = 2*grow + 1.42*c; ctx.lineJoin = 'round'; ctx.strokeStyle = '#000'; ctx.stroke();
+    const d = ctx.getImageData(0, 0, nx, ny).data;
+    const rows = [];
+    for (let j = 0; j < ny; j++) { const sp = []; let a = -1;
+      for (let i = 0; i <= nx; i++) { const on = i < nx && d[(j*nx + i)*4 + 3] > 0;
+        if (on && a < 0) a = i; if (!on && a >= 0) { sp.push(a, i); a = -1; } }
+      rows.push(sp); }
+    const order = []; const mid = ny >> 1;   // test middle rows first: fail fast
+    for (let k = 0; k < ny; k++) { const r = k % 2 ? mid + ((k + 1) >> 1) : mid - (k >> 1); if (r >= 0 && r < ny) order.push(r); }
+    for (let r = 0; r < ny; r++) if (!order.includes(r)) order.push(r);
+    return { nx, ny, rows, order };
+  }
+  function* rasterBL(parts, W, H, s, c){
+    const grow = s / 2;
+    const GW = Math.floor((W - 2*MARGIN + 2*grow) / c), GH = Math.floor((H - 2*MARGIN + 2*grow) / c), GW1 = GW + 1;
+    const order = parts.slice().sort((a, b) => { const ga = geom(a, 0), gb = geom(b, 0); return gb.w*gb.h - ga.w*ga.h; });
+    const sheets = []; const placed = [];
+    const newSheet = () => ({ occ: new Uint8Array(GW*GH), P: new Int32Array(GH*GW1) });
+    const refresh = (sh, y0, y1) => { for (let y = y0; y < y1; y++) { let acc = 0; const o = y*GW, po = y*GW1; sh.P[po] = 0;
+      for (let x = 0; x < GW; x++) { acc += sh.occ[o + x]; sh.P[po + x + 1] = acc; } } };
+    for (const p of order) {
+      const ms = [0, 90, 180, 270].map(rot => ({ rot, M: mask(geom(p, rot), grow, c) }));
+      let done = false;
+      for (let si = 0; si <= sheets.length && !done; si++) {
+        if (si === sheets.length) sheets.push(newSheet());
+        const sh = sheets[si]; let best = null;
+        for (const { rot, M } of ms) {
+          if (M.nx > GW || M.ny > GH) continue;
+          const xmax = best ? Math.min(best.x, GW - M.nx) : GW - M.nx;
+          let found = null;
+          for (let x = 0; x <= xmax && !found; x++) {
+            for (let y = 0; y <= GH - M.ny; y++) {
+              let ok = true;
+              for (let k = 0; k < M.order.length && ok; k++) { const r = M.order[k], sp = M.rows[r], base = (y + r)*GW1 + x;
+                for (let t = 0; t < sp.length; t += 2) if (sh.P[base + sp[t+1]] - sh.P[base + sp[t]] > 0) { ok = false; break; } }
+              if (ok) { found = { x, y }; break; }
+            }
+          }
+          if (found && (!best || found.x < best.x || (found.x === best.x && found.y < best.y))) best = { ...found, rot, M };
+        }
+        if (best) {
+          const { x, y, M } = best;
+          for (let r = 0; r < M.ny; r++) { const sp = M.rows[r], o = (y + r)*GW + x;
+            for (let t = 0; t < sp.length; t += 2) for (let i = sp[t]; i < sp[t+1]; i++) sh.occ[o + i] = 1; }
+          refresh(sh, y, y + M.ny);
+          const ox = MARGIN - grow, oy = MARGIN - grow;
+          placed.push({ p, sheet: si, rot: best.rot, x: ox + x*c + grow, y: oy + y*c + grow });
+          done = true;
+        }
+      }
+      if (!done) throw new Error('part ' + p.id + ' does not fit this sheet');
+      yield placed;
+    }
+  }
+
+  // ---------- precomputed ----------
+  function* precomputed(key, a){
+    const pre = DATA.precomputed[key]; const byId = new Map(DATA.parts.map(p => [p.id, p]));
+    const placed = [];
+    for (const [id, sheet, rot, x, y] of pre.layouts[a]) { placed.push({ p: byId.get(id), sheet, rot, x, y }); yield placed; }
+  }
+
+  // ---------- metrics + drawing ----------
+  function metrics(pl, W, H){
+    const n = pl.length ? 1 + Math.max(...pl.map(q => q.sheet)) : 0;
+    const right = new Array(n).fill(0); let area = 0;
+    for (const q of pl) { const g = geom(q.p, q.rot); right[q.sheet] = Math.max(right[q.sheet], q.x + g.w); area += q.p.a; }
+    const consumed = right.reduce((s, r) => s + Math.min(W, r + MARGIN), 0);
+    return { sheets: n, us: n ? 100*area/(n*W*H) : 0, uc: consumed ? 100*area/(consumed*H) : 0, consumed };
+  }
+  const cv = $('cv');
+  function draw(pl, W, H, a, nSheetsHint){
+    const n = Math.max(1, nSheetsHint || 0, pl.length ? 1 + Math.max(...pl.map(q => q.sheet)) : 1);
+    const dpr = window.devicePixelRatio || 1, cw = cv.clientWidth || 600, gap = 10;
+    const cols = cw > 520 ? 2 : 1;
+    const sc = (cw - 8 - (cols - 1)*gap) / (cols*W), sw = W*sc, sh = H*sc;
+    const ch = Math.ceil(Math.ceil(n / cols)*(sh + gap));
+    cv.width = Math.round(cw*dpr); cv.height = Math.round(ch*dpr); cv.style.height = ch + 'px';
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cw, ch);
+    const org = s => [4 + (s % cols)*(sw + gap), Math.floor(s / cols)*(sh + gap)];
+    for (let s = 0; s < n; s++) { const [left, top] = org(s);
+      ctx.fillStyle = css('--sheet'); ctx.strokeStyle = css('--sheetline'); ctx.lineWidth = 1;
+      ctx.fillRect(left, top, sw, sh); ctx.strokeRect(left + .5, top + .5, sw - 1, sh - 1); }
+    const bbox = a === 'shelf' || a === 'cpsat_bbox';
+    for (const q of pl) { const g = geom(q.p, q.rot), [left, top] = org(q.sheet);
+      const X = x => left + (q.x + x)*sc, Y = y => top + sh - (q.y + y)*sc;
+      if (bbox) { ctx.setLineDash([3, 3]); ctx.strokeStyle = css('--box'); ctx.lineWidth = .8; ctx.strokeRect(X(0), Y(g.h), g.w*sc, g.h*sc); ctx.setLineDash([]); }
+      ctx.beginPath();
+      for (const r of g.rings) { ctx.moveTo(X(r[0][0]), Y(r[0][1])); for (let i = 1; i < r.length; i++) ctx.lineTo(X(r[i][0]), Y(r[i][1])); ctx.closePath(); }
+      ctx.fillStyle = COLORS[a]; ctx.globalAlpha = .85; ctx.fill('evenodd'); ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(31,41,55,.7)'; ctx.lineWidth = .5; ctx.stroke(); }
+  }
+  function show(pl, W, H, a, t, total){
+    const m = metrics(pl, W, H);
+    $('sSheets').textContent = m.sheets;
+    $('sUs').textContent = m.us.toFixed(1) + '%';
+    $('sUc').textContent = m.uc.toFixed(1) + '%';
+    $('sT').textContent = pl.length + '/' + total + (t != null ? ' · ' + (t < 1000 ? t.toFixed(0) + ' ms' : (t/1000).toFixed(1) + ' s') : '');
+  }
+
+  function currentParts(){ return job ? DATA.parts.filter(p => p.job === job) : DATA.parts; }
+  function run(){
+    const my = ++runId; $('msg').textContent = ''; $('msg').classList.remove('err');
+    const [W, H] = $('sheet').value.split('x').map(Number), s = +$('sp').value, c = +$('cell').value;
+    const parts = currentParts();
+    ['sSheets','sUs','sUc','sT'].forEach(i => $(i).textContent = '…');
+    let gen, label = '';
+    if (algo === 'shelf') gen = shelf(parts, W, H, s);
+    else if (algo === 'raster_bl') gen = rasterBL(parts, W, H, s, c);
+    else {
+      const key = W + 'x' + H;
+      if (job || s !== DATA.settings.spacing || !DATA.precomputed[key]) {
+        $('msg').textContent = LABEL[algo] + ' runs offline in Python (' + DATA.settings.cpsat_time + ' s time limit), so it is precomputed only for all 109 faces, a 5 mm gap and the 2440 × 1220 or 3050 × 1500 sheet.';
+        draw([], W, H, algo, 1); show([], W, H, algo, null, parts.length); return; }
+      gen = precomputed(key, algo);
+      const mt = DATA.precomputed[key].metrics[algo]; label = 'solver time ' + mt.runtime_s.toFixed(0) + ' s (Python)';
+    }
+    const t0 = performance.now(); let last = [], compute = 0;
+    function frame(){
+      if (my !== runId) return;
+      const f0 = performance.now(); let r;
+      try { do { r = gen.next(); if (!r.done) last = r.value; } while (!r.done && performance.now() - f0 < 14 && (algo === 'raster_bl' || last.length % 3)); }
+      catch (e) { $('msg').textContent = e.message; $('msg').classList.add('err'); return; }
+      compute += performance.now() - f0;
+      draw(last, W, H, algo); show(last, W, H, algo, algo === 'raster_bl' || algo === 'shelf' ? compute : null, parts.length);
+      if (label) $('sT').textContent = last.length + '/' + parts.length;
+      if (!r.done) requestAnimationFrame(frame);
+      else if (label) $('msg').textContent = label + '. Layout replayed from the benchmark, not recomputed in your browser.';
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function benchTable(){
+    const key = $('sheet').value, pre = DATA.precomputed[key];
+    if (!pre) { $('bench').innerHTML = ''; $('benchNote').textContent = 'No benchmark run for this sheet size.'; return; }
+    let h = '<tr><th>method</th><th>sheets</th><th>parts / full sheets</th><th>parts / used length</th><th>used m²</th><th>runtime</th></tr>';
+    for (const a of ['shelf', 'maxrects', 'raster_bl', 'cpsat_bbox', 'sparrow_trueshape']) { const m = pre.metrics[a]; if (!m) continue;
+      h += `<tr><td>${LABEL[a]}</td><td>${m.sheets}</td><td>${m.util_sheets_pct.toFixed(1)}%</td><td>${m.util_consumed_pct.toFixed(1)}%</td><td>${m.consumed_m2.toFixed(2)}</td><td>${m.runtime_s < 1 ? '<1 s' : m.runtime_s.toFixed(0) + ' s'}</td></tr>`; }
+    $('bench').innerHTML = h;
+    $('benchNote').textContent = 'Sheet ' + key.replace('x', ' × ') + ' mm. The in-browser bottom-left uses the same rule; with a 5 mm grid it is slightly less tight than the 2.5 mm grid used in Python.';
+  }
+
+  fetch('data.json').then(r => r.json()).then(d => {
+    DATA = d;
+    const sel = $('set');
+    sel.innerHTML = `<option value="">All 6 jobs: ${d.parts.length} letter faces</option>` +
+      Object.entries(d.jobs).map(([j, m]) => `<option value="${j}">Job ${j}: ${m.n_face_parts} faces, up to ${m.max_part_height_mm} mm tall</option>`).join('');
+    sel.onchange = () => { job = sel.value || null; run(); };
+    $('sheet').onchange = () => { benchTable(); run(); };
+    $('cell').onchange = run;
+    $('sp').oninput = () => { $('spV').textContent = $('sp').value + ' mm'; };
+    $('sp').onchange = run;
+    $('spV').textContent = $('sp').value + ' mm';
+    for (const b of document.querySelectorAll('#algos button[data-a]')) b.onclick = () => {
+      algo = b.dataset.a; document.querySelectorAll('#algos button[data-a]').forEach(x => x.classList.toggle('on', x === b)); run(); };
+    $('run').onclick = run;
+    benchTable(); run();
+  }).catch(e => { $('msg').textContent = 'Could not load data.json: ' + e; });
+})();
+</script>
+</body>
+</html>
