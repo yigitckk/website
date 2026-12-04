@@ -4,6 +4,8 @@ uploadDate: "2026-12-03"
 category: "learning-notes"
 tags: ["Operations research", "Queueing theory", "Simulation", "Python"]
 summary: "One machine, jobs arriving at random. Going from 80% to 90% busy more than doubles the average wait (4 h → 9 h). Theory, an in-browser simulation, and a Python check."
+cover: "/images/blog/queueing/wait-vs-utilisation.png"
+coverAlt: "Average wait vs utilisation for one machine with 1-hour average jobs: the M/M/1 formula, the fixed-length case, and a 400k-job simulation per point."
 ---
 
 # Queueing intuition: why a 90%-busy workshop has huge waits

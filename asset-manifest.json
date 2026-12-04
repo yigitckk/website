@@ -1,22 +1,24 @@
 {
   "files": {
-    "main.css": "/static/css/main.d843f8b3.css",
-    "main.js": "/static/js/main.51d4d0aa.js",
-    "static/media/3d-sign-visualization-what-i-built-so-far.md": "/static/media/3d-sign-visualization-what-i-built-so-far.cabea84319e9357e6140.md",
+    "main.css": "/static/css/main.57f23e95.css",
+    "main.js": "/static/js/main.379595f9.js",
+    "static/media/discrete-event-simulation-second-machine.md": "/static/media/discrete-event-simulation-second-machine.b889d181915d3c33a9b6.md",
+    "static/media/3d-sign-visualization-what-i-built-so-far.md": "/static/media/3d-sign-visualization-what-i-built-so-far.f05db84b5fb40b9a39de.md",
+    "static/media/nesting-letter-parts-heuristic-vs-or-tools.md": "/static/media/nesting-letter-parts-heuristic-vs-or-tools.5e4e0d22e5ddb86038a5.md",
     "static/media/forecasting-a-part-that-moves-twice-a-year.md": "/static/media/forecasting-a-part-that-moves-twice-a-year.86cae423f432505c276d.md",
-    "static/media/chunk-size-vs-retrieval-quality.md": "/static/media/chunk-size-vs-retrieval-quality.e13ab9d36fe0598c48d1.md",
-    "static/media/queueing-intuition-90-percent-busy.md": "/static/media/queueing-intuition-90-percent-busy.347186e631e47b3cfaf2.md",
-    "static/media/sample-post.md": "/static/media/sample-post.cdd71d2b8163ee856f71.md",
+    "static/media/chunk-size-vs-retrieval-quality.md": "/static/media/chunk-size-vs-retrieval-quality.49783b202804d20c03c1.md",
+    "static/media/queueing-intuition-90-percent-busy.md": "/static/media/queueing-intuition-90-percent-busy.c6274b16d99b095d0c21.md",
+    "static/media/sample-post.md": "/static/media/sample-post.4cff3e4c484dac43f409.md",
     "static/media/lambda.md": "/static/media/lambda.5cf5b206c1669c1ab5d5.md",
-    "static/media/user_segmentation_blog.md": "/static/media/user_segmentation_blog.d97bdcc8910aa297e89a.md",
+    "static/media/user_segmentation_blog.md": "/static/media/user_segmentation_blog.c1827fc35ae73bfab31d.md",
     "static/media/job-queue-postmortem.md": "/static/media/job-queue-postmortem.78743d905ba5977b8d90.md",
     "static/media/auth-service-postmortem.md": "/static/media/auth-service-postmortem.4306e87a2daf57a88da8.md",
     "index.html": "/index.html",
-    "main.d843f8b3.css.map": "/static/css/main.d843f8b3.css.map",
-    "main.51d4d0aa.js.map": "/static/js/main.51d4d0aa.js.map"
+    "main.57f23e95.css.map": "/static/css/main.57f23e95.css.map",
+    "main.379595f9.js.map": "/static/js/main.379595f9.js.map"
   },
   "entrypoints": [
-    "static/css/main.d843f8b3.css",
-    "static/js/main.51d4d0aa.js"
+    "static/css/main.57f23e95.css",
+    "static/js/main.379595f9.js"
   ]
 }

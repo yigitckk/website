@@ -117,7 +117,7 @@ try {
 
 here is a photo about processing the the bytes.
 
-![Alt text](https://www.tutorialsteacher.com/Content/images/csharp/stream-relations.png)
+![StreamReader/StreamWriter read and write strings through a FileStream, which reads and writes the bytes of the file on disk](/images/blog/streams/stream-relations.svg)
 
 
 And here is a C# example:
