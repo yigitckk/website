@@ -1,10 +1,10 @@
 // src/components/MarkdownPage.tsx
 import React, { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Box, Typography, Link as MuiLink, Button, Chip } from '@mui/material';
+import { Box, Typography, Link as MuiLink, Button } from '@mui/material';
 import { useParams, Link as RouterLink } from 'react-router-dom';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { materialDark, materialLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { materialDark, oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import frontMatter from 'front-matter';
@@ -24,7 +24,7 @@ interface CodeProps {
 const MarkdownPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [content, setContent] = useState<string>('');
-  const [metadata, setMetadata] = useState<{ title: string; uploadDate: string; category?: string; tags: string[]; summary?: string }>({ title: '', uploadDate: '', tags: [] });
+  const [metadata, setMetadata] = useState<{ title: string; uploadDate: string; category?: string; tags: string[]; summary?: string; cover?: string; coverAlt?: string; ogImage?: string }>({ title: '', uploadDate: '', tags: [] });
   const [error, setError] = useState<string | null>(null);
   const theme = useTheme();
 
@@ -44,8 +44,15 @@ const MarkdownPage: React.FC = () => {
               category: attributes.category,
               tags: normalizeTags(attributes.tags),
               summary: attributes.summary,
+              cover: attributes.cover,
+              coverAlt: attributes.coverAlt,
+              ogImage: attributes.ogImage,
             });
-            setContent(body);
+            // the header already renders the title as the page <h1>; drop a leading
+            // "# Title" line in the body when it just repeats it
+            const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '');
+            const m = body.match(/^\s*#\s+(.+)\n/);
+            setContent(m && attributes.title && norm(m[1]) === norm(attributes.title) ? body.slice(m[0].length) : body);
           })
           .catch(() => setError('Error loading content.'));
       })
@@ -63,7 +70,7 @@ const MarkdownPage: React.FC = () => {
     );
   }
 
-  const codeStyle = theme.palette.mode === 'dark' ? materialDark : materialLight;
+  const codeStyle = theme.palette.mode === 'dark' ? materialDark : oneLight;
 
   return (
     <Box sx={{ width: '100%', maxWidth: 720, py: theme.spacing(4) }}>
@@ -89,29 +96,20 @@ const MarkdownPage: React.FC = () => {
           description={metadata.summary || content.replace(/[#>*`_\[\]()!-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155)}
           path={`/blog/${slug}`}
           type="article"
+          image={metadata.ogImage || metadata.cover}
           jsonLd={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: metadata.title, url: `https://yigitc.tech/blog/${slug}`, author: { '@type': 'Person', name: 'Yiğit Çelik', url: 'https://yigitc.tech' } }}
         />
       )}
-      {/* Cinematic 35mm & Tamga Cover Banner */}
-      <BlogCoverBanner title={metadata.title} category={categoryLabel(metadata.category) || 'Engineering Log'} />
-
-      {metadata.uploadDate && (
-        <Box sx={{ mb: 4, display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${theme.palette.divider}`, pb: 2 }}>
-          <Typography variant="caption" sx={{ color: theme.palette.text.secondary, fontFamily: 'monospace' }}>
-            PUBLISHED: {new Date(metadata.uploadDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-          </Typography>
-          <Typography variant="caption" sx={{ color: theme.palette.primary.main, fontFamily: 'monospace' }}>
-            yigitc.tech // LOG
-          </Typography>
-        </Box>
-      )}
-
-      {metadata.tags.length > 0 && (
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mt: -2, mb: 4 }}>
-          {metadata.tags.map((t) => (
-            <Chip key={t} label={t} size="small" variant="outlined" sx={{ fontSize: '0.7rem', height: 22, color: theme.palette.text.secondary, borderColor: theme.palette.divider }} />
-          ))}
-        </Box>
+      {metadata.title && (
+        <BlogCoverBanner
+          title={metadata.title}
+          category={categoryLabel(metadata.category)}
+          date={metadata.uploadDate ? new Date(metadata.uploadDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : undefined}
+          summary={metadata.summary}
+          tags={metadata.tags}
+          cover={metadata.cover}
+          coverAlt={metadata.coverAlt}
+        />
       )}
 
       <ReactMarkdown
@@ -130,8 +128,8 @@ const MarkdownPage: React.FC = () => {
               <Typography
                 component="code"
                 sx={{
-                  backgroundColor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
-                  color: theme.palette.primary.main,
+                  backgroundColor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)',
+                  color: theme.palette.mode === 'dark' ? theme.palette.primary.main : theme.palette.text.primary,
                   px: 0.8,
                   py: 0.25,
                   borderRadius: 1,
@@ -144,6 +142,9 @@ const MarkdownPage: React.FC = () => {
               </Typography>
             );
           },
+          // fenced code: the highlighter draws its own box; keep long lines scrolling inside it
+          // instead of widening the page on phones
+          pre: ({ children }) => <Box sx={{ maxWidth: '100%', minWidth: 0, overflowX: 'auto' }}>{children}</Box>,
           h1: ({ children }) => (
             <Typography variant="h5" sx={{ fontWeight: 700, mt: 4, mb: 1.5, color: theme.palette.text.primary }}>
               {children}
@@ -159,8 +160,13 @@ const MarkdownPage: React.FC = () => {
               {children}
             </Typography>
           ),
-          p: ({ children }) => (
-            <Typography variant="body2" sx={{ fontSize: '0.96rem', lineHeight: 1.85, mb: 2, color: theme.palette.text.primary }}>
+          p: ({ node, children }: { node?: any; children?: React.ReactNode }) => (
+            <Typography
+              variant="body2"
+              // a paragraph holding an image becomes a <div>, so the <figure> isn't nested in a <p>
+              component={node?.children?.some((c: any) => c.tagName === 'img') ? 'div' : 'p'}
+              sx={{ fontSize: '0.96rem', lineHeight: 1.85, mb: 2, color: theme.palette.text.primary, overflowWrap: 'anywhere' }}
+            >
               {children}
             </Typography>
           ),
@@ -214,23 +220,32 @@ const MarkdownPage: React.FC = () => {
               {children}
             </Box>
           ),
+          // Images render as figures; the alt text doubles as the visible caption.
           img: ({ src, alt }) => (
-            <Box
-              component="img"
-              src={src}
-              alt={alt}
-              sx={{
-                maxWidth: '100%',
-                maxHeight: 640,
-                width: 'auto',
-                height: 'auto',
-                my: 3,
-                mx: 'auto',
-                display: 'block',
-                borderRadius: 2,
-                border: `1px solid ${theme.palette.divider}`,
-              }}
-            />
+            <Box component="figure" sx={{ my: 3.5, mx: 0 }}>
+              <Box
+                component="img"
+                src={src}
+                alt={alt}
+                loading="lazy"
+                sx={{
+                  maxWidth: '100%',
+                  maxHeight: 720,
+                  width: 'auto',
+                  height: 'auto',
+                  mx: 'auto',
+                  display: 'block',
+                  borderRadius: 2,
+                  border: `1px solid ${theme.palette.divider}`,
+                  backgroundColor: '#fff',
+                }}
+              />
+              {alt && (
+                <Typography component="figcaption" sx={{ mt: 1, fontSize: '0.82rem', lineHeight: 1.5, textAlign: 'center', color: theme.palette.text.secondary }}>
+                  {alt}
+                </Typography>
+              )}
+            </Box>
           ),
           ul: ({ children }) => (
             <Box component="ul" sx={{ pl: 3, mb: 2, fontSize: '0.96rem', color: theme.palette.text.primary }}>
@@ -243,7 +258,7 @@ const MarkdownPage: React.FC = () => {
             </Box>
           ),
           li: ({ children }) => (
-            <Typography component="li" sx={{ fontSize: '0.96rem', lineHeight: 1.8, mb: 0.5, color: theme.palette.text.primary }}>
+            <Typography component="li" sx={{ fontSize: '0.96rem', lineHeight: 1.8, mb: 0.5, color: theme.palette.text.primary, overflowWrap: 'anywhere' }}>
               {children}
             </Typography>
           ),
@@ -254,7 +269,7 @@ const MarkdownPage: React.FC = () => {
                 pl: 2.5,
                 py: 1,
                 my: 2.5,
-                backgroundColor: theme.palette.mode === 'dark' ? 'rgba(245, 158, 11, 0.05)' : 'rgba(0, 123, 255, 0.03)',
+                backgroundColor: theme.palette.mode === 'dark' ? 'rgba(245, 165, 36, 0.06)' : 'rgba(168, 82, 10, 0.05)',
                 borderRadius: '0 8px 8px 0',
                 color: theme.palette.text.secondary,
                 fontStyle: 'italic',

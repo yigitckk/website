@@ -19,7 +19,7 @@ User segmentation means dividing customers into groups based on shared traits, l
 
 Here it's a good time to highlight that in segmentation not only demographics but also behavior, needs and preferences plays a crucial role.
 
-![User Segmentation, Credit: AI](https://raw.githubusercontent.com/yigitckk/User_Segmentation_Case_Study/main/1d72c4b2-322e-49a2-8461-9e037aa4f289.jpg)
+![The four RFM segments this project found (K-Means, k = 4, 5,881 UK retail customers), re-run from the original notebook](/images/blog/user-segmentation/rfm-segment-profiles.png)
 
 ## 3. How I Did It: My Approach
 

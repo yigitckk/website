@@ -45,4 +45,8 @@ export interface PostMeta {
   category?: string;
   tags?: string[] | string;
   summary?: string;
+  /** real result image shown under the post header (render / chart of the post's data) */
+  cover?: string;
+  coverAlt?: string;
+  ogImage?: string;
 }

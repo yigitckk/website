@@ -24,22 +24,36 @@ import { HelmetProvider } from 'react-helmet-async';
 import './styles/main.css';
 
 const App: React.FC = () => {
-  const getInitialThemeMode = (): 'light' | 'dark' => {
-    const savedMode = localStorage.getItem('themeMode');
-    if (savedMode) {
-      return savedMode as 'light' | 'dark';
-    }
-    return 'dark';
-  };
-
-  const [mode, setMode] = useState<'light' | 'dark'>(getInitialThemeMode());
+  // Theme: follow the OS (prefers-color-scheme) until the visitor picks one with the toggle.
+  // An explicit pick is stored under 'themeChoice'. (The old 'themeMode' key was written on
+  // every visit, so it can't tell a real choice from the old dark default — it is ignored.)
+  const systemMode = (): 'light' | 'dark' =>
+    typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  const [choice, setChoice] = useState<'light' | 'dark' | null>(() => {
+    const v = typeof window !== 'undefined' ? localStorage.getItem('themeChoice') : null;
+    return v === 'light' || v === 'dark' ? v : null;
+  });
+  const [system, setSystem] = useState<'light' | 'dark'>(systemMode);
+  const mode: 'light' | 'dark' = choice ?? system;
 
   useEffect(() => {
-    localStorage.setItem('themeMode', mode);
+    if (!window.matchMedia) return undefined;
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const onChange = () => setSystem(mq.matches ? 'light' : 'dark');
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', mode);
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', mode === 'dark' ? '#16181d' : '#f7f7f5'));
   }, [mode]);
 
   const toggleThemeMode = () => {
-    setMode((prevMode) => (prevMode === 'light' ? 'dark' : 'light'));
+    const next = mode === 'light' ? 'dark' : 'light';
+    localStorage.setItem('themeChoice', next);
+    localStorage.removeItem('themeMode');
+    setChoice(next);
   };
 
   const theme = useMemo(
@@ -48,21 +62,21 @@ const App: React.FC = () => {
         palette: {
           mode,
           primary: {
-            main: mode === 'dark' ? '#f59e0b' : '#d97706', // Warm Copper Amber / Gold
-            contrastText: '#000000',
+            main: mode === 'dark' ? '#f5a524' : '#a8520a', // amber; light value darkened to pass 4.5:1 as link text
+            contrastText: mode === 'dark' ? '#16181d' : '#ffffff',
           },
           secondary: {
-            main: mode === 'dark' ? '#38bdf8' : '#0284c7', // Sky Blue Accent
+            main: mode === 'dark' ? '#7cc4f0' : '#0b5cad',
           },
           background: {
-            default: mode === 'dark' ? '#0d0f14' : '#f8fafc', // Rich Deep Slate Charcoal (Not cold pitch black)
-            paper: mode === 'dark' ? '#141822' : '#ffffff', // Card surface
+            default: mode === 'dark' ? '#16181d' : '#f7f7f5', // lifted from #0d0f14; flat, no glow
+            paper: mode === 'dark' ? '#1d2027' : '#ffffff',
           },
           text: {
-            primary: mode === 'dark' ? '#f8fafc' : '#0f172a', // Slate Warm White
-            secondary: mode === 'dark' ? '#94a3b8' : '#64748b', // Muted Slate Silver
+            primary: mode === 'dark' ? '#e9ebee' : '#16181d', // 14.9:1 / 16.6:1 on background
+            secondary: mode === 'dark' ? '#a9b0bb' : '#4b5563', // 8.1:1 / 7.1:1 on background
           },
-          divider: mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
+          divider: mode === 'dark' ? 'rgba(255, 255, 255, 0.10)' : 'rgba(0, 0, 0, 0.10)',
         },
         typography: {
           fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
@@ -71,6 +85,16 @@ const App: React.FC = () => {
           borderRadius: 8,
         },
         components: {
+          MuiCssBaseline: {
+            styleOverrides: {
+              html: { colorScheme: mode },
+              body: {
+                backgroundColor: mode === 'dark' ? '#16181d' : '#f7f7f5',
+                backgroundImage: 'none',
+                color: mode === 'dark' ? '#e9ebee' : '#16181d',
+              },
+            },
+          },
           MuiButton: {
             styleOverrides: {
               root: {
@@ -101,7 +125,7 @@ const App: React.FC = () => {
             pt: { xs: '76px', sm: '88px' },
             pb: 10,
             minHeight: '100vh',
-            backgroundColor: 'transparent', // Inherit body radial gradient
+            backgroundColor: 'transparent',
             color: 'text.primary',
           }}
         >

@@ -4,6 +4,9 @@ uploadDate: "2026-12-03"
 category: "3d-cad"
 tags: ["FreeCAD", "Blender Cycles", "DXF", "QA gates", "Parametric CAD", "Retrospective"]
 summary: "Six weeks of sign work: one spec.json drives CAD, cut-ready DXF, a technical PDF and GPU renders. The lessons are mostly about the bugs that passed every check."
+cover: "/images/blog/3d-sign/cover-bakery-hero.webp"
+coverAlt: "Pipeline render of a channel-letter bakery sign at golden hour (Blender Cycles, from a listing job)."
+ogImage: "/images/blog/3d-sign/og.jpg"
 ---
 
 # 3D sign & product visualization: what I built so far
@@ -12,7 +15,7 @@ Since late October 2026 I've been doing freelance 3D work for sign makers: chann
 
 This is the retrospective: what the pipeline looks like, what it measurably does, and the five lessons that cost me the most. Numbers below come from the pipeline's own QA reports and my project logs. The finished projects are on the [projects page](/projects).
 
-![Pipeline stages, each with its own QA gate](/images/projects/signage-cad-fabrication-pipeline/cover.webp)
+![What one spec produces, from the same job: the render, the cut-ready DXF (face and back contours) and sheet 1 of the technical drawing](/images/blog/3d-sign/one-spec-three-deliverables.webp)
 
 ## The pipeline: one spec, four deliverables
 
@@ -41,7 +44,7 @@ and one command, `build.sh <project>`, runs the stages in order:
 
 Any failed gate stops the build, so a partial package is never produced. One crash taught me that a stage printing "QA PASSED" proves nothing: the drawing step printed its pass line and *then* crashed, and the build happily shipped a 9-file zip without the PDF under `BUILD OK`. Every stage now checks its exit code **and** that its output file exists and isn't empty.
 
-![Render-stage output: channel-letter return depth, macro angle](/images/projects/signage-cad-fabrication-pipeline/channel-letter-depth.webp)
+![Render-stage output: channel-letter return depth, seen edge-on against the brick](/images/blog/3d-sign/return-depth-edge.webp)
 
 ## What it measurably does
 

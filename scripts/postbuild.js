@@ -152,6 +152,7 @@ for (const f of fs.readdirSync(blogDir).filter((x) => x.endsWith('.md'))) {
     title: `${title} — Yiğit Çelik`,
     description: body.slice(0, 155),
     type: 'article',
+    image: get('ogImage') || get('cover') || undefined,
     jsonLd: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, url: `${SITE}/blog/${slug}`, author: { '@type': 'Person', name: 'Yiğit Çelik', url: SITE } },
   });
   add(`/blog/${slug}`);

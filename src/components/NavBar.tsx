@@ -45,7 +45,7 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
         alignItems: 'center',
         justifyContent: 'space-between',
         px: { xs: 2, sm: 4 },
-        backgroundColor: theme.palette.mode === 'dark' ? 'rgba(13, 15, 20, 0.92)' : 'rgba(255, 255, 255, 0.92)',
+        backgroundColor: theme.palette.mode === 'dark' ? 'rgba(22, 24, 29, 0.92)' : 'rgba(247, 247, 245, 0.92)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         borderBottom: `1px solid ${theme.palette.divider}`,

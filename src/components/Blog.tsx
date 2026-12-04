@@ -89,9 +89,7 @@ const Blog: React.FC = () => {
     fontSize: '0.75rem',
     fontWeight: selected ? 700 : 500,
     cursor: 'pointer',
-    backgroundColor: selected
-      ? theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.16)' : 'rgba(0, 123, 255, 0.10)'
-      : 'transparent',
+    backgroundColor: selected ? (theme.palette.mode === 'dark' ? 'rgba(245, 165, 36, 0.12)' : 'rgba(168, 82, 10, 0.08)') : 'transparent',
     color: selected ? theme.palette.primary.main : theme.palette.text.secondary,
     border: `1px solid ${selected ? theme.palette.primary.main : theme.palette.divider}`,
   });
@@ -107,7 +105,7 @@ const Blog: React.FC = () => {
             fontFamily: 'monospace',
             fontSize: '0.72rem',
             fontWeight: 600,
-            backgroundColor: theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.12)' : 'rgba(0, 123, 255, 0.08)',
+            backgroundColor: 'transparent',
             color: theme.palette.primary.main,
             border: `1px solid ${theme.palette.primary.main}33`,
             mb: 1.5,
@@ -160,12 +158,8 @@ const Blog: React.FC = () => {
               border: `1px solid ${theme.palette.divider}`,
               backgroundColor: theme.palette.background.paper,
               borderRadius: 2,
-              transition: 'all 0.2s ease',
-              '&:hover': {
-                borderColor: theme.palette.primary.main,
-                boxShadow: '0 4px 20px rgba(56, 189, 248, 0.1)',
-                transform: 'translateY(-2px)',
-              },
+              transition: 'border-color 0.15s ease',
+              '&:hover': { borderColor: theme.palette.primary.main },
             }}
           >
             <CardContent sx={{ p: theme.spacing(2.5), '&:last-child': { pb: theme.spacing(2.5) } }}>
@@ -216,7 +210,7 @@ const Blog: React.FC = () => {
                         fontSize: '0.68rem',
                         height: 22,
                         color: theme.palette.primary.main,
-                        backgroundColor: theme.palette.mode === 'dark' ? 'rgba(56, 189, 248, 0.10)' : 'rgba(0, 123, 255, 0.06)',
+                        backgroundColor: theme.palette.mode === 'dark' ? 'rgba(245, 165, 36, 0.10)' : 'rgba(168, 82, 10, 0.07)',
                       }}
                     />
                   )}

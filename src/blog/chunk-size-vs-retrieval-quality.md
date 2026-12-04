@@ -4,6 +4,8 @@ uploadDate: "2026-12-03"
 category: "engineering-case-studies"
 tags: ["RAG", "Retrieval", "Embeddings", "BM25", "Evaluation", "Python"]
 summary: "300 SQuAD questions, 6 chunking schemes, BM25 vs a local embedding model. Holding context size fixed, ~100-word paragraphs win and 512-word chunks drop dense retrieval to 48%."
+cover: "/images/blog/chunk-size/hit-within-budget.png"
+coverAlt: "Share of 300 SQuAD questions whose answer is inside a 512-word retrieved context, by chunk size, BM25 vs dense. Same numbers as the explorer below."
 ---
 
 # How much does chunk size change retrieval? A tiny, measured RAG ablation

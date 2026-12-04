@@ -1,102 +1,77 @@
 // src/components/BlogCoverBanner.tsx
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Chip, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 
 interface BlogCoverBannerProps {
   title: string;
   category?: string;
+  date?: string;
+  summary?: string;
+  tags?: string[];
+  /** Optional real result image (render, chart from the post's own data). No decorative art. */
+  cover?: string;
+  coverAlt?: string;
 }
 
 /**
- * BlogCoverBanner — Custom Cinematic 35mm & Türk Tamga Vector Cover Art Box.
- * Renders a high-taste, bespoke banner with aperture frame lines and geometric motifs.
+ * Post header: typographic (category · date, title, summary, tags), plus an optional
+ * cover that is always a real artifact from the post — a render or a chart of its data.
  */
-export const BlogCoverBanner: React.FC<BlogCoverBannerProps> = ({ title, category = 'Postmortem & Architecture' }) => {
+export const BlogCoverBanner: React.FC<BlogCoverBannerProps> = ({ title, category, date, summary, tags = [], cover, coverAlt }) => {
   const theme = useTheme();
+  const meta = [category, date].filter(Boolean).join('  ·  ');
 
   return (
-    <Box
-      sx={{
-        width: '100%',
-        height: { xs: 200, sm: 260 },
-        borderRadius: 3,
-        position: 'relative',
-        overflow: 'hidden',
-        mb: 4,
-        background: theme.palette.mode === 'dark'
-          ? 'linear-gradient(135deg, #161a23 0%, #0d0f14 50%, #1c1524 100%)'
-          : 'linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%)',
-        border: `1px solid ${theme.palette.divider}`,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        px: 3,
-        textAlign: 'center',
-      }}
-    >
-      {/* Background Vector Motif: Geometric Tamga & 35mm Aperture Grid Overlay */}
-      <Box
-        component="svg"
-        sx={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          opacity: 0.15,
-          pointerEvents: 'none',
-        }}
-        viewBox="0 0 800 300"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* 35mm Aspect Ratio Grid Lines */}
-        <line x1="40" y1="20" x2="40" y2="280" stroke="#f59e0b" strokeWidth="1" strokeDasharray="4 4" />
-        <line x1="760" y1="20" x2="760" y2="280" stroke="#f59e0b" strokeWidth="1" strokeDasharray="4 4" />
-        <line x1="20" y1="40" x2="780" y2="40" stroke="#38bdf8" strokeWidth="1" strokeDasharray="4 4" />
-        <line x1="20" y1="260" x2="780" y2="260" stroke="#38bdf8" strokeWidth="1" strokeDasharray="4 4" />
-
-        {/* Central Geometric Tamga Emblem Vectors */}
-        <polygon points="400,50 450,150 400,250 350,150" stroke="#f59e0b" strokeWidth="1.5" strokeOpacity="0.6" />
-        <circle cx="400" cy="150" r="70" stroke="#38bdf8" strokeWidth="1.5" strokeOpacity="0.4" strokeDasharray="6 6" />
-        <circle cx="400" cy="150" r="110" stroke="#f59e0b" strokeWidth="1" strokeOpacity="0.2" />
-
-        {/* Corner 35mm Frame Markers */}
-        <path d="M 20 50 L 50 50 L 50 20" stroke="#f59e0b" strokeWidth="2" />
-        <path d="M 780 50 L 750 50 L 750 20" stroke="#f59e0b" strokeWidth="2" />
-        <path d="M 20 250 L 50 250 L 50 280" stroke="#f59e0b" strokeWidth="2" />
-        <path d="M 780 250 L 750 250 L 750 280" stroke="#f59e0b" strokeWidth="2" />
-      </Box>
-
-      {/* Content Layer */}
+    <Box component="header" sx={{ mb: 4, pb: 3, borderBottom: `1px solid ${theme.palette.divider}` }}>
+      {meta && (
+        <Typography
+          variant="caption"
+          component="p"
+          sx={{ fontFamily: 'monospace', fontSize: '0.78rem', letterSpacing: 0.4, color: theme.palette.text.secondary, mb: 1.25, whiteSpace: 'pre-wrap' }}
+        >
+          {meta}
+        </Typography>
+      )}
       <Typography
-        variant="caption"
+        component="h1"
         sx={{
-          fontFamily: 'monospace',
-          color: theme.palette.primary.main,
-          letterSpacing: 2,
-          fontWeight: 700,
-          mb: 1.5,
-          zIndex: 1,
-        }}
-      >
-        ◆ yigitc.tech // {category.toUpperCase()}
-      </Typography>
-
-      <Typography
-        variant="h4"
-        sx={{
-          fontWeight: 800,
+          fontWeight: 750,
+          fontSize: { xs: '1.6rem', sm: '2.1rem' },
+          lineHeight: 1.2,
+          letterSpacing: '-0.02em',
           color: theme.palette.text.primary,
-          maxWidth: 600,
-          lineHeight: 1.3,
-          fontSize: { xs: '1.25rem', sm: '1.65rem' },
-          zIndex: 1,
         }}
       >
         {title}
       </Typography>
+      {summary && (
+        <Typography sx={{ mt: 1.5, fontSize: '1.02rem', lineHeight: 1.6, color: theme.palette.text.secondary }}>
+          {summary}
+        </Typography>
+      )}
+      {tags.length > 0 && (
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mt: 2 }}>
+          {tags.map((t) => (
+            <Chip key={t} label={t} size="small" variant="outlined" sx={{ fontSize: '0.72rem', height: 22, color: theme.palette.text.secondary, borderColor: theme.palette.divider }} />
+          ))}
+        </Box>
+      )}
+      {cover && (
+        <Box component="figure" sx={{ m: 0, mt: 3 }}>
+          <Box
+            component="img"
+            src={cover}
+            alt={coverAlt || ''}
+            sx={{ width: '100%', height: 'auto', display: 'block', borderRadius: 2, border: `1px solid ${theme.palette.divider}`, backgroundColor: '#fff' }}
+          />
+          {coverAlt && (
+            <Typography component="figcaption" sx={{ mt: 1, fontSize: '0.82rem', lineHeight: 1.5, color: theme.palette.text.secondary }}>
+              {coverAlt}
+            </Typography>
+          )}
+        </Box>
+      )}
     </Box>
   );
 };
