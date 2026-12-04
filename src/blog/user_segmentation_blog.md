@@ -1,6 +1,8 @@
 ---
 title: "User Segmentation Case Study"
 uploadDate: "8-14-2025"
+category: "learning-notes"
+tags: ["Clustering", "Data analysis"]
 ---
 # From Data to Personas: Experiment with User Segmentation
 

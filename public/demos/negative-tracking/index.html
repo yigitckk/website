@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negative tracking — the bug that passed every gate</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --acc:#0b72d9; --ok:#059669; --bad:#dc2626; --panel:#f8fafc; }
+  :root.dark { --bg:#12151c; --fg:#e5e7eb; --muted:#9ca3af; --line:#2a2f3a; --acc:#38bdf8; --ok:#34d399; --bad:#f87171; --panel:#171b24; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:14px; font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  h1 { font-size:15px; margin:0 0 8px; }
+  label { display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); }
+  label b { color:var(--fg); font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; accent-color:var(--acc); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:10px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  td { padding:4px 6px; border-bottom:1px solid var(--line); }
+  td:last-child { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  button { font:inherit; font-size:12.5px; padding:5px 10px; border-radius:6px; border:1px solid var(--line); background:var(--panel); color:var(--fg); cursor:pointer; }
+  button:hover { border-color:var(--acc); }
+  .note { font-size:11.5px; color:var(--muted); margin-top:6px; }
+  svg .glyph { font: 800 300px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+</style>
+</head>
+<body>
+<h1>Justify a sign line to a fixed width — and watch the tracking go negative</h1>
+<label>Fixed line length from the spec <b id="lenV"></b></label>
+<input id="len" type="range" min="1200" max="3200" step="10" value="2600">
+<div class="panel">
+  <svg id="sign" viewBox="0 0 3400 420" width="100%" height="150" role="img" aria-label="Sign letters laid out on a fixed length"></svg>
+</div>
+<div class="panel">
+  <table>
+    <tr><td>Natural width of the glyphs (sum of bounding boxes)</td><td id="nat"></td></tr>
+    <tr><td>Tracking = (length − natural) / (gaps)</td><td id="trk"></td></tr>
+    <tr><td>Gate A — every contour free of self-intersection (the DXF gate I had)</td><td id="gA"></td></tr>
+    <tr><td>Gate B — drawing labels don't overlap (the sheet gate I had)</td><td id="gB"></td></tr>
+    <tr><td>Gate C — tracking ≥ 2 mm between parts (the gate I added afterwards)</td><td id="gC"></td></tr>
+  </table>
+  <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <button id="fix">Apply the fix: derive length from the text</button>
+    <span class="note" id="fixNote"></span>
+  </div>
+</div>
+<div class="note">Illustration with your browser's bold system font at a 300 mm font size; the real pipeline measures FreeCAD ShapeString bounding boxes. Gates A and B pass no matter what the slider says — that is the point.</div>
+<script>
+(function(){
+  const qs = new URLSearchParams(location.search);
+  const th = qs.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (th === 'dark') document.documentElement.classList.add('dark');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const TEXT = 'CAFE & BAR', CAP = 300, SPACE = 0.34 * CAP, MIN_TRACK = 2, X0 = 60, BASE = 330;
+  const svg = $('sign');
+  // measure glyph widths once
+  const glyphs = [];
+  for (const ch of TEXT) {
+    if (ch === ' ') { glyphs.push({ ch, w: SPACE, space: true }); continue; }
+    const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'glyph'); t.setAttribute('x', 0); t.setAttribute('y', BASE); t.textContent = ch;
+    svg.appendChild(t); const bb = t.getBBox(); svg.removeChild(t);
+    glyphs.push({ ch, w: bb.width, bx: bb.x, by: bb.y, bh: bb.height });
+  }
+  const letters = glyphs.filter(g => !g.space);
+  const natural = glyphs.reduce((s, g) => s + g.w, 0);
+  const gaps = glyphs.length - 1;
+  function draw(){
+    const L = +$('len').value; $('lenV').textContent = L + ' mm';
+    const track = (L - natural) / gaps;
+    svg.innerHTML = '';
+    const top = Math.min(...letters.map(g => g.by)) - 20, bottom = Math.max(...letters.map(g => g.by + g.bh)) + 40;
+    svg.setAttribute('viewBox', `0 ${top} ${Math.max(L, natural) + 2 * X0} ${bottom - top}`);
+    const fg = css('--fg'), bad = css('--bad'), acc = css('--acc'), line = css('--line');
+    let x = X0; const boxes = [];
+    glyphs.forEach(g => { if (!g.space) boxes.push({ g, x }); x += g.w + track; });
+    const ln = document.createElementNS(NS, 'line'); ln.setAttribute('x1', X0); ln.setAttribute('x2', X0 + L); ln.setAttribute('y1', bottom - 20); ln.setAttribute('y2', bottom - 20); ln.setAttribute('stroke', acc); ln.setAttribute('stroke-width', 6); svg.appendChild(ln);
+    boxes.forEach((b, i) => {
+      const prev = i > 0 ? boxes[i - 1] : null;
+      const overl = track < 0;
+      const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', b.x); r.setAttribute('y', b.g.by); r.setAttribute('width', b.g.w); r.setAttribute('height', b.g.bh);
+      r.setAttribute('fill', 'none'); r.setAttribute('stroke', overl ? bad : line); r.setAttribute('stroke-width', 4); svg.appendChild(r);
+      const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'glyph'); t.setAttribute('x', b.x - b.g.bx); t.setAttribute('y', BASE); t.setAttribute('fill', fg); t.setAttribute('fill-opacity', overl ? 0.65 : 0.9); t.textContent = b.g.ch; svg.appendChild(t);
+      if (overl && prev) { const o = document.createElementNS(NS, 'rect'); o.setAttribute('x', b.x); o.setAttribute('y', b.g.by); o.setAttribute('width', Math.min(-track, b.g.w)); o.setAttribute('height', b.g.bh); o.setAttribute('fill', bad); o.setAttribute('fill-opacity', 0.35); svg.appendChild(o); }
+    });
+    $('nat').textContent = natural.toFixed(0) + ' mm';
+    $('trk').textContent = track.toFixed(1) + ' mm'; $('trk').className = track < MIN_TRACK ? 'bad' : 'ok';
+    $('gA').textContent = 'PASS'; $('gA').className = 'ok';
+    $('gB').textContent = 'PASS'; $('gB').className = 'ok';
+    const okC = track >= MIN_TRACK; $('gC').textContent = okC ? 'PASS' : 'FAIL — build stops'; $('gC').className = okC ? 'ok' : 'bad';
+  }
+  $('len').addEventListener('input', draw);
+  $('fix').onclick = () => { const L = Math.ceil(natural + MIN_TRACK * gaps); $('len').value = L; $('fixNote').textContent = 'length = natural width + 2 mm × ' + gaps + ' gaps = ' + L + ' mm'; draw(); };
+  // start at a length that is too short for the text
+  $('len').value = Math.round((natural - 40 * gaps) / 10) * 10;
+  draw();
+})();
+</script>
+</body>
+</html>

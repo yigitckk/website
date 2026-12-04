@@ -1,6 +1,8 @@
 ---
 title: "Job Queue — Project Postmortem"
 uploadDate: "2026-06-24"
+category: "engineering-case-studies"
+tags: ["Backend", "PostgreSQL", "Postmortem"]
 ---
 
 # Job Queue — Postmortem

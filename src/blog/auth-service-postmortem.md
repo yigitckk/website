@@ -1,6 +1,8 @@
 ---
 title: "Auth Service — Project Postmortem"
 uploadDate: "2026-06-22"
+category: "engineering-case-studies"
+tags: ["Backend", "FastAPI", "JWT", "Postmortem"]
 ---
 
 # Auth Service — Postmortem
