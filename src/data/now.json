@@ -1,60 +1,72 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "season": "December 2026 – February 2027",
   "intro": "A /now page: what I'm focused on this season. I keep it current so it works as a note to myself as much as an answer to \"what are you up to?\".",
   "now": [
     {
-      "title": "Client work",
-      "text": "Freelance 3D visualization for clients in the US and Europe: sign mockups with fabrication files, product listing image sets, and room renders for decor products. Every visual is built from a real, dimensioned 3D model (parametric FreeCAD + Blender), so the render, the size chart and the cut file agree with each other."
+      "title": "Launching the sheet-nesting tool",
+      "text": "A free, in-browser true-shape nesting tool for sign and laser shops: drop DXF cut files, get nested sheets, utilisation, material cost and a cut-ready DXF per sheet. Files never leave the browser. It is the bottom-left heuristic from my nesting study, which needed 2 acrylic sheets where hand-laid rows needed 4. Now: getting it in front of shops and fixing what real files break.",
+      "links": [
+        { "label": "Open the tool", "url": "/tools/sheet-nesting/" },
+        { "label": "The study behind it", "url": "/blog/nesting-letter-parts-heuristic-vs-or-tools" }
+      ]
     },
     {
-      "title": "One shipped artifact per week",
-      "text": "Each week I publish one finished thing on this site: a case study, a repo, a write-up or a small tool. Same format every time: problem → approach → measured result → limits. If there is no measurement, it doesn't ship.",
+      "title": "Measured material & quote audits",
+      "text": "Talking to sign and laser shops about their nesting and quoting, and running audits on their own cut files: sheets needed versus sheets used, cutting time versus quoted time, and where the money leaks, on one page. The first five are free in exchange for an anonymised case study. The first published case is planned for late January.",
+      "links": [{ "label": "About the audit", "url": "/#audit" }]
+    },
+    {
+      "title": "Project ladder: optimisation and applied AI",
+      "text": "One finished, measured piece a week, same format every time: problem → approach → measured result → limits. If there is no measurement, it doesn't ship. Shipped so far this season: the nesting study and tool, a discrete-event simulation of a second machine, a queueing note, a RAG chunk-size ablation and a 3D pipeline retrospective. Next on the ladder:",
+      "list": [
+        "Writing the sales page before the code: how I scope a demo",
+        "Gamification meets MCDM: a reading map before FCT NOVA",
+        "Running 1B–4B LLMs on a laptop CPU: F16 vs Q8 vs Q5 vs Q4, measured",
+        "From one photo to a measured sign mockup (homography, mm/px scale, error budget)",
+        "Why weighted sums mislead: AHP, TOPSIS and PROMETHEE on one dataset",
+        "Calibrating an LLM judge against human labels, then gating CI on it"
+      ],
       "links": [
         { "label": "Writing", "url": "/blog" },
-        { "label": "Projects", "url": "/projects" }
+        { "label": "Full list on /ideas", "url": "/ideas" }
       ]
     },
     {
-      "title": "Shipping next",
-      "list": [
-        "Case study: an Etsy listing image set, end to end",
-        "Nesting channel-letter DXFs onto acrylic sheets: a simple heuristic vs. OR-Tools, measured as % material saved",
-        "Choosing a freelance niche with TOPSIS, including a weight-sensitivity analysis",
-        "Year-in-review write-up and internship report",
-        "Lead-finding agent case study: OpenStreetMap + site reading + scoring, with its numbers"
-      ]
+      "title": "Client work",
+      "text": "Freelance 3D visualisation for sign makers and online sellers in the US and Europe: sign mockups with fabrication files, product listing image sets, and room renders for decor products. Every visual is built from a real, dimensioned 3D model (parametric FreeCAD + Blender), so the render, the size chart and the cut file agree with each other."
     },
     {
-      "title": "Learning",
-      "text": "Closing out my industrial engineering internship (ends 25 December) and preparing for the research semester: optimization (LP/IP, cutting stock, vehicle routing), MCDM, and how ML engineering is done properly: evaluation, baselines, latency and cost measured, not guessed."
+      "title": "Preparing for Lisbon",
+      "text": "Finishing my industrial-engineering internship (ends 25 December) and preparing the research semester at FCT NOVA: cutting & packing and scheduling, MCDM, and how ML engineering is done properly (evaluation, baselines, latency and cost measured, not guessed)."
     }
   ],
   "services": [
     {
+      "title": "Measured material & quote audit",
+      "text": "For sign and laser shops: send 4–8 weeks of cut files and the sheets you used; get back sheets needed vs used, cutting time vs quoted time, and a one-page finding. First five shops free, for an anonymised case study.",
+      "link": { "label": "Details", "url": "/#audit" }
+    },
+    {
       "title": "3D sign mockups + fabrication DXF",
-      "text": "Channel letters, halo-lit logos and storefront signs rendered day and night on a realistic façade, plus layered cut-ready DXF, a wall-mount template and a dimensioned technical PDF."
+      "text": "Channel letters, halo-lit logos and storefront signs rendered day and night on a realistic façade, plus a layered cut-ready DXF, a wall-mount template and a dimensioned technical PDF."
     },
     {
-      "title": "Etsy / Amazon listing image sets",
-      "text": "Photoreal product renders, colour-option grids, size charts and material/install cards: a complete listing gallery from one model."
+      "title": "Listing image sets and room renders",
+      "text": "Photoreal product renders, colour-option grids, size charts and install cards from one true-scale model; wallpaper and decor shown in rooms at real scale."
     },
     {
-      "title": "Room visualization for decor products",
-      "text": "Wallpaper and decor products rendered in realistic rooms at true scale, plus close-ups and measurement cards."
-    },
-    {
-      "title": "CAD automation",
-      "text": "Parametric scripts that turn a spec (text, font, size, material) into geometry, drawings and fabrication files, with QA checks along the way. Example: a free in-browser sheet-nesting tool for sign and laser shops.",
+      "title": "CAD automation and small optimisation tools",
+      "text": "Parametric scripts that turn a spec (text, font, size, material) into geometry, drawings and fabrication files, with QA checks along the way, and small tools such as nesting tied to your quoting.",
       "link": { "label": "Sheet nesting tool", "url": "/tools/sheet-nesting/" }
     }
   ],
   "interests": [
-    { "title": "Operations research", "text": "Cutting stock, vehicle routing, scheduling: problems where a solver beats a spreadsheet." },
-    { "title": "MCDM", "text": "AHP, TOPSIS and friends, and making the weights and their sensitivity explicit." },
-    { "title": "ML engineering", "text": "Pipelines, evaluation harnesses, honest baselines, measured latency and cost." },
-    { "title": "Gamification", "text": "How game mechanics change behaviour, and how to measure whether they actually do." },
+    { "title": "Operations research", "text": "Cutting & packing, scheduling, routing and metaheuristics: problems where a model beats a spreadsheet, checked on real data." },
+    { "title": "Applied AI engineering", "text": "Taking an existing model and making it a reliable system: golden sets, evaluation, error taxonomy, cost and latency." },
+    { "title": "Decision science (MCDM)", "text": "AHP, TOPSIS and friends, with the weights and their sensitivity made explicit." },
+    { "title": "ML & data engineering", "text": "Forecasting, pipelines with data-quality gates, honest baselines." },
     { "title": "Parametric design", "text": "Geometry as code: one model that produces the render, the drawing and the cut file." }
   ],
-  "next": "From February 2027 I'm in Lisbon for an Erasmus semester at FCT NOVA (NOVA School of Science and Technology), doing research across machine learning, operations research, MCDM and gamification. Expect the weekly ships to lean more towards research write-ups from then."
+  "next": "From February 2027 I'm in Lisbon for an Erasmus research semester at FCT NOVA (NOVA School of Science and Technology), across operations research, machine learning, MCDM and gamification. The plan is to build on the audit work: a set of real, anonymised sign-shop nesting instances and an honest comparison of heuristics, exact solvers and learned placement. Expect the weekly pieces to lean towards research write-ups from then."
 }

@@ -1,14 +1,13 @@
 // src/pages/index.tsx
 import React, { useEffect, useState } from 'react';
-import { Box, Typography, Link as MuiLink, Card, CardContent, Chip } from '@mui/material';
+import { Box, Typography, Link as MuiLink, Button } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 import frontMatter from 'front-matter';
 
-import About from '../components/About';
+import About, { TAGLINE } from '../components/About';
 import Projects from '../components/Projects';
-import Contact from '../components/Contact';
-import SovereignSigil from '../components/SovereignSigil';
+import Contact, { CONTACT_EMAIL } from '../components/Contact';
 import Seo, { personJsonLd } from '../components/Seo';
 
 declare const require: {
@@ -30,14 +29,147 @@ interface Post {
   uploadDate: string;
 }
 
+const SectionHead: React.FC<{ title: string; link?: { to: string; label: string; external?: boolean } }> = ({ title, link }) => {
+  const theme = useTheme();
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 2, mb: 2 }}>
+      <Typography variant="overline" component="h2" sx={{ color: theme.palette.text.secondary, letterSpacing: 2, fontWeight: 700 }}>
+        {title}
+      </Typography>
+      {link && (
+        <MuiLink
+          {...(link.external ? { href: link.to } : { component: RouterLink, to: link.to })}
+          sx={{ fontSize: '0.8rem', color: theme.palette.primary.main, fontFamily: 'monospace', whiteSpace: 'nowrap' }}
+        >
+          {link.label} →
+        </MuiLink>
+      )}
+    </Box>
+  );
+};
+
+/* Curated evidence: every number here must match the linked post (see docs/DESIGN.md, "every claim measured"). */
+const evidence: { title: string; result: string; links: { label: string; url: string }[] }[] = [
+  {
+    title: 'Nesting letter parts onto stock sheets',
+    result: '109 real letter faces: 4 sheets laid out by hand, 2 with a true-shape heuristic (£291 → £146 of acrylic). CP-SAT on bounding rectangles: 3.',
+    links: [
+      { label: 'Case study', url: '/blog/nesting-letter-parts-heuristic-vs-or-tools' },
+      { label: 'Free tool', url: '/tools/sheet-nesting/' },
+    ],
+  },
+  {
+    title: 'When does a second machine pay off?',
+    result: 'A CNC router 85% busy ships 7.6% of jobs late. A leased second router pays once a late job costs more than about $270.',
+    links: [{ label: 'Simulation study', url: '/blog/discrete-event-simulation-second-machine' }],
+  },
+  {
+    title: 'Forecasting spare parts that rarely move',
+    result: '2,674 real part series: choosing the method per part cuts error 16.6% against an ERP-style average. 95% → 99% fill rate costs ~5× the capital.',
+    links: [{ label: 'Audit write-up', url: '/blog/forecasting-a-part-that-moves-twice-a-year' }],
+  },
+  {
+    title: 'Chunk size in retrieval (RAG)',
+    result: 'At a fixed 512-word context, ~100-word paragraphs win; 512-word chunks drop dense retrieval from 87% to 48%.',
+    links: [{ label: 'Ablation', url: '/blog/chunk-size-vs-retrieval-quality' }],
+  },
+  {
+    title: 'Queueing: why 90% busy hurts',
+    result: 'One machine, random jobs: going from 80% to 90% busy takes the average wait from 4 h to 9 h.',
+    links: [{ label: 'Learning note', url: '/blog/queueing-intuition-90-percent-busy' }],
+  },
+  {
+    title: 'Sign CAD → fabrication pipeline',
+    result: 'One spec file drives CAD, cut DXF, a technical PDF and renders behind QA gates; the first runs on new job types found 9 and then 8 real bugs.',
+    links: [{ label: 'Retrospective', url: '/blog/3d-sign-visualization-what-i-built-so-far' }],
+  },
+];
+
+const EvidenceSection: React.FC = () => {
+  const theme = useTheme();
+  return (
+    <Box component="section" id="work" sx={{ mb: 8, scrollMarginTop: '88px' }}>
+      <SectionHead title="Selected work" link={{ to: '/projects', label: 'All projects' }} />
+      <Box sx={{ border: `1px solid ${theme.palette.divider}`, borderRadius: 2, backgroundColor: theme.palette.background.paper, overflow: 'hidden' }}>
+        {evidence.map((e, i) => (
+          <Box key={e.title} sx={{ p: 2, borderTop: i === 0 ? 'none' : `1px solid ${theme.palette.divider}` }}>
+            <Typography component="h3" sx={{ fontWeight: 700, fontSize: '0.95rem', mb: 0.5 }}>
+              {e.title}
+            </Typography>
+            <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.65, mb: 0.75 }}>
+              {e.result}
+            </Typography>
+            <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+              {e.links.map((l) =>
+                l.url.startsWith('/tools/') ? (
+                  <MuiLink key={l.url} href={l.url} sx={{ fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main }}>
+                    {l.label} →
+                  </MuiLink>
+                ) : (
+                  <MuiLink key={l.url} component={RouterLink} to={l.url} sx={{ fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main }}>
+                    {l.label} →
+                  </MuiLink>
+                ),
+              )}
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+};
+
+const AuditOffer: React.FC = () => {
+  const theme = useTheme();
+  return (
+    <Box component="section" id="audit" sx={{ mb: 8, scrollMarginTop: '88px' }}>
+      <SectionHead title="Offer: measured material & quote audit" />
+      <Box sx={{ border: `1px solid ${theme.palette.primary.main}`, borderRadius: 2, backgroundColor: theme.palette.background.paper, p: { xs: 2, sm: 2.5 } }}>
+        <Typography variant="body1" sx={{ fontWeight: 600, mb: 1 }}>
+          For sign and laser shops: find out what your nesting and your quotes are costing you, on your own files.
+        </Typography>
+        <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.7, mb: 1 }}>
+          Send the cut files (DXF) from the last 4–8 weeks of jobs and how many sheets you actually used. You get back a one-page
+          finding:
+        </Typography>
+        <Box component="ol" sx={{ pl: 2.5, m: 0, mb: 1.5, color: theme.palette.text.secondary }}>
+          {[
+            'how many sheets the same parts need when nested tightly, and the difference in money;',
+            'cutting time estimated from cut length and pierce count, next to the times you quoted;',
+            'where the money leaks, in one page you can act on.',
+          ].map((li) => (
+            <Typography key={li} component="li" variant="body2" sx={{ lineHeight: 1.7 }}>
+              {li}
+            </Typography>
+          ))}
+        </Box>
+        <Typography variant="body2" sx={{ color: theme.palette.text.primary, lineHeight: 1.7, mb: 2 }}>
+          The first five shops get it free, in exchange for permission to publish an anonymised case study (no shop or client names,
+          no artwork).
+        </Typography>
+        <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', alignItems: 'center' }}>
+          <Button variant="contained" href={`mailto:${CONTACT_EMAIL}?subject=Material%20%26%20quote%20audit`}>
+            Ask for an audit
+          </Button>
+          <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
+            Rather do it yourself? The{' '}
+            <MuiLink href="/tools/sheet-nesting/" sx={{ color: theme.palette.primary.main }}>
+              nesting tool
+            </MuiLink>{' '}
+            is free and runs in your browser.
+          </Typography>
+        </Box>
+      </Box>
+    </Box>
+  );
+};
+
 const RecentWritingSection: React.FC = () => {
   const theme = useTheme();
   const [posts, setPosts] = useState<Post[]>([]);
 
   useEffect(() => {
-    const slugs: string[] = markdownFiles.keys().map((f: string) =>
-      f.replace('./', '').replace('.md', '')
-    );
+    const slugs: string[] = markdownFiles.keys().map((f: string) => f.replace('./', '').replace('.md', ''));
 
     Promise.all(
       slugs.map((slug) =>
@@ -51,9 +183,9 @@ const RecentWritingSection: React.FC = () => {
                 title: attributes.title || slug.replace(/-/g, ' '),
                 uploadDate: attributes.uploadDate || '',
               };
-            })
-        )
-      )
+            }),
+        ),
+      ),
     ).then((results) => {
       const sorted = results
         .filter((p) => p.uploadDate)
@@ -65,127 +197,35 @@ const RecentWritingSection: React.FC = () => {
   if (posts.length === 0) return null;
 
   return (
-    <Box id="writing" sx={{ mb: theme.spacing(8) }}>
-      <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', mb: theme.spacing(3) }}>
-        <Typography
-          variant="overline"
-          sx={{ color: theme.palette.text.secondary, letterSpacing: 2, fontWeight: 700 }}
-        >
-          Writing
-        </Typography>
-        <MuiLink
-          component={RouterLink}
-          to="/blog"
-          sx={{ fontSize: '0.8rem', color: theme.palette.primary.main, fontFamily: 'monospace' }}
-        >
-          All posts ({posts.length}) →
-        </MuiLink>
-      </Box>
-
-      <Typography variant="body2" sx={{ color: theme.palette.text.secondary, mb: theme.spacing(3) }}>
-        Thoughts on backend architecture, local LLMs, and systems engineering.
-      </Typography>
-
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: theme.spacing(2) }}>
-        {posts.map((post) => (
-          <Card
+    <Box component="section" id="writing" sx={{ mb: 8 }}>
+      <SectionHead title="Latest writing" link={{ to: '/blog', label: `All posts (${posts.length})` }} />
+      <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+        {posts.slice(0, 5).map((post) => (
+          <Box
+            component="li"
             key={post.slug}
-            elevation={0}
             sx={{
-              border: `1px solid ${theme.palette.divider}`,
-              backgroundColor: theme.palette.background.paper,
-              borderRadius: 2,
-              transition: 'all 0.2s ease',
-              '&:hover': {
-                borderColor: theme.palette.primary.main,
-                boxShadow: '0 4px 20px rgba(245, 158, 11, 0.08)',
-                transform: 'translateY(-1px)',
-              },
+              display: 'flex',
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+              gap: 2,
+              py: 1.25,
+              borderBottom: `1px solid ${theme.palette.divider}`,
             }}
           >
-            <CardContent sx={{ p: theme.spacing(2.5), '&:last-child': { pb: theme.spacing(2.5) } }}>
-              <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
-                <MuiLink
-                  component={RouterLink}
-                  to={`/blog/${post.slug}`}
-                  underline="none"
-                  sx={{
-                    fontWeight: 700,
-                    fontSize: '1rem',
-                    color: theme.palette.text.primary,
-                    '&:hover': { color: theme.palette.primary.main },
-                  }}
-                >
-                  {post.title}
-                </MuiLink>
-
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  <Chip
-                    label="TR"
-                    size="small"
-                    sx={{
-                      fontFamily: 'monospace',
-                      fontSize: '0.65rem',
-                      height: 18,
-                      backgroundColor: 'transparent',
-                      border: `1px solid ${theme.palette.divider}`,
-                      color: theme.palette.text.secondary,
-                    }}
-                  />
-                  <Typography
-                    variant="caption"
-                    sx={{ color: theme.palette.text.secondary, fontFamily: 'monospace' }}
-                  >
-                    {new Date(post.uploadDate).toLocaleDateString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '.')}
-                  </Typography>
-                </Box>
-              </Box>
-            </CardContent>
-          </Card>
+            <MuiLink
+              component={RouterLink}
+              to={`/blog/${post.slug}`}
+              underline="none"
+              sx={{ fontWeight: 600, fontSize: '0.95rem', color: theme.palette.text.primary, '&:hover': { color: theme.palette.primary.main } }}
+            >
+              {post.title}
+            </MuiLink>
+            <Typography variant="caption" sx={{ color: theme.palette.text.secondary, fontFamily: 'monospace', whiteSpace: 'nowrap' }}>
+              {new Date(post.uploadDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'short' })}
+            </Typography>
+          </Box>
         ))}
-      </Box>
-    </Box>
-  );
-};
-
-const SovereignFooter: React.FC = () => {
-  const theme = useTheme();
-
-  return (
-    <Box
-      component="footer"
-      sx={{
-        pt: theme.spacing(5),
-        pb: theme.spacing(4),
-        borderTop: `1px solid ${theme.palette.divider}`,
-        mt: theme.spacing(8),
-        display: 'flex',
-        flexDirection: { xs: 'column', sm: 'row' },
-        alignItems: { xs: 'flex-start', sm: 'center' },
-        justifyContent: 'space-between',
-        gap: 2,
-        backgroundColor: 'transparent', // Seamless blend with dark background
-      }}
-    >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-        <SovereignSigil size={24} color={theme.palette.primary.main} />
-        <Box>
-          <Typography variant="body2" sx={{ fontWeight: 700, color: theme.palette.text.primary }}>
-            Yiğit Çelik
-          </Typography>
-          <Typography variant="caption" sx={{ color: theme.palette.text.secondary, display: 'block', mt: 0.25 }}>
-            Backend Systems & AI Architect · Industrial Engineering
-          </Typography>
-        </Box>
-      </Box>
-
-      <Box sx={{ textAlign: { xs: 'left', sm: 'right' } }}>
-        <Typography variant="caption" sx={{ color: theme.palette.text.secondary, fontFamily: 'monospace', display: 'block' }}>
-          Manisa, TR // Sovereign Base
-        </Typography>
-        <Typography variant="caption" sx={{ color: theme.palette.primary.main, fontFamily: 'monospace', display: 'block', mt: 0.25, fontWeight: 600 }}>
-          yigitc.tech · MMXXVI
-        </Typography>
       </Box>
     </Box>
   );
@@ -197,21 +237,24 @@ const HomePage: React.FC = () => {
   return (
     <Box>
       <Seo
-        title="Yiğit Çelik — Backend, Applied AI & Sign CAD"
-        description="Portfolio of Yiğit Çelik: backend systems (auth, queues), applied AI & decision science (OR-Tools, AHP/TOPSIS, F1 analytics) and parametric sign CAD with photoreal renders."
+        title="Yiğit Çelik — optimisation & applied AI for small manufacturers"
+        description={`${TAGLINE} Industrial-engineering student: free sheet-nesting tool, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.`}
         path="/"
         type="profile"
+        image="/images/og/home.png"
         jsonLd={personJsonLd}
       />
       <About />
+      <Box sx={{ mt: 4 }} />
+      <EvidenceSection />
+      <AuditOffer />
       <RecentWritingSection />
       <Box id="projects" sx={{ mb: theme.spacing(8) }}>
         <Projects compact />
       </Box>
-      <Box id="contact">
+      <Box id="contact" sx={{ scrollMarginTop: '88px' }}>
         <Contact />
       </Box>
-      <SovereignFooter />
     </Box>
   );
 };

@@ -144,10 +144,10 @@ const ProjectPage: React.FC = () => {
       {project.links.length > 0 && (
         <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: 4 }}>
           {project.links.map((l) => {
-            const external = l.url.startsWith('http');
+            const external = l.url.startsWith('http') || l.url.startsWith('/tools/') || l.url.startsWith('/demos/');
             const icon = l.url.includes('github.com') ? <GitHubIcon sx={{ fontSize: 16 }} /> : <LaunchIcon sx={{ fontSize: 16 }} />;
             return external ? (
-              <Button key={l.url} href={l.url} target="_blank" rel="noopener" variant="outlined" size="small" startIcon={icon}>
+              <Button key={l.url} href={l.url} {...(l.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} variant="outlined" size="small" startIcon={icon}>
                 {l.label}
               </Button>
             ) : (
@@ -198,6 +198,14 @@ const ProjectPage: React.FC = () => {
           </Box>
         </Box>
       )}
+
+      <Typography variant="body2" sx={{ color: theme.palette.text.secondary, mb: 5 }}>
+        A similar problem in your shop or team?{' '}
+        <MuiLink href="mailto:yigitcelik798@gmail.com" sx={{ color: theme.palette.primary.main }}>
+          Email me
+        </MuiLink>{' '}
+        with the files or a short description.
+      </Typography>
 
       {related.length > 0 && (
         <Box component="section" sx={{ borderTop: `1px solid ${theme.palette.divider}`, pt: 4 }}>

@@ -1,6 +1,7 @@
 // src/pages/ProjectsPage.tsx
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, Link as MuiLink } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 import Projects from '../components/Projects';
 import Seo from '../components/Seo';
@@ -19,7 +20,8 @@ const ProjectsPage: React.FC = () => {
     <Box sx={{ py: theme.spacing(4) }}>
       <Seo
         title="Projects — Yiğit Çelik"
-        description="Sign design & parametric CAD, applied AI / decision science and backend systems projects by Yiğit Çelik."
+        description="Optimisation & decision science, 3D sign design & parametric CAD, product visualisation and backend projects by Yiğit Çelik — each with the problem, the approach and a measured result."
+        image="/images/og/projects.png"
         path="/projects"
         jsonLd={jsonLd}
       />
@@ -27,8 +29,12 @@ const ProjectsPage: React.FC = () => {
         Projects
       </Typography>
       <Typography variant="body1" sx={{ color: theme.palette.text.secondary, mb: 3 }}>
-        3D sign design, applied AI &amp; decision science, and backend systems — each with a write-up of the problem, the approach
-        and the result.
+        Optimisation &amp; decision science, 3D sign design and parametric CAD, product visualisation, and the backend projects I
+        started with. Each has a write-up of the problem, the approach and the measured result. Longer studies are under{' '}
+        <MuiLink component={RouterLink} to="/blog" sx={{ color: theme.palette.primary.main }}>
+          Writing
+        </MuiLink>
+        .
       </Typography>
       <Projects />
     </Box>

@@ -1,6 +1,6 @@
 ---
 title: "Lambda Expressions in Java"
-uploadDate: "10-10-2024"
+uploadDate: "2024-10-10"
 category: "learning-notes"
 tags: ["Java"]
 ---

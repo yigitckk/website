@@ -54,12 +54,12 @@ const StatusChip: React.FC<{ status: string }> = ({ status }) => {
 const IdeaLink: React.FC<{ link: { label: string; url: string } }> = ({ link }) => {
   const theme = useTheme();
   const sx = { fontSize: '0.78rem', fontFamily: 'monospace', color: theme.palette.primary.main, whiteSpace: 'nowrap' as const };
-  return link.url.startsWith('/') ? (
+  return link.url.startsWith('/') && !link.url.startsWith('/tools/') && !link.url.startsWith('/demos/') ? (
     <MuiLink component={RouterLink} to={link.url} sx={sx}>
       {link.label} →
     </MuiLink>
   ) : (
-    <MuiLink href={link.url} target="_blank" rel="noopener" sx={sx}>
+    <MuiLink href={link.url} {...(link.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} sx={sx}>
       {link.label} →
     </MuiLink>
   );
@@ -75,8 +75,9 @@ const IdeasPage: React.FC = () => {
     <Box sx={{ py: theme.spacing(4) }}>
       <Seo
         title="Ideas & directions — Yiğit Çelik"
-        description="Product ideas, engineering studies, research directions and business-model notes Yiğit Çelik is exploring — with an honest status for each."
+        description="Tools, measured studies, research directions and business-model notes around optimisation and applied AI for small manufacturers — each with an honest status: exploring, building or shipped."
         path="/ideas"
+        image="/images/og/ideas.png"
       />
 
       <Typography variant="h4" component="h1" sx={{ fontWeight: 700, fontSize: { xs: '1.6rem', sm: '2rem' }, mb: 0.5 }}>
@@ -86,8 +87,9 @@ const IdeasPage: React.FC = () => {
         Last updated: {formatDate(ideas.updated)}
       </Typography>
       <Typography variant="body1" sx={{ color: theme.palette.text.secondary, lineHeight: 1.7, mb: 2 }}>
-        Things I'm exploring, not promises. Most of these will change shape or be dropped; the ones that ship get a write-up and a
-        link. What I'm doing this week is on{' '}
+        Everything here serves one direction: optimisation, applied AI and decision science for small manufacturers. These are
+        things I'm exploring, not promises. Most will change shape or be dropped; the ones that ship get a write-up and a link.
+        What I'm doing this week is on{' '}
         <MuiLink component={RouterLink} to="/now" sx={{ color: theme.palette.primary.main }}>
           /now
         </MuiLink>

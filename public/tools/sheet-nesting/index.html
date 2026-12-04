@@ -10,8 +10,13 @@
 <meta property="og:description" content="DXF in → true-shape nested sheets, utilisation %, material cost and DXF out. Free, runs locally in the browser.">
 <meta property="og:url" content="https://yigitc.tech/tools/sheet-nesting/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://yigitc.tech/images/og/sheet-nesting.png">
+<meta property="og:site_name" content="yigitc.tech">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f7f5">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
   // theme: ?theme=… > the site's saved pick (localStorage.themeChoice) > OS preference
   (function () {
@@ -22,14 +27,20 @@
   })();
 </script>
 <style>
-  :root { --bg:#f7f7f5; --paper:#ffffff; --fg:#1f2328; --muted:#5b6470; --line:#e3e3df; --acc:#0b5cad; --acc2:#a8520a; --sheet:#eef2f6; --sheetline:#94a3b8; --bad:#c62828; --ok:#1b7f3b; --chip:#f1f3f5; }
-  :root[data-theme=dark] { --bg:#16181d; --paper:#1d2027; --fg:#e6e6e3; --muted:#9aa3ad; --line:#2c3038; --acc:#7cc4f0; --acc2:#f5a524; --sheet:#232832; --sheetline:#4b5563; --bad:#f87171; --ok:#4ade80; --chip:#262a33; }
+  /* site tokens (docs/DESIGN.md): --acc = primary (amber), --info = data/secondary (blue) */
+  :root { --bg:#f7f7f5; --paper:#ffffff; --fg:#16181d; --muted:#4b5563; --line:#e3e3df; --acc:#a8520a; --info:#0b5cad; --acc2:#b45309; --sheet:#eef2f6; --sheetline:#94a3b8; --bad:#c62828; --ok:#1b7f3b; --chip:#f1f3f5; }
+  :root[data-theme=dark] { --bg:#16181d; --paper:#1d2027; --fg:#e9ebee; --muted:#a9b0bb; --line:#343944; --acc:#f5a524; --info:#7cc4f0; --acc2:#fbbf24; --sheet:#232832; --sheetline:#4b5563; --bad:#f87171; --ok:#4ade80; --chip:#262a33; }
   * { box-sizing:border-box; }
   html { background:var(--bg); }
   body { margin:0 auto; max-width:1120px; padding:20px 18px 48px; font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
   a { color:var(--acc); }
-  header .top { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); margin-bottom:14px; gap:12px; flex-wrap:wrap; }
-  header .top a { color:var(--muted); text-decoration:none; } header .top a:hover { color:var(--acc); }
+  .sitebar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:0 0 14px; margin-bottom:18px; border-bottom:1px solid var(--line); font-size:13.5px; }
+  .sitebar a { color:var(--muted); text-decoration:none; } .sitebar a:hover { color:var(--acc); }
+  .sitebar .brand { display:inline-flex; align-items:center; gap:8px; color:var(--fg); font:700 14px ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .sitebar nav { display:flex; gap:16px; flex-wrap:wrap; }
+  .crumb { font-size:13px; color:var(--muted); margin-bottom:8px; } .crumb a { color:var(--muted); } .crumb a:hover { color:var(--acc); }
+  footer.site { margin-top:28px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:10px; }
+  footer.site nav { display:flex; gap:16px; flex-wrap:wrap; } footer.site a { color:var(--muted); text-decoration:none; } footer.site a:hover { color:var(--acc); }
   h1 { font-size:26px; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em; }
   .lede { color:var(--muted); margin:0 0 10px; max-width:780px; }
   .privacy { display:inline-flex; gap:8px; align-items:center; font-size:13px; padding:5px 10px; border:1px solid var(--line); border-radius:999px; background:var(--paper); }
@@ -43,7 +54,7 @@
   .btn { font:inherit; font-size:14px; padding:7px 14px; border-radius:8px; border:1px solid var(--line); background:var(--chip); color:var(--fg); cursor:pointer; }
   .btn:hover { border-color:var(--acc); }
   .btn.primary { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:600; }
-  :root[data-theme=dark] .btn.primary { color:#0b1520; }
+  :root[data-theme=dark] .btn.primary { color:#16181d; }
   .btn:disabled { opacity:.5; cursor:not-allowed; }
   .btn.sm { font-size:12.5px; padding:4px 9px; }
   .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
@@ -96,8 +107,10 @@
 </style>
 </head>
 <body>
+<div class="sitebar"><a class="brand" href="/" aria-label="yigitc.tech home"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5 10 15l4.5-6.5M10 15v8.5"/><path d="M26.5 11.2a5.6 6.4 0 1 0 0 8.6"/><path d="M22 22.6v1.6l-1.6 1.6"/></g></svg>yigitc.tech</a>
+  <nav><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav></div>
 <header>
-  <div class="top"><a href="/">← yigitc.tech</a><span><a href="/blog/nesting-letter-parts-heuristic-vs-or-tools">How it works &amp; benchmark</a></span></div>
+  <div class="crumb"><a href="/">Home</a> / Tools / Sheet nesting · <a href="/blog/nesting-letter-parts-heuristic-vs-or-tools">How it works &amp; benchmark</a></div>
   <h1>Sheet Nesting for sign &amp; laser shops</h1>
   <p class="lede">Drop your DXF cut files, set the sheet and the gap, and get true-shape nested sheets with utilisation, material cost and a cut-ready DXF per sheet. Letters drop into each other's counters, parts rotate in 90° steps. Free, no sign-up.</p>
   <div class="privacy">🔒 <span><b>Files never leave your browser.</b> Everything is parsed and nested on your computer; nothing is uploaded.</span></div>
@@ -203,9 +216,14 @@
 </section>
 
 <section class="card cta">
-  <p><b>Want this inside your own workflow?</b> I build small CAD tools for sign shops: nesting tied to your quoting, CorelDRAW / LightBurn-ready exports, letter files from a spec. I also make 3D sign mockups with fabrication DXFs.</p>
+  <p><b>Want the numbers for your own shop?</b> In a <a href="/#audit">measured material &amp; quote audit</a> I run your last 4–8 weeks of cut files and compare sheets needed with sheets used, and cutting time with quoted time, on one page. The first five shops get it free, for an anonymised case study. I also build small CAD tools (nesting tied to your quoting, exports for your cutting software) and 3D sign mockups with fabrication DXFs.</p>
   <a class="btn primary" href="mailto:yigitcelik798@gmail.com?subject=Sheet%20nesting%20tool" style="text-decoration:none">Email me</a>
 </section>
+
+<footer class="site">
+  <nav><a href="/">Home</a><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav>
+  <div>Yiğit Çelik · optimisation, applied AI &amp; industrial engineering · free tool, no tracking, files stay in your browser</div>
+</footer>
 
 <script src="dxf.js"></script>
 <script src="nest.js"></script>

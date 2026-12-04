@@ -80,7 +80,7 @@ The lesson is not "heuristics beat solvers". Get the model right first, then pic
 
 Pick a sheet, a gap and a method; the bottom-left heuristic runs in your browser on the same 109 outlines. CP-SAT and sparrow layouts are replayed from the Python benchmark.
 
-<iframe src="/demos/letter-nesting/index.html" title="Letter nesting demo: real letter outlines on stock sheets" height="1000"></iframe>
+<iframe src="/demos/letter-nesting/index.html" title="Letter nesting demo: real letter outlines on stock sheets" height="885"></iframe>
 
 If the embed doesn't load, [open the demo on its own page](/demos/letter-nesting/index.html). It is one HTML file plus a 68 KB JSON of outlines, with no libraries. The browser version uses a 5 mm grid by default (switch to 2.5 mm to match the benchmark), which makes it slightly less tight.
 

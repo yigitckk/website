@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nesting real letter faces onto stock sheets</title>
 <style>
-  :root { --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --acc:#0b72d9; --panel:#f8fafc; --sheet:#f1f5f9; --sheetline:#94a3b8; --box:#cbd5e1; --bad:#dc2626; }
-  :root.dark { --bg:#12151c; --fg:#e5e7eb; --muted:#9ca3af; --line:#2a2f3a; --acc:#38bdf8; --panel:#171b24; --sheet:#1b202b; --sheetline:#475569; --box:#475569; --bad:#f87171; }
+  :root { --bg:#ffffff; --fg:#16181d; --muted:#4b5563; --line:#e3e3df; --acc:#0b5cad; --panel:#f7f7f5; --sheet:#f1f5f9; --sheetline:#94a3b8; --box:#cbd5e1; --bad:#c62828; }
+  :root.dark { --bg:#1d2027; --fg:#e9ebee; --muted:#a9b0bb; --line:#343944; --acc:#7cc4f0; --panel:#23272f; --sheet:#1b202b; --sheetline:#475569; --box:#475569; --bad:#f87171; }
   * { box-sizing:border-box; }
-  body { margin:0; padding:14px; font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  body { margin:0; padding:14px; font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
   h1 { font-size:15px; margin:0 0 8px; }
   .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
   .ctl { flex:1 1 170px; }
@@ -304,6 +305,15 @@
     benchTable(); run();
   }).catch(e => { $('msg').textContent = 'Could not load data.json: ' + e; });
 })();
+</script>
+<script>
+  // opened on its own (not embedded in the post): add the site's back-links
+  if (window.self === window.top) {
+    var b = document.createElement('div');
+    b.style.cssText = 'display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--line)';
+    b.innerHTML = '<a href="/" style="color:var(--muted);text-decoration:none">← yigitc.tech</a><a href="/blog/nesting-letter-parts-heuristic-vs-or-tools" style="color:var(--muted);text-decoration:none">Read the write-up →</a>';
+    document.body.insertBefore(b, document.body.firstChild);
+  }
 </script>
 </body>
 </html>

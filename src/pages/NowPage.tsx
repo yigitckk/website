@@ -32,6 +32,22 @@ export const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children
   );
 };
 
+/** Internal link: SPA routes go through the router; static /tools/ and /demos/ pages need a plain <a>. */
+export const PageLink: React.FC<{ url: string; label: string }> = ({ url, label }) => {
+  const theme = useTheme();
+  const sx = { fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main };
+  const plain = !url.startsWith('/') || url.startsWith('/tools/') || url.startsWith('/demos/');
+  return plain ? (
+    <MuiLink href={url} sx={sx}>
+      {label} →
+    </MuiLink>
+  ) : (
+    <MuiLink component={RouterLink} to={url} sx={sx}>
+      {label} →
+    </MuiLink>
+  );
+};
+
 const NowPage: React.FC = () => {
   const theme = useTheme();
   const items = now.now as NowItem[];
@@ -46,8 +62,9 @@ const NowPage: React.FC = () => {
     <Box sx={{ py: theme.spacing(4) }}>
       <Seo
         title="Now — Yiğit Çelik"
-        description="What Yiğit Çelik is working on right now: 3D sign & product visualization, one shipped artifact a week, operations research and ML engineering."
+        description="What Yiğit Çelik is working on now: launching a free sheet-nesting tool, measured material & quote audits for sign shops, a weekly optimisation / applied-AI project ladder, and a research semester in Lisbon."
         path="/now"
+        image="/images/og/now.png"
       />
 
       <Typography variant="h4" component="h1" sx={{ fontWeight: 700, fontSize: { xs: '1.6rem', sm: '2rem' }, mb: 0.5 }}>
@@ -84,16 +101,9 @@ const NowPage: React.FC = () => {
                 </Box>
               )}
               {it.links && (
-                <Stack direction="row" gap={2} sx={{ mt: 1 }}>
+                <Stack direction="row" flexWrap="wrap" columnGap={2} rowGap={0.5} sx={{ mt: 1 }}>
                   {it.links.map((l) => (
-                    <MuiLink
-                      key={l.url}
-                      component={RouterLink}
-                      to={l.url}
-                      sx={{ fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main }}
-                    >
-                      {l.label} →
-                    </MuiLink>
+                    <PageLink key={l.url} url={l.url} label={l.label} />
                   ))}
                 </Stack>
               )}
@@ -115,12 +125,9 @@ const NowPage: React.FC = () => {
                 {s.text}
               </Typography>
               {s.link && (
-                <MuiLink
-                  href={s.link.url}
-                  sx={{ display: 'inline-block', mt: 1, fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main }}
-                >
-                  {s.link.label} →
-                </MuiLink>
+                <Box sx={{ mt: 1 }}>
+                  <PageLink url={s.link.url} label={s.link.label} />
+                </Box>
               )}
             </Box>
           ))}
@@ -137,7 +144,7 @@ const NowPage: React.FC = () => {
           }}
         >
           <Typography variant="body2" sx={{ color: theme.palette.text.primary, lineHeight: 1.6 }}>
-            Have a sign, a product or a CAD workflow in mind? Send the dimensions or a photo and I'll reply with how I'd approach it.
+            Have cut files to audit, a sign to visualise or a workflow to automate? Send a DXF, a photo or the dimensions and I'll reply with how I'd approach it.
           </Typography>
           <Button variant="contained" href={`mailto:${CONTACT_EMAIL}?subject=Project%20inquiry`} sx={{ flexShrink: 0 }}>
             Email me
@@ -145,7 +152,7 @@ const NowPage: React.FC = () => {
         </Box>
         <Typography sx={{ fontFamily: 'monospace', fontSize: '0.75rem', color: theme.palette.text.secondary, mt: 1 }}>
           {CONTACT_EMAIL} · examples in{' '}
-          <MuiLink component={RouterLink} to="/projects?category=3d-sign-design" sx={{ color: theme.palette.primary.main }}>
+          <MuiLink component={RouterLink} to="/projects" sx={{ color: theme.palette.primary.main }}>
             projects
           </MuiLink>
         </Typography>

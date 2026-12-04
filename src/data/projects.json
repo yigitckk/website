@@ -1,27 +1,77 @@
 {
   "categories": [
     {
+      "slug": "applied-ai",
+      "label": "Optimisation, data & decision science",
+      "description": "Operations research, statistics and decision models applied to real business questions, each with a measured result and its limits."
+    },
+    {
       "slug": "3d-sign-design",
-      "label": "3D Modeling & Sign Design",
+      "label": "3D sign design & parametric CAD",
       "description": "Parametric CAD, fabrication-ready DXF/PDF packages and photoreal Blender renders for architectural signage."
     },
     {
       "slug": "product-visualization",
-      "label": "3D Product Visualization & E-commerce Listings",
+      "label": "Product visualisation & listings",
       "description": "Photoreal product renders and listing infographics generated from one true-to-scale model, so every image and every number agrees."
     },
     {
-      "slug": "applied-ai",
-      "label": "Applied AI & Decision Science",
-      "description": "Operations research, statistics and decision models applied to real business questions."
-    },
-    {
       "slug": "backend",
-      "label": "Backend & Systems",
+      "label": "Backend & systems",
       "description": "Services built from first principles: auth, queues, real-time multiplayer."
     }
   ],
   "projects": [
+    {
+      "slug": "sheet-nesting-tool",
+      "title": "Sheet Nesting — free true-shape DXF nesting for sign & laser shops",
+      "category": "applied-ai",
+      "summary": "The heuristic from my nesting study, shipped as a browser tool: DXF in, nested sheets, utilisation, material cost and a cut-ready DXF out. On 109 real letter faces it needs 2 sheets where hand-laid rows need 4.",
+      "date": "2026-12-04",
+      "status": "live",
+      "cover": "/images/projects/sheet-nesting-tool/cover.webp",
+      "coverAlt": "Sheet 1 of the Sheet Nesting tool's result for its sample sign file: letters nested true-shape on a 2440 × 1220 mm sheet (screenshot of the live tool).",
+      "ogImage": "/images/projects/sheet-nesting-tool/og.jpg",
+      "gallery": [
+        {
+          "src": "/images/projects/sheet-nesting-tool/result.webp",
+          "alt": "Sheet Nesting result for the sample file: 2 sheets, utilisation, material used, per-sheet DXF/SVG/PNG export",
+          "caption": "The tool's result panel on its built-in sample file (60 parts, 2 sheets, 0.2 s)."
+        },
+        {
+          "src": "/images/blog/letter-nesting/layouts-batch-faces.webp",
+          "alt": "Five layouts of the same 109 letter faces on 2440 × 1220 sheets",
+          "caption": "The benchmark behind the tool: rows by hand (4 sheets), rectangle packers and CP-SAT (3), true-shape bottom-left (2)."
+        },
+        {
+          "src": "/images/blog/letter-nesting/bbox-fill.webp",
+          "alt": "Part area as a share of its bounding rectangle",
+          "caption": "Why rectangles lose: the median letter fills 56% of its own bounding box."
+        }
+      ],
+      "tags": [
+        "Operations research",
+        "Nesting",
+        "JavaScript",
+        "Web Worker",
+        "DXF"
+      ],
+      "links": [
+        {
+          "label": "Open the tool",
+          "url": "/tools/sheet-nesting/"
+        },
+        {
+          "label": "Case study",
+          "url": "/blog/nesting-letter-parts-heuristic-vs-or-tools"
+        }
+      ],
+      "sections": {
+        "problem": "Sign and laser shops cut letters and logos out of expensive acrylic and aluminium-composite sheets. Laying parts out in rows by hand wastes material, and dedicated nesting software is either expensive or another subscription. In my own [nesting study](/blog/nesting-letter-parts-heuristic-vs-or-tools), hand-style rows needed **4** sheets for 109 real letter faces, where a true-shape heuristic needed **2** (£291 → £146 of 3 mm acrylic).",
+        "approach": "- Ported the study's **true-shape bottom-left heuristic** to the browser: the sheet becomes a grid, each part (in every allowed rotation) is drawn onto it grown by half the gap, and parts go largest first to the left-most, then lowest, free position.\n- Letter counters stay free, so small parts nest inside an O or a D.\n- A small built-in DXF parser (polylines, lines, arcs, circles, ellipses, splines, blocks; mm or inch); nesting runs in a Web Worker so the page stays responsive.\n- Export: one R12 DXF per sheet (or all sheets in one), every cut contour a closed polyline on layer `NEST_CUT`.\n- **Files never leave the browser**: nothing is uploaded.",
+        "result": "A free tool anyone can run on their own files, with utilisation, material used and sheet cost per run. The engine is the same code the benchmark measured, so the study's numbers describe what the tool does. Limits are listed on the tool page: it is a nesting layout, not CAM (no lead-ins, tabs or tool-path order), rotation is in 90° steps, and the grid makes real gaps up to one cell larger than the value set."
+      }
+    },
     {
       "slug": "halo-lit-channel-letter-sign",
       "title": "Halo-lit reverse channel letter sign — parametric CAD + night-scene render",
@@ -650,7 +700,7 @@
       "sections": {
         "problem": "Not \"how to use an auth library\" — the full shape of an auth system: where the trust boundaries are, what a token actually promises, and what operations look like when you own the whole stack.",
         "approach": "- Short-lived **JWT access tokens** + long-lived, DB-backed **refresh tokens** (revocable → \"sign out everywhere\").\n- A **blacklist** for pre-expiry access-token kills on logout, with TTL cleanup.\n- Sessions as first-class records (IP + user-agent) with per-device revocation.\n- Login rate limit: **5 requests / IP / 5 min**.\n- structlog + request-ID middleware from day one; deployed on an Oracle Cloud VPS behind nginx with TLS.",
-        "result": "Nine endpoints covering the whole lifecycle (`/auth/register`, `/login`, `/refresh`, `/revoke`, `/revoke-all`, `/logout`, `/me`, `/sessions`, `DELETE /sessions/{id}`). Lessons from the postmortem: every \"temporary\" record needs an owner for its end of life, and rate limiting behind a proxy is a trust decision on `X-Forwarded-For` — the first draft rate-limited the proxy itself."
+        "result": "Nine endpoints covering the whole lifecycle (`/auth/register`, `/login`, `/refresh`, `/revoke`, `/revoke-all`, `/logout`, `/me`, `/sessions`, `DELETE /sessions/{id}`). What it taught (see the README and the postmortem): why access and refresh tokens exist separately, why revoking a stateless JWT before expiry needs a blacklist, and where an in-memory rate limiter stops working (it resets on restart and isn't shared across processes)."
       }
     },
     {
@@ -691,7 +741,7 @@
       "sections": {
         "problem": "Installing Celery takes an afternoon; explaining what it does is another matter. The goal was to build the smallest thing that is genuinely a queue — push/pop/retry, competing consumers, dead-letter handling — and let every shortcut show where the real engineering is.",
         "approach": "- The queue is a Postgres table; the claim is `SELECT … FOR UPDATE SKIP LOCKED`, so competing workers never grab the same row and job state stays transactional with the business data.\n- Status enum `PENDING → RUNNING → COMPLETED / DEAD_LETTER`, bounded retries (`MAX_RETRIES = 5`) with the error message written on the row.\n- Dead-letter as quarantine, not deletion; structured JSON logs with request IDs.",
-        "result": "A queue reduced to four parts you can write down: **atomic claim + status column + retry policy + dead-letter quarantine**. The postmortem names the next fixes honestly — short claim transaction with a lease heartbeat, exponential backoff with jitter, `LISTEN/NOTIFY` instead of a 2-second busy poll."
+        "result": "A queue reduced to four parts you can write down: **atomic claim + status column + retry policy + dead-letter quarantine**. Next fixes, not built yet: a short claim transaction with a lease heartbeat, exponential backoff with jitter, and `LISTEN/NOTIFY` instead of a 2-second busy poll."
       }
     },
     {

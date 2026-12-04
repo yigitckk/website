@@ -3,6 +3,7 @@ title: "Forecasting a part that moves twice a year"
 uploadDate: "2026-10-29"
 category: "engineering-case-studies"
 tags: ["Forecasting", "Inventory", "Operations research", "Python"]
+summary: "2,674 real car-part series, 75.9% of months zero. Choosing the method per part on a validation window cuts test error 16.6% against an ERP-style average, and going from 95% to 99% fill rate costs about five times the capital."
 ---
 
 # Forecasting a part that moves twice a year

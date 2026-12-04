@@ -5,7 +5,7 @@ import { Box, Typography, IconButton } from '@mui/material';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import { useTheme } from '@mui/material/styles';
-import SovereignSigil from './SovereignSigil';
+import Monogram from './Monogram';
 
 interface NavBarProps {
   toggleTheme: () => void;
@@ -52,7 +52,7 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
         zIndex: theme.zIndex.appBar + 10,
       }}
     >
-      {/* Brand & Custom Sovereign Sigil */}
+      {/* Brand: YÇ monogram + domain */}
       <Box
         component={Link}
         to="/"
@@ -65,7 +65,7 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
           flexShrink: 0,
         }}
       >
-        <SovereignSigil size={22} color={theme.palette.primary.main} />
+        <Monogram size={22} color={theme.palette.primary.main} />
         <Typography
           sx={{
             fontWeight: 700,
@@ -101,7 +101,7 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
           </Typography>
         ))}
 
-        <IconButton size="small" onClick={toggleTheme} sx={{ color: theme.palette.text.secondary, ml: { xs: 0.25, sm: 0.5 } }}>
+        <IconButton size="small" onClick={toggleTheme} aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} sx={{ color: theme.palette.text.secondary, ml: { xs: 0.25, sm: 0.5 } }}>
           {themeMode === 'dark' ? <LightModeIcon sx={{ fontSize: 16 }} /> : <DarkModeIcon sx={{ fontSize: 16 }} />}
         </IconButton>
       </Box>

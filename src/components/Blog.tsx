@@ -96,26 +96,13 @@ const Blog: React.FC = () => {
 
   return (
     <Box sx={{ width: '100%', py: theme.spacing(4) }}>
-      <Seo title="Writing — Yiğit Çelik" description="Engineering case studies, learning notes with simulations, and 3D & CAD work — every number from a run I executed." path="/blog" />
+      <Seo title="Writing — Yiğit Çelik" description="Measured case studies in optimisation, simulation, forecasting and retrieval, learning notes with in-browser simulations, and 3D & CAD work — every number from a run I executed." image="/images/og/blog.png" path="/blog" />
       <Box sx={{ mb: theme.spacing(3) }}>
-        <Chip
-          label="ENGINEERING LOGS & LEARNING NOTES"
-          size="small"
-          sx={{
-            fontFamily: 'monospace',
-            fontSize: '0.72rem',
-            fontWeight: 600,
-            backgroundColor: 'transparent',
-            color: theme.palette.primary.main,
-            border: `1px solid ${theme.palette.primary.main}33`,
-            mb: 1.5,
-          }}
-        />
-        <Typography variant="h4" sx={{ fontWeight: 700, color: theme.palette.text.primary, mb: 1 }}>
-          Writing & Case Studies
+        <Typography variant="h4" component="h1" sx={{ fontWeight: 700, fontSize: { xs: '1.6rem', sm: '2rem' }, color: theme.palette.text.primary, mb: 1 }}>
+          Writing
         </Typography>
         <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
-          Make it, measure it, write it down: case studies, learning notes with simulations, and 3D & CAD work.
+          Make it, measure it, write it down. Case studies in optimisation, simulation, forecasting and retrieval, learning notes with in-browser simulations, and 3D &amp; CAD work. Every number comes from a run I executed, and every post ends with its limits.
         </Typography>
       </Box>
 

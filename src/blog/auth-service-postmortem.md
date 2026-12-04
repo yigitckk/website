@@ -3,17 +3,18 @@ title: "Auth Service — Project Postmortem"
 uploadDate: "2026-06-22"
 category: "engineering-case-studies"
 tags: ["Backend", "FastAPI", "JWT", "Postmortem"]
+summary: "First project in my backend foundation series: a FastAPI auth service with JWT access and refresh tokens, sessions, revocation and structured logging, written up honestly."
 ---
 
 # Auth Service — Postmortem
 
-This project was initiated for my backend development skill build up. I was expecting to gain experience in software development processes.
+I started this project to build up my backend development skills and to get experience with a real software development process.
 
 ---
 
 ## What I Set Out to Build
 
-It was projected to be a basic login system with backend dev. concepts included. I was aiming to learn how to create the architecture, endpoints, database, and test them — and at the end have them covered in structured logging to make sense of them as if it's a real system where a developer tends to understand activities, errors and experience.
+It was meant to be a basic login system that covers the core backend development concepts. I was aiming to learn how to create the architecture, endpoints, database, and test them — and at the end have them covered in structured logging to make sense of them as if it's a real system where a developer tends to understand activities, errors and experience.
 
 ---
 
@@ -25,7 +26,7 @@ A standalone authentication service with register, login, logout, token refresh,
 
 ## Where I Got Stuck
 
-Refresh and access token distinguishment — plus you need to take into account that some users log out and some do not. Trying to understand what all those concepts are about and why they exist separately was hard at first.
+Telling refresh and access tokens apart, plus accounting for the fact that some users log out and some never do. Trying to understand what all those concepts are about and why they exist separately was hard at first.
 
 ---
 

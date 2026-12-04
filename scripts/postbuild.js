@@ -28,14 +28,16 @@ const person = {
   '@type': 'Person',
   name: 'Yiğit Çelik',
   url: SITE,
-  jobTitle: 'Backend Engineer · Applied AI · Sign CAD & 3D',
+  jobTitle: 'Industrial engineering student · optimisation & applied AI',
+  description: 'Optimisation and applied AI for small manufacturers, measured on their own data.',
+  knowsAbout: ['Operations research', 'Optimisation', 'Applied AI engineering', 'Machine learning', 'Decision science (MCDM)', 'Industrial engineering', 'Parametric CAD'],
   address: { '@type': 'PostalAddress', addressLocality: 'Manisa', addressCountry: 'TR' },
   sameAs: ['https://github.com/yigitckk', 'https://www.linkedin.com/in/yigitck/', 'https://x.com/yigitopt'],
 };
 
 function render({ route, title, description, image, type = 'website', jsonLd }) {
   const url = SITE + (route === '/' ? '/' : route);
-  const img = abs(image || '/images/projects/f1-strategy-lab/og.jpg');
+  const img = abs(image || '/images/og/home.png');
   const head = [
     `<title>${esc(title)}</title>`,
     `<meta data-rh="true" name="description" content="${esc(description)}">`,
@@ -72,9 +74,10 @@ const add = (r, lastmod) => routes.push({ loc: SITE + (r === '/' ? '/' : r), las
 
 const homeMeta = {
   route: '/',
-  title: 'Yiğit Çelik — Backend, Applied AI & Sign CAD',
+  title: 'Yiğit Çelik — optimisation & applied AI for small manufacturers',
   description:
-    'Portfolio of Yiğit Çelik: backend systems (auth, queues), applied AI & decision science (OR-Tools, AHP/TOPSIS, F1 analytics) and parametric sign CAD with photoreal renders.',
+    'Optimisation and applied AI for small manufacturers, measured on their own data. Industrial-engineering student: free sheet-nesting tool, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.',
+  image: '/images/og/home.png',
   type: 'profile',
   jsonLd: person,
 };
@@ -84,7 +87,8 @@ add('/');
 render({
   route: '/projects',
   title: 'Projects — Yiğit Çelik',
-  description: 'Sign design & parametric CAD, applied AI / decision science and backend systems projects by Yiğit Çelik.',
+  description: 'Optimisation & decision science, 3D sign design & parametric CAD, product visualisation and backend projects by Yiğit Çelik — each with the problem, the approach and a measured result.',
+  image: '/images/og/projects.png',
   jsonLd: {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -122,20 +126,27 @@ for (const p of projects) {
   add(`/projects/${p.slug}`, p.date);
 }
 
-render({ route: '/blog', title: 'Writing — Yiğit Çelik', description: 'Postmortems and notes on backend architecture, local LLMs and systems engineering.' });
+render({
+  route: '/blog',
+  title: 'Writing — Yiğit Çelik',
+  description: 'Measured case studies in optimisation, simulation, forecasting and retrieval, learning notes with in-browser simulations, and 3D & CAD work — every number from a run I executed.',
+  image: '/images/og/blog.png',
+});
 add('/blog');
 
 render({
   route: '/now',
   title: 'Now — Yiğit Çelik',
-  description: 'What Yiğit Çelik is working on right now: 3D sign & product visualization, one shipped artifact a week, operations research and ML engineering.',
+  description: 'What Yiğit Çelik is working on now: launching a free sheet-nesting tool, measured material & quote audits for sign shops, a weekly optimisation / applied-AI project ladder, and a research semester in Lisbon.',
+  image: '/images/og/now.png',
 });
 add('/now', JSON.parse(fs.readFileSync(path.join(root, 'src/data/now.json'), 'utf8')).updated);
 
 render({
   route: '/ideas',
   title: 'Ideas & directions — Yiğit Çelik',
-  description: 'Product ideas, engineering studies, research directions and business-model notes Yiğit Çelik is exploring — with an honest status for each.',
+  description: 'Tools, measured studies, research directions and business-model notes around optimisation and applied AI for small manufacturers — each with an honest status: exploring, building or shipped.',
+  image: '/images/og/ideas.png',
 });
 add('/ideas', JSON.parse(fs.readFileSync(path.join(root, 'src/data/ideas.json'), 'utf8')).updated);
 
@@ -150,9 +161,9 @@ for (const f of fs.readdirSync(blogDir).filter((x) => x.endsWith('.md'))) {
   render({
     route: `/blog/${slug}`,
     title: `${title} — Yiğit Çelik`,
-    description: body.slice(0, 155),
+    description: get('summary') || body.slice(0, 155),
     type: 'article',
-    image: get('ogImage') || get('cover') || undefined,
+    image: get('ogImage') || get('cover') || '/images/og/blog.png',
     jsonLd: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, url: `${SITE}/blog/${slug}`, author: { '@type': 'Person', name: 'Yiğit Çelik', url: SITE } },
   });
   add(`/blog/${slug}`);

@@ -1,0 +1,14 @@
+{
+  "name": "Yiğit Çelik — yigitc.tech",
+  "short_name": "yigitc.tech",
+  "description": "Measured optimisation and applied-AI work for small manufacturers; free sheet-nesting tool for sign & laser shops.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#16181d",
+  "theme_color": "#16181d",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

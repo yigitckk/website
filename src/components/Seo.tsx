@@ -12,7 +12,7 @@ interface SeoProps {
   jsonLd?: object | object[];
 }
 
-const DEFAULT_IMAGE = '/images/projects/f1-strategy-lab/og.jpg';
+const DEFAULT_IMAGE = '/images/og/home.png';
 
 const abs = (u: string) => (u.startsWith('http') ? u : `${SITE_URL}${u}`);
 
@@ -46,7 +46,9 @@ export const personJsonLd = {
   '@type': 'Person',
   name: 'Yiğit Çelik',
   url: SITE_URL,
-  jobTitle: 'Backend Engineer · Applied AI · Sign CAD & 3D',
+  jobTitle: 'Industrial engineering student · optimisation & applied AI',
+  description: 'Optimisation and applied AI for small manufacturers, measured on their own data.',
+  knowsAbout: ['Operations research', 'Optimisation', 'Applied AI engineering', 'Machine learning', 'Decision science (MCDM)', 'Industrial engineering', 'Parametric CAD'],
   address: { '@type': 'PostalAddress', addressLocality: 'Manisa', addressCountry: 'TR' },
   sameAs: ['https://github.com/yigitckk', 'https://www.linkedin.com/in/yigitck/', 'https://x.com/yigitopt'],
 };

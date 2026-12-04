@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "statuses": {
     "exploring": "Thinking it through, reading, sketching. May never happen.",
     "building": "Actively being made.",
@@ -8,46 +8,61 @@
   "groups": [
     {
       "slug": "products",
-      "title": "Products",
-      "description": "Small tools that grow out of the client work.",
+      "title": "Tools & offers for small shops",
+      "description": "Things that grow out of real shop problems. Each one starts as a measurement, not as a product.",
       "items": [
         {
-          "title": "Nesting / cutting-stock tool for sign shops",
-          "why": "Sign shops cut letters out of expensive acrylic and aluminium sheets; packing parts tighter is saved material on every job.",
-          "status": "exploring"
+          "title": "Sheet nesting tool for sign & laser shops",
+          "why": "Free, in-browser true-shape nesting: DXF in, nested sheets, utilisation, material cost and DXF out. Files never leave the browser.",
+          "status": "shipped",
+          "link": { "label": "Tool", "url": "/tools/sheet-nesting/" }
         },
         {
-          "title": "DXF sign template packs",
-          "why": "Cut-ready, tested letter and logo templates a shop can download and use instead of redrawing the same shapes.",
+          "title": "Measured material & quote audit",
+          "why": "A shop sends 4–8 weeks of cut files; I measure sheets needed vs used and cutting time vs quoted time, and send a one-page finding. First five free for an anonymised case study.",
+          "status": "building",
+          "link": { "label": "Offer", "url": "/#audit" }
+        },
+        {
+          "title": "Cutting-time and quote check from DXF",
+          "why": "Estimate cutting time from cut length and pierce count, then compare with what was quoted. Part of the audit first; a tool only if shops ask for it.",
           "status": "exploring"
         },
         {
           "title": "CAD as an API / MCP endpoint",
           "why": "Expose the parametric sign pipeline (spec in → geometry, drawing, DXF out) so other software and AI agents can call it directly.",
           "status": "exploring"
-        },
-        {
-          "title": "Job queue → agent task queue (open source)",
-          "why": "Extend my PostgreSQL-backed job queue into a queue for AI agent tasks: retries, budgets and an audit trail without extra infrastructure.",
-          "status": "exploring",
-          "link": { "label": "Job Queue", "url": "/projects/job-queue" }
         }
       ]
     },
     {
-      "slug": "engineering",
-      "title": "Engineering studies & demos queue",
+      "slug": "optimisation",
+      "title": "Operations research & decision science",
       "description": "Small, measured studies. Each one answers a single question with numbers and states its limits.",
       "items": [
         {
-          "title": "Cutting stock: nesting channel-letter DXFs onto sheets",
-          "why": "A simple heuristic vs. OR-Tools on real sign geometry, measured as % material saved.",
-          "status": "building"
+          "title": "Nesting channel-letter parts: heuristic vs OR-Tools",
+          "why": "109 real letter faces: 4 sheets by hand, 3 with CP-SAT on rectangles, 2 with a true-shape bottom-left heuristic.",
+          "status": "shipped",
+          "link": { "label": "Write-up", "url": "/blog/nesting-letter-parts-heuristic-vs-or-tools" }
         },
         {
-          "title": "Choosing a freelance niche with TOPSIS",
-          "why": "MCDM on my own market data, plus how much the ranking moves when the weights change.",
-          "status": "building"
+          "title": "Discrete-event simulation: a second machine",
+          "why": "When a leased second CNC router pays off, against overtime and a second shift, with confidence intervals.",
+          "status": "shipped",
+          "link": { "label": "Write-up", "url": "/blog/discrete-event-simulation-second-machine" }
+        },
+        {
+          "title": "Queueing intuition for a busy workshop",
+          "why": "Why waits explode between 80% and 95% utilisation, with an in-browser simulation and a Python check.",
+          "status": "shipped",
+          "link": { "label": "Write-up", "url": "/blog/queueing-intuition-90-percent-busy" }
+        },
+        {
+          "title": "Vehicle routing (CVRP) for field service",
+          "why": "Route technicians with capacity limits and compare against booking-order dispatch.",
+          "status": "shipped",
+          "link": { "label": "Project", "url": "/projects/field-service-route-optimizer" }
         },
         {
           "title": "MCDM toolkit: AHP + TOPSIS vendor selection",
@@ -56,10 +71,32 @@
           "link": { "label": "Project", "url": "/projects/vendor-selection-mcdm" }
         },
         {
-          "title": "Vehicle routing (CVRP) for field service",
-          "why": "Route technicians with capacity limits and compare against a naive baseline.",
+          "title": "Choosing a freelance niche with TOPSIS",
+          "why": "MCDM on my own market data, plus how much the ranking moves when the weights change.",
+          "status": "building"
+        },
+        {
+          "title": "AHP vs TOPSIS vs PROMETHEE on one dataset",
+          "why": "Why weighted sums mislead: three methods, one decision, and where the rankings disagree.",
+          "status": "exploring"
+        },
+        {
+          "title": "Auditing the scoring formulas of public tenders",
+          "why": "EU tenders must publish their award weights; test real scoring formulas for rank reversals and averaging errors.",
+          "status": "exploring"
+        }
+      ]
+    },
+    {
+      "slug": "applied-ai",
+      "title": "Applied AI & ML engineering",
+      "description": "Taking existing models and making them reliable systems: golden sets, baselines, evaluation, cost and latency.",
+      "items": [
+        {
+          "title": "Chunk size vs retrieval quality (RAG)",
+          "why": "300 SQuAD questions, six chunking schemes, BM25 vs a local embedding model, scored at a fixed context budget.",
           "status": "shipped",
-          "link": { "label": "Project", "url": "/projects/field-service-route-optimizer" }
+          "link": { "label": "Write-up", "url": "/blog/chunk-size-vs-retrieval-quality" }
         },
         {
           "title": "Intermittent demand forecasting audit",
@@ -68,8 +105,8 @@
           "link": { "label": "Write-up", "url": "/blog/forecasting-a-part-that-moves-twice-a-year" }
         },
         {
-          "title": "Lead-finding agent case study",
-          "why": "OpenStreetMap + website reading + scoring + a personalised email draft, judged by how many leads were actually useful.",
+          "title": "CPU quantization benchmark",
+          "why": "1B–4B models at F16 / Q8 / Q5 / Q4 on a laptop CPU: tokens/s, RAM and how much accuracy each step costs.",
           "status": "exploring"
         },
         {
@@ -78,52 +115,64 @@
           "status": "exploring"
         },
         {
-          "title": "Measured RAG: a retrieval ablation",
-          "why": "BM25 vs. dense vs. hybrid vs. reranker on one corpus, with recall@k, faithfulness, cost and latency side by side.",
+          "title": "Measured RAG: a full retrieval ablation",
+          "why": "BM25 vs. dense vs. hybrid vs. reranker on one corpus, with recall@k, answer accuracy, cost and latency side by side.",
           "status": "exploring"
         },
         {
-          "title": "CPU quantization benchmark",
-          "why": "A small model at F16 / Q8 / Q5 / Q4 on x86 vs. ARM: tokens/s, RAM and how much accuracy each step costs.",
+          "title": "From one photo to a measured sign mockup",
+          "why": "Homography and a mm/px scale from a façade photo, with an explicit error budget.",
+          "status": "exploring"
+        },
+        {
+          "title": "Text-to-CAD with geometric checks",
+          "why": "Natural language → CAD code, then check the part actually compiles, closes and doesn't collide; feed the errors back.",
+          "status": "exploring"
+        },
+        {
+          "title": "Lead-finding agent case study",
+          "why": "OpenStreetMap + website reading + scoring + a personalised email draft, judged by how many leads were actually useful.",
           "status": "exploring"
         }
       ],
       "backlog": {
         "title": "Longer list (AI / ML engineering portfolio map)",
         "items": [
-          "Production-grade eval harness for an LLM app",
-          "Measured RAG: retrieval ablation report",
           "Tool-using agent with a sandbox and a budget",
-          "Local inference optimisation (CPU quantization benchmark)",
           "LoRA / QLoRA fine-tune vs. prompting, honestly benchmarked",
           "LLM serving on a small VPS with observability",
           "ML experiment tracking + model registry (classic MLOps)",
           "Data engineering pipeline with data-quality gates",
-          "Computer vision: a measured image-rectification pipeline",
           "Speech: Turkish ASR evaluation + diarization",
           "Small-scale training: a scaling / ablation study",
-          "Recommender systems: honest offline evaluation and leakage hunting"
+          "Recommender systems: honest offline evaluation and leakage hunting",
+          "Job queue → agent task queue: retries, budgets and an audit trail on PostgreSQL"
         ]
       }
     },
     {
       "slug": "research",
       "title": "Research directions",
-      "description": "Where I expect to spend the Lisbon semester (from February 2027).",
+      "description": "Where I expect to spend the Lisbon semester at FCT NOVA (from February 2027).",
       "items": [
         {
-          "title": "ML pipelines",
-          "why": "End-to-end: framing, baseline, metric, deployment and monitoring, not just the model.",
+          "title": "Cutting & packing on real shop data",
+          "why": "An anonymised set of real sign-shop nesting instances; heuristics vs exact solvers vs learned placement; offcut reuse and more than one objective (material, cutting time, sorting effort).",
           "status": "exploring"
         },
         {
-          "title": "Operations research",
-          "why": "Cutting stock, routing and scheduling applied to small manufacturers and workshops.",
+          "title": "Scheduling and capacity in small workshops",
+          "why": "Discrete-event simulation and finite-capacity scheduling where the data is a job log, not an MES.",
           "status": "exploring"
         },
         {
           "title": "MCDM",
           "why": "Multi-criteria decisions where the weights are argued for, tested for sensitivity, and possibly exposed as a tool that software can call.",
+          "status": "exploring"
+        },
+        {
+          "title": "ML pipelines",
+          "why": "End-to-end: framing, baseline, metric, deployment and monitoring, not just the model.",
           "status": "exploring"
         },
         {
@@ -136,20 +185,30 @@
     {
       "slug": "business",
       "title": "Business-model notes",
-      "description": "How the work could compound over time. Notes, not a plan.",
+      "description": "How the work could pay for itself and compound. Notes, not a plan.",
       "items": [
         {
-          "title": "1. Productized services",
-          "why": "Fixed-scope, fixed-deliverable visualization and CAD packages. Repeatable, and every job improves the pipeline.",
+          "title": "1. Measured audits, then fixed-price engagements",
+          "why": "Start with a free, measured finding on a shop's own files; charge a fixed price once five audits show what the result is worth. No price is set until then.",
           "status": "building"
         },
         {
-          "title": "2. Semi-passive digital products",
-          "why": "Package what keeps repeating across jobs (templates, DXF packs, small tools) so it can be sold without custom work each time.",
+          "title": "2. Productized visualisation & CAD services",
+          "why": "Fixed-scope, fixed-deliverable sign and product packages. Repeatable, and every job improves the pipeline.",
+          "status": "building"
+        },
+        {
+          "title": "3. Free tools as the front door",
+          "why": "A useful free tool (nesting) shows the method in public and starts conversations; the paid work is fitting it to a shop's data and workflow.",
+          "status": "building"
+        },
+        {
+          "title": "4. Semi-passive digital products",
+          "why": "Package what keeps repeating across jobs (DXF template packs, small tools) so it can be sold without custom work each time.",
           "status": "exploring"
         },
         {
-          "title": "3. API",
+          "title": "5. API",
           "why": "Once the pipeline is stable, offer it as an endpoint that shops, other developers and agents can call.",
           "status": "exploring"
         }

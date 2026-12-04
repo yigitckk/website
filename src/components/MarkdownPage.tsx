@@ -282,6 +282,28 @@ const MarkdownPage: React.FC = () => {
       >
         {content}
       </ReactMarkdown>
+
+      {/* Post footer: same links on every post (docs/DESIGN.md, "every page links onward") */}
+      <Box sx={{ mt: 6, pt: 3, borderTop: `1px solid ${theme.palette.divider}`, display: 'flex', flexDirection: 'column', gap: 1 }}>
+        <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.7 }}>
+          Questions, corrections or a similar problem on your own data?{' '}
+          <MuiLink href="mailto:yigitcelik798@gmail.com" sx={{ color: theme.palette.primary.main }}>
+            Email me
+          </MuiLink>
+          .
+        </Typography>
+        <Box sx={{ display: 'flex', gap: 2.5, flexWrap: 'wrap', fontFamily: 'monospace', fontSize: '0.8rem' }}>
+          <MuiLink component={RouterLink} to="/blog" sx={{ color: theme.palette.primary.main }}>
+            ← All writing
+          </MuiLink>
+          <MuiLink component={RouterLink} to="/projects" sx={{ color: theme.palette.primary.main }}>
+            Projects
+          </MuiLink>
+          <MuiLink href="/tools/sheet-nesting/" sx={{ color: theme.palette.primary.main }}>
+            Sheet nesting tool
+          </MuiLink>
+        </Box>
+      </Box>
     </Box>
   );
 };

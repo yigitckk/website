@@ -1,8 +1,9 @@
 ---
 title: "User Segmentation Case Study"
-uploadDate: "8-14-2025"
+uploadDate: "2025-08-14"
 category: "learning-notes"
 tags: ["Clustering", "Data analysis"]
+summary: "RFM features and K-Means (k = 4) on 5,881 UK retail customers: how the segments were found and what each one means."
 ---
 # From Data to Personas: Experiment with User Segmentation
 
@@ -11,13 +12,13 @@ tags: ["Clustering", "Data analysis"]
 
 Ever wonder how companies like Amazon or Netflix seem to know exactly what you want? The secret is user segmentation—grouping customers by their behaviors to deliver personalized experiences. In this data project, I dove into segmentation using a retail dataset to uncover customer patterns, inspired by how industrial engineering optimizes processes with data.
 
-Customer segmentation to me is very important because it includes machine learning topics in it's core, so by this it makes it very well based in AI world today. Thanks to that companies can benefit quite efficiently from cutting-edge technologies of today. It helps optimize processes and customer satisfaction by focusing on different customer types and their specific demands, so over time it gives company a flexibility in their operations.
+Customer segmentation to me is very important because it includes machine learning topics at its core, so by this it makes it very well based in AI world today. Thanks to that companies can benefit quite efficiently from cutting-edge technologies of today. It helps optimize processes and customer satisfaction by focusing on different customer types and their specific demands, so over time it gives company a flexibility in their operations.
 
 ## 2. What Is User Segmentation?
 
 User segmentation means dividing customers into groups based on shared traits, like how often they shop or how much they spend. It’s the backbone of personalized marketing, helping businesses target the right people with the right strategies. Before this project, I thought segmentation was just about demographics like age, but I learned behavior is key.
 
-Here it's a good time to highlight that in segmentation not only demographics but also behavior, needs and preferences plays a crucial role.
+Here it's a good time to highlight that in segmentation not only demographics but also behavior, needs and preferences play a crucial role.
 
 ![The four RFM segments this project found (K-Means, k = 4, 5,881 UK retail customers), re-run from the original notebook](/images/blog/user-segmentation/rfm-segment-profiles.png)
 
@@ -25,7 +26,7 @@ Here it's a good time to highlight that in segmentation not only demographics bu
 
 I used a Kaggle dataset of UK retail transactions to analyze customer buying habits. By calculating Recency (how recently they bought), Frequency (how often), and Monetary (how much they spent), I grouped customers using K-Means clustering, a machine learning technique in clustering subdomain. I chose this approach because it simplifies complex data into actionable insights, much like optimizing processes in industrial engineering.
 
-RFM is chosen for this study because it's very general "filtering method" in this kind of studies which makes clustering possible. With using it, k-means becomes highly efficient in the analysis, it's fast and readible. Customer segmentation has such structure that customers get split by definite behaviours into groupes.
+RFM is chosen for this study because it's very general "filtering method" in this kind of studies which makes clustering possible. With using it, k-means becomes highly efficient in the analysis, it's fast and readable. Customer segmentation has such structure that customers get split by definite behaviours into groups.
 
 ## 4. What I Found: Customer Segments
 
@@ -53,4 +54,4 @@ I learned that clean data is critical—messy data led to weird clusters at firs
 
 ## 7. Call to Action
 
-Have you tried user segmentation? Share your tips or check out my code on [GitHub](https://github.com/yigitckk/User_Segmentation_Case_Study)—I’d love to hear your ideas or collaborate on a project!
+Have you tried user segmentation? Share your tips; the notebook is available on request. I’d love to hear your ideas or collaborate on a project!

@@ -19,6 +19,7 @@ import ProjectPage from './pages/ProjectPage';
 import NowPage from './pages/NowPage';
 import IdeasPage from './pages/IdeasPage';
 import ScrollToTop from './components/ScrollToTop';
+import SiteFooter from './components/SiteFooter';
 import { HelmetProvider } from 'react-helmet-async';
 
 import './styles/main.css';
@@ -123,7 +124,7 @@ const App: React.FC = () => {
             mx: 'auto',
             px: { xs: 2.5, sm: 3 },
             pt: { xs: '76px', sm: '88px' },
-            pb: 10,
+            pb: 6,
             minHeight: '100vh',
             backgroundColor: 'transparent',
             color: 'text.primary',
@@ -143,6 +144,7 @@ const App: React.FC = () => {
             <Route path="/ideas" element={<IdeasPage />} />
           </Routes>
         </Box>
+        <SiteFooter />
       </Router>
     </ThemeProvider>
     </HelmetProvider>
