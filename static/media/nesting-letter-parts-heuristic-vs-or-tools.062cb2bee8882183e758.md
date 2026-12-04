@@ -84,6 +84,8 @@ Pick a sheet, a gap and a method; the bottom-left heuristic runs in your browser
 
 If the embed doesn't load, [open the demo on its own page](/demos/letter-nesting/index.html). It is one HTML file plus a 68 KB JSON of outlines, with no libraries. The browser version uses a 5 mm grid by default (switch to 2.5 mm to match the benchmark), which makes it slightly less tight.
 
+**Use it on your own files:** the same engine is now a free tool, [Sheet Nesting for sign & laser shops](/tools/sheet-nesting/). Drop your DXF cut files (mm or inch, letter counters kept as holes), set the sheet, gap and price, and download a nested DXF per sheet. It runs entirely in the browser; the files are never uploaded.
+
 ## Limits
 
 - **Batching assumes same material.** Faces from different jobs are often different colours or thicknesses, and then they can't share a sheet. The single-job numbers are the conservative case.
