@@ -365,6 +365,120 @@
       }
     },
     {
+      "slug": "skincare-set-product-renders",
+      "title": "Skincare set — photoreal product renders + listing cards (concept brand)",
+      "category": "product-visualization",
+      "summary": "A 6-image e-commerce gallery for a fictional skincare brand: hero, lifestyle, 45°, macro, colourways and a size card, all from one procedural Blender model with real glass thickness.",
+      "date": "2026-12-04",
+      "status": "portfolio piece",
+      "cover": "/images/projects/skincare-set-product-renders/cover.webp",
+      "coverAlt": "Amber dropper bottle, cream jar and white carton on a warm seamless backdrop",
+      "ogImage": "/images/projects/skincare-set-product-renders/og.jpg",
+      "gallery": [
+        {
+          "src": "/images/projects/skincare-set-product-renders/cover.webp",
+          "alt": "Amber dropper bottle, cream jar and white carton on a warm seamless backdrop",
+          "caption": "Hero — bottle, jar and carton on a seamless backdrop."
+        },
+        {
+          "src": "/images/projects/skincare-set-product-renders/lifestyle.webp",
+          "alt": "Skincare set on a walnut tray with window light and leaf shadows on a plaster wall",
+          "caption": "Lifestyle — bathroom vanity, window sun with foliage shadows."
+        },
+        {
+          "src": "/images/projects/skincare-set-product-renders/angle45.webp",
+          "alt": "Three-quarter elevated view of the skincare set",
+          "caption": "45° three-quarter view."
+        },
+        {
+          "src": "/images/projects/skincare-set-product-renders/macro.webp",
+          "alt": "Macro of the ribbed dropper collar and label typography",
+          "caption": "Macro — ribbed collar, pipette in oil, label type."
+        },
+        {
+          "src": "/images/projects/skincare-set-product-renders/variants.webp",
+          "alt": "Grid of four finishes: amber, frosted clear, matte black, sage glass",
+          "caption": "Colourways card — four finishes from the same model."
+        },
+        {
+          "src": "/images/projects/skincare-set-product-renders/dimensions.webp",
+          "alt": "Size card with bottle, jar and carton dimensions in mm and inches",
+          "caption": "Size card — numbers read from the model, not typed."
+        }
+      ],
+      "tags": [
+        "Blender Cycles",
+        "Procedural modelling",
+        "Python",
+        "Kaggle GPU",
+        "Etsy / Amazon listing",
+        "Glass shading"
+      ],
+      "links": [],
+      "sections": {
+        "problem": "Small beauty brands launching on Etsy or Amazon need a full gallery before the product exists in volume: hero, lifestyle, detail, colour options and a size chart. Photo shoots are slow and every new colourway means reshooting; flat mockup templates look generic and the size chart is usually typed by hand and drifts from the real product.",
+        "approach": "- Modelled a 30 ml dropper bottle, 50 ml cream jar and folding carton **procedurally** in Blender (lathe profiles, 2.2 mm glass wall, 72-rib collar), with the label artwork printed at true size from Python.\n- Glass uses transmission + volume absorption, so colour deepens with thickness the way real amber glass does.\n- One `variants.json` drives geometry, colourways and the size card — the numbers on the card come from the model's bounding boxes.\n- Look-dev at 600 px on a laptop GPU, finals at 2400 px on a free Kaggle T4 (~100 s per frame).\n- Each round was critiqued on a contact sheet and fixed: exposure, sun/gobo direction, depth-of-field focus.",
+        "result": "Six listing-ready images (2400–2800 px) plus a pipeline where a new colourway or a new bottle size is a parameter change and a re-render, not a reshoot. Known limits: labels have no paper thickness and glass caustics are approximated."
+      }
+    },
+    {
+      "slug": "desk-lamp-product-renders",
+      "title": "Desk lamp — photoreal product renders + listing cards (concept product)",
+      "category": "product-visualization",
+      "summary": "An original mid-century desk lamp modelled from scratch and rendered as a 6-image listing gallery: lit hero, dusk lifestyle, 45°, brass macro, four shade finishes and a dimension card.",
+      "date": "2026-12-04",
+      "status": "portfolio piece",
+      "cover": "/images/projects/desk-lamp-product-renders/cover.webp",
+      "coverAlt": "Mid-century desk lamp with sage dome shade, brass arm and walnut base",
+      "ogImage": "/images/projects/desk-lamp-product-renders/og.jpg",
+      "gallery": [
+        {
+          "src": "/images/projects/desk-lamp-product-renders/cover.webp",
+          "alt": "Mid-century desk lamp with sage dome shade, brass arm and walnut base",
+          "caption": "Hero — lamp on, seamless backdrop."
+        },
+        {
+          "src": "/images/projects/desk-lamp-product-renders/lifestyle.webp",
+          "alt": "Desk lamp lit at dusk on an oak desk with books, plant and notebook",
+          "caption": "Lifestyle — dusk desk scene with a warm pool of lamp light."
+        },
+        {
+          "src": "/images/projects/desk-lamp-product-renders/angle45.webp",
+          "alt": "Three-quarter elevated view of the desk lamp",
+          "caption": "45° three-quarter view."
+        },
+        {
+          "src": "/images/projects/desk-lamp-product-renders/macro.webp",
+          "alt": "Macro of the brass base boss on walnut grain",
+          "caption": "Detail — brass boss on walnut end grain."
+        },
+        {
+          "src": "/images/projects/desk-lamp-product-renders/variants.webp",
+          "alt": "Grid of four shade finishes: sage, matte black, bone white, terracotta",
+          "caption": "Shade finishes card."
+        },
+        {
+          "src": "/images/projects/desk-lamp-product-renders/dimensions.webp",
+          "alt": "Dimension card with lamp height, width, base and shade diameters",
+          "caption": "Dimension card — exported from the scene geometry."
+        }
+      ],
+      "tags": [
+        "Blender Cycles",
+        "Procedural modelling",
+        "Python",
+        "Kaggle GPU",
+        "Etsy / Amazon listing",
+        "Lighting design"
+      ],
+      "links": [],
+      "sections": {
+        "problem": "Lighting and home-decor sellers need to show a lamp lit and unlit, in a room, in every finish, and with honest dimensions. Shooting each finish is expensive, and lamps are hard to photograph: the bulb blows out and the light pool on the desk is what actually sells the product.",
+        "approach": "- Designed and modelled the lamp in Blender with all dimensions in one `DIM` table (mm): bevelled walnut base, solid-brass stem and ball knuckle, 0.8 mm spun-steel shade with a white interior, opal bulb, braided cord.\n- The arm is aimed procedurally from the knuckle to the shade, so changing a dimension keeps the lamp assembled.\n- Lamp light is a real source inside the shade plus an emissive bulb, giving a believable pool of light in the dusk desk scene.\n- The dimension shot exports projected points and true sizes to JSON; the card is drawn from that file.\n- Finals rendered on a free Kaggle GPU, two-point perspective, AgX tone mapping.",
+        "result": "Six listing-ready images and a parametric lamp: new shade colours, heights or base sizes are a re-render away. The same workflow applies to any hard-goods product a seller sends as a sketch, a photo or a CAD file."
+      }
+    },
+    {
       "slug": "signage-cad-fabrication-pipeline",
       "title": "Signage CAD → fabrication pipeline with QA gates",
       "category": "3d-sign-design",
