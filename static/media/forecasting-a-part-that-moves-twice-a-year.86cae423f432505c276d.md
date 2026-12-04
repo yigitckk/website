@@ -1,6 +1,8 @@
 ---
 title: "Forecasting a part that moves twice a year"
 uploadDate: "2026-10-29"
+category: "engineering-case-studies"
+tags: ["Forecasting", "Inventory", "Operations research", "Python"]
 ---
 
 # Forecasting a part that moves twice a year
