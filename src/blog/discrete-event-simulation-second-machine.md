@@ -133,4 +133,4 @@ With 200 replications each at the base case, the two agree on utilisation to wit
 - **No seasonality, breakdowns, batching of similar jobs or material delays.** All of these add variability, and variability moves the break-even down.
 - **Lease versus buy isn't compared.** The cost is a monthly lease payment with no residual value, tax treatment or financing term. This is a capacity decision, not a full investment appraisal.
 
-The Python reference code (model, experiment script that reproduces every table and chart in about a minute, and the JS-vs-SimPy validation) will be published on GitHub with the rest of the blog code.
+The Python reference code (model, the experiment script that reproduces every table and chart in about a minute, and the JS-vs-SimPy validation) is available on request.
