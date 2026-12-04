@@ -171,7 +171,7 @@ const MarkdownPage: React.FC = () => {
             </Typography>
           ),
           a: ({ href, children }) =>
-            href && href.startsWith('/') && !href.startsWith('/demos/') && !/\.(pdf|png|jpe?g|webp|svg)$/i.test(href) ? (
+            href && href.startsWith('/') && !href.startsWith('/demos/') && !href.startsWith('/tools/') && !/\.(pdf|png|jpe?g|webp|svg)$/i.test(href) ? (
               <MuiLink component={RouterLink} to={href} underline="hover" sx={{ color: theme.palette.primary.main, fontWeight: 500 }}>
                 {children}
               </MuiLink>

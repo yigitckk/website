@@ -114,6 +114,14 @@ const NowPage: React.FC = () => {
               <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.65, fontSize: '0.83rem' }}>
                 {s.text}
               </Typography>
+              {s.link && (
+                <MuiLink
+                  href={s.link.url}
+                  sx={{ display: 'inline-block', mt: 1, fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main }}
+                >
+                  {s.link.label} →
+                </MuiLink>
+              )}
             </Box>
           ))}
         </Box>

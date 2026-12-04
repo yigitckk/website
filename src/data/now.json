@@ -45,7 +45,8 @@
     },
     {
       "title": "CAD automation",
-      "text": "Parametric scripts that turn a spec (text, font, size, material) into geometry, drawings and fabrication files, with QA checks along the way."
+      "text": "Parametric scripts that turn a spec (text, font, size, material) into geometry, drawings and fabrication files, with QA checks along the way. Example: a free in-browser sheet-nesting tool for sign and laser shops.",
+      "link": { "label": "Sheet nesting tool", "url": "/tools/sheet-nesting/" }
     }
   ],
   "interests": [
