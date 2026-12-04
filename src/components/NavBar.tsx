@@ -13,8 +13,10 @@ interface NavBarProps {
 }
 
 const navItems = [
+  { to: '/now', label: 'Now' },
   { to: '/blog', label: 'Writing' },
   { to: '/projects', label: 'Projects' },
+  { to: '/ideas', label: 'Ideas' },
   { to: '/#contact', label: 'Contact' },
 ];
 
@@ -26,6 +28,7 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
     if (to === '/blog') return location.pathname.startsWith('/blog');
     if (to === '/#contact') return location.hash === '#contact';
     if (to === '/projects') return location.pathname.startsWith('/projects');
+    if (to === '/now' || to === '/ideas') return location.pathname === to;
     return false;
   };
 
@@ -53,6 +56,7 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
       <Box
         component={Link}
         to="/"
+        aria-label="yigitc.tech — home"
         sx={{
           display: 'flex',
           alignItems: 'center',
@@ -69,6 +73,8 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
             color: theme.palette.text.primary,
             letterSpacing: '-0.02em',
             fontFamily: 'monospace',
+            // icon-only brand on narrow phones so all nav links + theme toggle fit
+            display: { xs: 'none', sm: 'block' },
           }}
         >
           yigitc.tech
@@ -76,7 +82,7 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
       </Box>
 
       {/* Nav links (Horizontal, minimal) */}
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.5, sm: 2.5 } }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.25, sm: 2.5 } }}>
         {navItems.map(({ to, label }) => (
           <Typography
             key={to}

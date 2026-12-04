@@ -1,0 +1,59 @@
+{
+  "updated": "2026-12-03",
+  "season": "December 2026 – February 2027",
+  "intro": "A /now page: what I'm focused on this season. I keep it current so it works as a note to myself as much as an answer to \"what are you up to?\".",
+  "now": [
+    {
+      "title": "Client work",
+      "text": "Freelance 3D visualization for clients in the US and Europe: sign mockups with fabrication files, product listing image sets, and room renders for decor products. Every visual is built from a real, dimensioned 3D model (parametric FreeCAD + Blender), so the render, the size chart and the cut file agree with each other."
+    },
+    {
+      "title": "One shipped artifact per week",
+      "text": "Each week I publish one finished thing on this site: a case study, a repo, a write-up or a small tool. Same format every time: problem → approach → measured result → limits. If there is no measurement, it doesn't ship.",
+      "links": [
+        { "label": "Writing", "url": "/blog" },
+        { "label": "Projects", "url": "/projects" }
+      ]
+    },
+    {
+      "title": "Shipping next",
+      "list": [
+        "Case study: an Etsy listing image set, end to end",
+        "Nesting channel-letter DXFs onto acrylic sheets: a simple heuristic vs. OR-Tools, measured as % material saved",
+        "Choosing a freelance niche with TOPSIS, including a weight-sensitivity analysis",
+        "Year-in-review write-up and internship report",
+        "Lead-finding agent case study: OpenStreetMap + site reading + scoring, with its numbers"
+      ]
+    },
+    {
+      "title": "Learning",
+      "text": "Closing out my industrial engineering internship (ends 25 December) and preparing for the research semester: optimization (LP/IP, cutting stock, vehicle routing), MCDM, and how ML engineering is done properly: evaluation, baselines, latency and cost measured, not guessed."
+    }
+  ],
+  "services": [
+    {
+      "title": "3D sign mockups + fabrication DXF",
+      "text": "Channel letters, halo-lit logos and storefront signs rendered day and night on a realistic façade, plus layered cut-ready DXF, a wall-mount template and a dimensioned technical PDF."
+    },
+    {
+      "title": "Etsy / Amazon listing image sets",
+      "text": "Photoreal product renders, colour-option grids, size charts and material/install cards: a complete listing gallery from one model."
+    },
+    {
+      "title": "Room visualization for decor products",
+      "text": "Wallpaper and decor products rendered in realistic rooms at true scale, plus close-ups and measurement cards."
+    },
+    {
+      "title": "CAD automation",
+      "text": "Parametric scripts that turn a spec (text, font, size, material) into geometry, drawings and fabrication files, with QA checks along the way."
+    }
+  ],
+  "interests": [
+    { "title": "Operations research", "text": "Cutting stock, vehicle routing, scheduling: problems where a solver beats a spreadsheet." },
+    { "title": "MCDM", "text": "AHP, TOPSIS and friends, and making the weights and their sensitivity explicit." },
+    { "title": "ML engineering", "text": "Pipelines, evaluation harnesses, honest baselines, measured latency and cost." },
+    { "title": "Gamification", "text": "How game mechanics change behaviour, and how to measure whether they actually do." },
+    { "title": "Parametric design", "text": "Geometry as code: one model that produces the render, the drawing and the cut file." }
+  ],
+  "next": "From February 2027 I'm in Lisbon for an Erasmus semester at FCT NOVA (NOVA School of Science and Technology), doing research across machine learning, operations research, MCDM and gamification. Expect the weekly ships to lean more towards research write-ups from then."
+}
