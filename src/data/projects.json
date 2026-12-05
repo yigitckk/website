@@ -64,6 +64,10 @@
         {
           "label": "Case study",
           "url": "/blog/nesting-letter-parts-heuristic-vs-or-tools"
+        },
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/yigitckk/letter-nesting"
         }
       ],
       "sections": {

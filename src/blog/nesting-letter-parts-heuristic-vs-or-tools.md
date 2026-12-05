@@ -87,6 +87,8 @@ If the embed doesn't load, [open the demo on its own page](/demos/letter-nesting
 
 **Use it on your own files:** the same engine is now a free tool, [Sheet Nesting for sign & laser shops](/tools/sheet-nesting/). Drop your DXF cut files (mm or inch, letter counters kept as holes), set the sheet, gap and price, and download a nested DXF per sheet. It runs entirely in the browser; the files are never uploaded.
 
+**Code:** [github.com/yigitckk/letter-nesting](https://github.com/yigitckk/letter-nesting). The client outlines are not in the repo: it ships a synthetic stand-in (generic glyphs, same job and part structure) so every script runs, plus the measured tables from this post.
+
 ## Limits
 
 - **Batching assumes same material.** Faces from different jobs are often different colours or thicknesses, and then they can't share a sheet. The single-job numbers are the conservative case.

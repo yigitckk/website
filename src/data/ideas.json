@@ -176,7 +176,11 @@
         {
           "title": "x402: an API that agents pay per call",
           "why": "A TOPSIS ranking endpoint behind HTTP 402 payments, testnet only: 30/30 paid calls through a local facilitator, replayed and tampered payments rejected. Real testnet settlement is the open step.",
-          "status": "building"
+          "status": "building",
+          "link": {
+            "label": "Code",
+            "url": "https://github.com/yigitckk/x402-paid-tool"
+          }
         },
         {
           "title": "CPU quantization benchmark",
