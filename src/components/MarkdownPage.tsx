@@ -283,7 +283,7 @@ const MarkdownPage: React.FC = () => {
         {content}
       </ReactMarkdown>
 
-      {/* Post footer: same links on every post (docs/DESIGN.md, "every page links onward") */}
+      {/* Post footer: same links on every post (docs/BRAND_STANDARD.md, "every page links onward") */}
       <Box sx={{ mt: 6, pt: 3, borderTop: `1px solid ${theme.palette.divider}`, display: 'flex', flexDirection: 'column', gap: 1 }}>
         <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.7 }}>
           Questions, corrections or a similar problem on your own data?{' '}

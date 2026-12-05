@@ -1,0 +1,211 @@
+# yigitc.tech — Brand & UX quality standard
+
+Binding for the React site, `public/tools/*` and `public/demos/*`. Version 2026-12-05.
+Turkish summary + operations checklist: Obsidian `👑 Sovereign Empire/Marka_ve_Kalite_Standardi_2026-12-05.md`.
+Machine checks: `python3 scripts/check_brand.py` (§12). If this file and the code disagree, fix one of them in the same commit.
+
+**Derived from:** the owner's notes (`Marka_ve_Tasarim_Standardi_2026-12-05`, the `🎨 Tasarım & Sistem Felsefesi` folder:
+Calm Tech, *Humanist Industrial 5.0*, the 8-pt grid and modular type scale in *İleri UI/UX Paradigmaları*, the MINTIKA
+*AI-slop icon ban* and *accent stripe is generic* notes, the yigitc.dev amber-on-slate palette), the positioning notes
+(`Nis_Konumlanma_Endustriyel_AI`, `FDE_Applied_AI_Pratik_Haritasi` §5) and what the current site already does well.
+**Deliberately not adopted:** glassmorphism, theme showrooms, film grain, cinematic gradients, sound/haptics, display
+fonts (Syne, Outfit), "Sovereign" naming. They fit a consumer app; on a site that sells measured engineering they cost trust.
+Calm Tech's rule survives: information appears when you look for it, nothing shouts.
+
+---
+
+## 1. Positioning (use these words; keep them in sync)
+
+- **Tagline:** *Optimisation and applied AI for small manufacturers, measured on their own data.*
+  Lives in `src/components/About.tsx` (`TAGLINE`), `scripts/postbuild.js` (home meta), `public/index.html`,
+  `scripts/og_images.py`. Change all four together and re-run `python3 scripts/og_images.py`.
+- **One-paragraph version (hero):** I'm an industrial-engineering student who builds measured software for operations
+  decisions: nesting and cutting stock, queueing and simulation, forecasting audits and multi-criteria selection, plus the
+  LLM tooling around them. Each project starts from a real process and its data, states a baseline, and reports what
+  changed and where it breaks.
+- **How I work (home section, in this order):** problem → discovery → model → measured result → tool.
+- **Focus areas:** operations research & optimisation (incl. metaheuristics) · applied AI engineering (forward-deployed) ·
+  industrial engineering · decision science / MCDM · data & ML engineering · R&D (FCT NOVA, Lisbon, from Feb 2027).
+- **Offers today:** measured material & quote audit (first five shops free, for an anonymised case) · free sheet-nesting
+  tool · 3D sign mockups + fabrication DXF · listing image sets / room renders · CAD automation.
+- `/now` = this season (dated). `/ideas` = everything else, each with a status. Home = positioning + evidence + offer.
+
+## 2. Voice and writing
+
+- Plain British English (*utilisation, colour, optimise*), first person, short sentences, active verbs.
+- **No number, no claim.** Every result states the number, how it was measured, and its limits. A number repeated on another
+  page (home *Selected work*, `/now`, `/ideas`, OG cards, project pages) must match the source post exactly. Current anchors:
+  nesting 4 → 3 → 2 sheets, £291 → £146 (109 faces); DES 7.6% late at 4 orders/day (85% load), break-even ≈ $270 per late
+  job; queueing 80% → 90% busy = 4 h → 9 h; RAG dense 87% → 48% at 512-word chunks; forecasting −16.6% MASE, 95% → 99% fill
+  ≈ 5× capital; TOPSIS top-3 in 94% of 20,000 weightings.
+- **Banned words:** revolutionary, cutting-edge, seamless, AI-powered, sovereign, world-class, leverage, unlock,
+  game-changing, next-gen, supercharge. Also avoid unearned adjectives (*expert, passionate, robust* without a test).
+- **Promise only what exists.** Code not public → "available on request". Never "will be published", "coming soon",
+  "stay tuned". A planned item gives a month or no date, and moves to *shipped* with a link when done.
+- **Status words (fixed):** `exploring` (thinking; may never happen) · `building` (being made) · `shipped` (published, linked).
+- **Post shape:** problem → approach → measured result → **Limits** (a heading with that word) → onward links.
+  Front matter: `title`, ISO `uploadDate` (`YYYY-MM-DD`), `category`, `tags`, `summary` (1–3 sentences, contains the
+  headline number; it becomes the meta description). Optional `cover`/`coverAlt`/`ogImage` = real artifacts only.
+- Client work is anonymous (no client names, marks or letter shapes that spell them); concept pieces are labelled
+  *concept brand / portfolio piece*. Old learning notes stay, labelled by category and date; they are not rewritten.
+
+## 3. Typography
+
+Font stack `Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` (system fallback; Inter is not
+self-hosted yet). Monospace (`ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`) **only** for meta: dates,
+"Label →" links, status chips, units, code. Numbers in tables and result cards use `font-variant-numeric: tabular-nums`.
+
+| role | desktop | mobile | weight / line-height |
+|---|---|---|---|
+| hero name (h1, home) | 2.5 rem | 1.9 rem | 700 / 1.2, letter-spacing −0.02em |
+| page h1 | 2 rem | 1.6 rem | 700 / 1.2 |
+| tagline | 1.25 rem | 1.1 rem | 500 / 1.45, max 620 px |
+| post h1-in-markdown (h5) | 1.5 rem | 1.5 rem | 700 |
+| post h2 (h6, underlined) | 1.25 rem | 1.25 rem | 600 |
+| post h3 | 1 rem | 1 rem | 600 |
+| body | 1 rem | 0.95 rem | 400 / 1.8 |
+| post body | 0.96 rem | 0.96 rem | 400 / 1.85, column 672–720 px |
+| small / card text | 0.875 rem | 0.875 rem | 400 / 1.65 |
+| meta, caption | 0.8 rem | 0.8 rem | 400 |
+| section label | 0.75 rem overline | same | 700, letter-spacing 2 px, `muted` |
+| tool h1 / step label | 26 px / 13 px caps | 22 px / 13 px | 700 / 600, letter-spacing .06em |
+| tool result number | 22 px | 22 px | 700 tabular |
+
+One h1 per page. Headings never skip a level. No all-caps except section labels.
+
+## 4. Colour tokens
+
+One accent (amber) per view. Blue is for data, not decoration. Green/red only for pass/fail. No gradients, glows, glass,
+coloured shadows or accent stripes. Contrast = WCAG 2.x ratio, computed from the hex values (script in §12 history).
+
+| token | light | dark | use | contrast light (on bg / paper) | dark (on bg / paper) |
+|---|---|---|---|---|---|
+| `bg` | `#f7f7f5` | `#16181d` | page | — | — |
+| `paper` | `#ffffff` | `#1d2027` | cards; demo `--bg` | — | — |
+| `panel` | `#f7f7f5` | `#23272f` | controls inside demos | — | — |
+| `fg` | `#16181d` | `#e9ebee` | text | 16.6 / 17.8 | 14.9 / 13.7 |
+| `muted` | `#4b5563` | `#a9b0bb` | secondary text | 7.1 / 7.6 | 8.1 / 7.5 |
+| `primary` (`--acc` in tools) | `#a8520a` | `#f5a524` | links, primary button, mark | 5.1 / 5.4 | 8.7 / 8.0 |
+| `on-primary` | `#ffffff` | `#16181d` | text on primary button | 5.4 on primary | 8.7 on primary |
+| `info` (`--acc` in demos) | `#0b5cad` | `#7cc4f0` | data series, focus ring | 6.2 / 6.7 | 9.3 / 8.6 |
+| `ok` | `#1b7f3b` | `#4ade80` | pass only | 4.7 / 5.1 | 10.2 / 9.4 |
+| `bad` | `#c62828` | `#f87171` | fail only | 5.2 / 5.6 | 6.4 / 5.9 |
+| `warn` (text) | `#b45309` | `#fbbf24` | warning text | 4.7 / 5.0 | 10.6 / 9.8 |
+| `series-2` | `#d97706` | `#f59e0b` | 2nd data series, **graphics only** | 3.0 / 3.2 | 8.3 / 7.6 |
+| `line` | `#e3e3df` | `#343944` | dividers, card borders (decorative) | 1.2 / 1.3 | 1.5 / 1.4 |
+| `line-strong` | `#858b96` | `#6b7280` | input and drop-zone boundaries | 3.2 / 3.4 | 3.7 / 3.4 |
+
+Rules: body text ≥ 7:1 (fg, muted); links/buttons ≥ 4.5:1; UI boundaries that carry meaning (inputs, upload zone,
+focus ring) ≥ 3:1; `series-2` never carries text. React theme = `src/App.tsx`; tools = `/tools/_shared/brand.css`.
+
+**Demo token block** (copy into each single-file demo; demos use `--bg` for paper and `--acc` for data blue):
+
+```css
+:root      { --bg:#ffffff; --fg:#16181d; --muted:#4b5563; --line:#e3e3df; --acc:#0b5cad; --warn:#d97706; --bad:#c62828; --ok:#1b7f3b; --panel:#f7f7f5; }
+:root.dark { --bg:#1d2027; --fg:#e9ebee; --muted:#a9b0bb; --line:#343944; --acc:#7cc4f0; --warn:#f59e0b; --bad:#f87171; --ok:#4ade80; --panel:#23272f; }
+```
+
+## 5. Spacing, layout, shape
+
+- 8 px grid (MUI `spacing(1)` = 8 px). Card padding 16 px (12 px mobile); gap between items in a card 8–12 px; between page
+  sections 48–64 px.
+- Widths: site container and reading column 720 px (posts render at ~672 px inside it); tool pages 1120 px; demo iframes are fluid at the post width.
+- Breakpoints: mobile ≤ 600 px (MUI `sm`), tool layout collapses at 760 px. Test at **390 px** and **1366 px**.
+- Radius: cards 8–10 px, buttons/inputs 7–8 px, chips pill. Borders 1 px. No shadow at rest; hover = border turns `primary`.
+
+## 6. Site components
+
+- **Section label:** overline, `muted`, letter-spacing 2; optional right-aligned "Label →" monospace link.
+- **List card:** one bordered `paper` card with dividers between rows (home *Selected work*, *How I work*). Not a stack of
+  separate cards.
+- **Evidence row:** bold title → one-sentence result with the number → monospace "Label →" links (`/tools/`, `/demos/`
+  are plain `<a>`, everything else React Router).
+- **CTA:** one primary button per section. The audit card is the only element with a coloured (`primary`) border.
+  E-mail CTAs are `mailto:` with a subject line.
+- **Status chip:** small outlined pill: `exploring` muted · `building` info blue (MUI `secondary`) · `shipped` primary amber.
+- **Footer:** same links everywhere (Now · Writing · Projects · Ideas · Nesting tool · Contact). Every post ends with
+  contact + onward links (rendered by `MarkdownPage.tsx`).
+
+## 7. Tools and demos
+
+**Tool page skeleton** (`public/tools/<slug>/index.html`, reference: `sheet-nesting`). Load
+`<link rel="stylesheet" href="/tools/_shared/brand.css">` before the tool's own `<style>`; keep only tool-specific rules inline.
+
+1. **Header:** site bar (monogram + nav) → breadcrumb `Home / Tools / Name · How it works & benchmark` → h1 (what it does,
+   for whom) → one-sentence lede → **privacy line** (pill: "Files never leave your browser" — only if true).
+2. **Upload zone** (`.drop`): dashed `line-strong` border, keyboard-focusable (`tabindex=0`, `role=button`, label),
+   one line of what is accepted and how it is interpreted, plus a **"Try with a sample file"** button. Errors appear in the
+   file table, next to the file, in `bad`.
+3. **Settings** (`.card` + `.grid` of `.field`): every field has a visible label, a unit in the label (mm, £/sheet), and a
+   one-line `.hint` when the default isn't obvious. Sensible defaults; one primary action button ("Nest parts"); a
+   progress bar and **Cancel** for anything over ~1 s.
+4. **Result cards** (`.stats`/`.stat`): 3–5 big numbers, label in caps above, unit/context line below
+   (e.g. *sheets · utilisation · material cost · runtime*). Then the visual result (canvas/SVG) with a legend.
+5. **Downloads:** one button per artefact (`.btn.sm`, verb + format: "Sheet 1 DXF", "All sheets in one DXF"); file names
+   carry the tool and the sheet (`nest_sheet1.dxf`; add a date when a tool exports more than one run); outputs open in the buyer's own software (DXF R12/R2000, CSV, PNG).
+6. **How it works:** 3–6 sentences + link to the write-up with the benchmark.
+7. **Limits** (`<details><summary>Limits: read before …`): what it does not do, where numbers are pessimistic or
+   optimistic, which inputs break it.
+8. **CTA card:** the paid version of the same question (the audit), one primary button (`mailto:` with subject).
+9. **Footer:** site links + "free tool, no tracking". Also: favicon links, OG card 1200 × 630, sitemap entry in
+   `scripts/postbuild.js`, links from posts as plain `<a>`.
+
+**Demo** (`public/demos/<slug>/index.html`): one HTML file (+ optional data JSON), no libraries, no external requests;
+token block from §4; honours `?theme=light|dark`; seeded randomness with the seed shown; engine between
+`// ===ENGINE-START===` / `// ===ENGINE-END===` and checked against the Python reference; when opened standalone shows
+"← yigitc.tech" and "Read the write-up →"; iframe `height` = `scrollHeight` at 672 px + 30 px, `loading=lazy`.
+
+## 8. Charts
+
+- Regenerated from the post's own data by script (`scripts/blog_charts.py` or the project's script), never hand-edited.
+- White background, title top-left in bold stating the finding, not the variable ("Waits explode past 85% busy").
+- Axis labels with units; no top/right spines; light horizontal grid (`#e6e8eb`); legend without frame.
+- Series: blue `#1f5fbf`/`info` first, amber `#b45309` second, then green / purple; never more than 4 colours; direct
+  labels beat legends; annotate the 1–3 numbers the text quotes.
+- 150 dpi PNG (or WebP), width ≈ 1350 px, readable at 672 px wide (font ≥ 11 pt). Same numbers as the table in the text.
+- Alt text = what the chart shows and the takeaway (it renders as the visible caption).
+
+## 9. Images
+
+- **Real artefacts only:** pipeline renders, charts from real runs, screenshots of the actual tool. No AI-generated images,
+  stock photos, decorative illustration, emoji-as-icon or mascot. Client marks are cropped off, never painted over.
+- WebP ≤ 1800 px on the long side, target ≤ 250 KB (hard cap 400 KB); OG cards are typographic PNG 1200 × 630
+  (`scripts/og_images.py`); `og.jpg` for projects 1200 px.
+- Every image has meaningful alt text; galleries are `loading=lazy` with width/height set (no layout shift).
+- **The mark:** stroked "YÇ" monogram, amber on the dark tile (`public/favicon.svg`, `src/components/Monogram.tsx`).
+  Icons: `favicon.svg`, `favicon.ico` (16/32/48), `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png` (180),
+  `icon-192.png`, `icon-512.png`, all rendered from the SVG.
+
+## 10. Accessibility
+
+- Contrast per §4. Visible focus ring on every interactive element (`:focus-visible`, 2 px `info`).
+- Everything works by keyboard: upload zone opens on Enter/Space, sliders are native `<input type=range>`.
+- `prefers-reduced-motion` turns off transitions; no auto-playing motion.
+- Colour is never the only signal: pass/fail also has a word or icon; chart series also differ by dash or label.
+- `lang="en"`, one h1, landmark elements (`header`, `main`/`section`, `footer`), labelled form fields, `title` on iframes.
+- Touch targets ≥ 36 px on mobile; no horizontal scroll at 390 px (wide tables scroll inside an `overflow-x:auto` wrapper).
+
+## 11. Performance budgets
+
+| asset | budget | today (2026-12-05) |
+|---|---|---|
+| site JS (main bundle, gzip) | do not grow; target ≤ 300 KB after route code-splitting | ~539 KB (CRA build report) |
+| site CSS file (gzip; MUI styles ship in JS) | ≤ 20 KB | ~0.4 KB |
+| tool JS (all files, gzip) | ≤ 60 KB, no frameworks | sheet-nesting ≈ 20 KB |
+| tool shared CSS | ≤ 8 KB raw | `brand.css` ≈ 7 KB |
+| demo HTML | ≤ 60 KB + data ≤ 100 KB | largest 52 KB (+ 68 KB JSON) |
+| image | ≤ 250 KB (cap 400 KB) | largest 394 KB |
+| LCP on a mid phone (4G) | ≤ 2.5 s; CLS ≤ 0.1 | not measured yet |
+
+No third-party trackers, fonts or CDNs on tools and demos. Heavy work runs in a Web Worker.
+
+## 12. Checks before merging
+
+1. `python3 scripts/check_brand.py` → 0 FAIL (front matter, banned words, stale promises, demo tokens, tool skeleton,
+   `/now` + `/ideas` data).
+2. External links: `grep -ohE "https?://[^\")> ]+" src/blog/*.md src/data/*.json | sort -u | xargs -n1 curl -s -o /dev/null -L -m 15 -A "Mozilla/5.0" -w "%{http_code} %{url_effective}\n"`;
+   403/999 from Cloudflare/LinkedIn are bot walls: open them once in a real browser.
+3. `npm run build` exits 0; then delete `build/` (disk).
+4. Screenshots light + dark at 1366 and 390 px of every changed page (headless Chrome against `python3 -m http.server`
+   on `build/`); look at them.
+5. Numbers repeated on home / `/now` / `/ideas` / OG cards match the source post.

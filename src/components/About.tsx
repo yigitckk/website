@@ -1,6 +1,6 @@
 // src/components/About.tsx
-// Home hero + direction. The tagline is mirrored in scripts/postbuild.js (home meta),
-// public/index.html and docs/DESIGN.md (§ Positioning) — change them together.
+// Home hero + "How I work" + focus areas. The tagline is mirrored in scripts/postbuild.js (home meta),
+// public/index.html, scripts/og_images.py and docs/BRAND_STANDARD.md (§ Positioning) — change them together.
 import React from 'react';
 import { Box, Typography, Button, Stack, Link as MuiLink } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
@@ -8,21 +8,89 @@ import { useTheme } from '@mui/material/styles';
 
 export const TAGLINE = 'Optimisation and applied AI for small manufacturers, measured on their own data.';
 
-const directions: { label: string; status: 'active' | 'next'; note: string }[] = [
-  { label: 'Operations research & optimisation', status: 'active', note: 'cutting & packing, simulation, queueing, routing, metaheuristics' },
-  { label: 'Applied AI engineering', status: 'active', note: 'forward-deployed: discovery, messy data, a system that passes an evaluation' },
-  { label: 'Industrial engineering & digital efficiency', status: 'active', note: 'shop-floor problems, parametric CAD, fabrication files' },
-  { label: 'Decision science / MCDM', status: 'next', note: 'AHP, TOPSIS, weights you can defend; part of the Lisbon research' },
-  { label: 'ML & data engineering', status: 'next', note: 'forecasting, pipelines with quality gates, honest baselines' },
+/** Inline link: SPA routes go through the router; static /tools/ and /demos/ pages need a plain <a>. */
+const L: React.FC<{ to: string; children: React.ReactNode }> = ({ to, children }) => {
+  const theme = useTheme();
+  const sx = { color: theme.palette.primary.main };
+  return to.startsWith('/tools/') || to.startsWith('/demos/') ? (
+    <MuiLink href={to} sx={sx}>
+      {children}
+    </MuiLink>
+  ) : (
+    <MuiLink component={RouterLink} to={to} sx={sx}>
+      {children}
+    </MuiLink>
+  );
+};
+
+/* How I work: each step points at a real piece of work on this site that shows it. */
+const steps: { title: string; body: React.ReactNode }[] = [
+  {
+    title: 'Problem',
+    body: (
+      <>
+        Start from a decision someone has to make about a real process: how many sheets to buy, whether to lease a second machine,
+        which spare parts to keep on the shelf.
+      </>
+    ),
+  },
+  {
+    title: 'Discovery',
+    body: (
+      <>
+        Talk to the people who run it and look at their own files before choosing a method. The data often decides the model: the
+        median letter fills only 56% of its bounding box, so a{' '}
+        <L to="/blog/nesting-letter-parts-heuristic-vs-or-tools">rectangle model was the wrong one</L>.
+      </>
+    ),
+  },
+  {
+    title: 'Model',
+    body: (
+      <>
+        The simplest model that answers the question, next to an honest baseline: a heuristic against CP-SAT, a{' '}
+        <L to="/blog/discrete-event-simulation-second-machine">SimPy simulation</L> against the queueing formula, per-part method
+        selection against an <L to="/blog/forecasting-a-part-that-moves-twice-a-year">ERP-style average</L>.
+      </>
+    ),
+  },
+  {
+    title: 'Measured result',
+    body: (
+      <>
+        A number, how it was measured, and where it stops holding. Every measured write-up ends with its limits, and the browser
+        simulations are checked against their Python reference.
+      </>
+    ),
+  },
+  {
+    title: 'Tool',
+    body: (
+      <>
+        If a result is useful more than once, it becomes something people can use without me. The free{' '}
+        <L to="/tools/sheet-nesting/">sheet-nesting tool</L> came out of the nesting study and runs entirely in the browser.
+      </>
+    ),
+  },
+];
+
+const focus: { label: string; status: 'active' | 'next'; note: string }[] = [
+  { label: 'Operations research & optimisation', status: 'active', note: 'cutting & packing, scheduling, routing, simulation, metaheuristics' },
+  { label: 'Applied AI engineering (forward-deployed)', status: 'active', note: 'discovery with the people doing the work, messy data, a system that passes an evaluation' },
+  { label: 'Industrial engineering', status: 'active', note: 'capacity, shop-floor problems, parametric CAD and fabrication files' },
+  { label: 'Decision science / MCDM', status: 'active', note: 'TOPSIS, AHP, VIKOR, with the weights and their sensitivity in the open' },
+  { label: 'Data & ML engineering', status: 'next', note: 'forecasting, pipelines with quality gates, honest baselines' },
+  { label: 'R&D', status: 'next', note: 'research semester at FCT NOVA from February 2027: cutting & packing on real shop data' },
 ];
 
 const About: React.FC = () => {
   const theme = useTheme();
+  const label = { color: theme.palette.text.secondary, letterSpacing: 2, fontWeight: 700, mb: 1.5, display: 'block' } as const;
 
   return (
     <Box sx={{ width: '100%', py: theme.spacing(4) }}>
       {/* Hero */}
-      <Box sx={{ mb: theme.spacing(5) }}>
+      <Box sx={{ mb: theme.spacing(6) }}>
         <Typography
           variant="h3"
           component="h1"
@@ -39,18 +107,16 @@ const About: React.FC = () => {
         </Typography>
 
         <Typography variant="body1" sx={{ color: theme.palette.text.primary, lineHeight: 1.8, fontSize: { xs: '0.95rem', sm: '1rem' }, mb: 2 }}>
-          I'm an industrial-engineering student (PAU, Türkiye) working on the questions small shops actually ask: how many sheets a
-          job needs, when a second machine pays off, which spare parts to keep on the shelf, how far to trust a model. Today that work
-          runs through sign making: 3D sign visualisation with fabrication files, a free{' '}
-          <MuiLink href="/tools/sheet-nesting/" sx={{ color: theme.palette.primary.main }}>
-            sheet-nesting tool
-          </MuiLink>{' '}
-          for sign and laser shops, and measured material &amp; quote audits.
+          I'm an industrial-engineering student (PAU, Türkiye) who builds measured software for operations decisions: nesting and
+          cutting stock, queueing and simulation, forecasting audits and multi-criteria selection, plus the LLM tooling around them.
+          Each project starts from a real process and its data, states a baseline, and reports what changed and where it breaks.
         </Typography>
 
         <Typography variant="body1" sx={{ color: theme.palette.text.secondary, lineHeight: 1.8, fontSize: { xs: '0.95rem', sm: '1rem' }, mb: 4 }}>
-          From February 2027 I'm in Lisbon for a research semester at FCT NOVA (optimisation, ML, decision science). Every result on
-          this site comes with the number, how it was measured, and its limits.
+          Right now that work runs through sign and laser shops: a free <L to="/tools/sheet-nesting/">sheet-nesting tool</L>, measured
+          material &amp; quote audits, and 3D sign mockups with fabrication files. From February 2027 I'm doing optimisation, ML and
+          decision-science research at FCT NOVA in Lisbon, and I'm open to forward-deployed and applied-AI work on manufacturing and
+          operations problems.
         </Typography>
 
         <Stack direction="row" flexWrap="wrap" gap={1.25}>
@@ -66,14 +132,57 @@ const About: React.FC = () => {
         </Stack>
       </Box>
 
-      {/* Direction */}
-      <Box>
-        <Typography variant="overline" component="h2" sx={{ color: theme.palette.text.secondary, letterSpacing: 2, fontWeight: 700, mb: 1.5, display: 'block' }}>
-          Direction
+      {/* How I work */}
+      <Box component="section" id="how-i-work" sx={{ mb: theme.spacing(6), scrollMarginTop: '88px' }}>
+        <Typography variant="overline" component="h2" sx={label}>
+          How I work
+        </Typography>
+        <Box
+          component="ol"
+          sx={{
+            listStyle: 'none',
+            p: 0,
+            m: 0,
+            border: `1px solid ${theme.palette.divider}`,
+            borderRadius: 2,
+            backgroundColor: theme.palette.background.paper,
+            overflow: 'hidden',
+          }}
+        >
+          {steps.map((s, i) => (
+            <Box
+              component="li"
+              key={s.title}
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: { xs: '1fr', sm: '170px 1fr' },
+                gap: { xs: 0.25, sm: 2 },
+                p: 2,
+                borderTop: i === 0 ? 'none' : `1px solid ${theme.palette.divider}`,
+              }}
+            >
+              <Typography component="h3" sx={{ fontWeight: 700, fontSize: '0.95rem' }}>
+                <Box component="span" sx={{ fontFamily: 'monospace', color: theme.palette.text.secondary, mr: 1, fontWeight: 400 }}>
+                  {i + 1}
+                </Box>
+                {s.title}
+              </Typography>
+              <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.7 }}>
+                {s.body}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      {/* Focus areas */}
+      <Box component="section" id="focus">
+        <Typography variant="overline" component="h2" sx={label}>
+          Focus areas
         </Typography>
         <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, display: 'flex', flexDirection: 'column', gap: 1.25 }}>
-          {directions.map(({ label, status, note }) => (
-            <Box component="li" key={label} sx={{ display: 'flex', alignItems: 'baseline', gap: 1.5 }}>
+          {focus.map(({ label: name, status, note }) => (
+            <Box component="li" key={name} sx={{ display: 'flex', alignItems: 'baseline', gap: 1.5 }}>
               <Box
                 title={status === 'active' ? 'active now' : 'next'}
                 sx={{
@@ -87,7 +196,7 @@ const About: React.FC = () => {
               />
               <Typography variant="body2" sx={{ color: theme.palette.text.primary, lineHeight: 1.6 }}>
                 <Box component="span" sx={{ fontWeight: 600 }}>
-                  {label}
+                  {name}
                 </Box>
                 <Box component="span" sx={{ color: theme.palette.text.secondary }}>
                   {' '}
