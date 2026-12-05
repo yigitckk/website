@@ -28,6 +28,8 @@ CARDS = {
                  "Each with the problem, the approach and a measured result"),
     "sheet-nesting": ("Sheet Nesting", "Free true-shape DXF nesting for sign & laser shops. Runs in your browser; files never leave your computer.",
                       "109 real letter faces: 2 sheets where hand-laid rows needed 4"),
+    "nesting-study": ("Nesting letter parts", "Same 109 acrylic letter faces, three methods: rows by hand, CP-SAT on bounding rectangles, a true-shape heuristic.",
+                      "4 sheets → 3 → 2 · measured, with the limits"),
 }
 
 HTML = """<!doctype html><html><head><meta charset="utf-8"><style>

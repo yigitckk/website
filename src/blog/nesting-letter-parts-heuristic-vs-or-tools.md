@@ -4,6 +4,7 @@ uploadDate: "2026-12-04"
 category: "engineering-case-studies"
 tags: ["Operations research", "Nesting", "OR-Tools", "CNC", "Python"]
 summary: "109 real letter faces from six sign jobs. Rows by hand: 4 sheets. CP-SAT on bounding rectangles: 3, provably the best rectangles can do. A 100-line true-shape bottom-left heuristic: 2. Measured, with the limits."
+ogImage: "/images/og/nesting-study.png"
 ---
 
 # Nesting channel-letter parts onto acrylic sheets: a simple heuristic vs OR-Tools
