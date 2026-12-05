@@ -202,7 +202,25 @@
     const failNames = {};
     for (const id of res.failed) { const f = files.find((x) => x.id === +id.split(':')[0]); const k = f ? f.name : '?'; failNames[k] = (failNames[k] || 0) + 1; }
     $('failMsg').textContent = res.failed.length ? `${res.failed.length} part${res.failed.length > 1 ? 's do' : ' does'} not fit this sheet inside the margin and ${res.failed.length > 1 ? 'were' : 'was'} left out (${Object.entries(failNames).map(([k, v]) => v + ' from ' + k).join(', ')}).` : '';
+    showVerdict();
     $('legend').innerHTML = files.filter((f) => f.qty && f.parts.length).map((f) => `<span><i style="background:${f.color}"></i>${esc(f.name)} × ${f.qty}</span>`).join('');
+  }
+  // plain-language verdict against the area floor (no layout can use fewer sheets than ceil(part area / usable sheet area))
+  function showVerdict() {
+    const { res, st } = result, m = res.metrics, n = res.sheets, v = $('verdict');
+    const usable = Math.max(1, (st.W - 2 * st.margin) * (st.H - 2 * st.margin));
+    const floor = Math.max(1, Math.ceil(m.partArea / usable - 1e-9)), over = n - floor;
+    const last = m.perSheet[n - 1], lastPct = last ? last.util : 0;
+    const sh = (k) => `${k} sheet${k === 1 ? '' : 's'}`;
+    let cls, tag, main, sub;
+    if (!n) { v.className = 'verdict hidden'; return; }
+    if (over <= 0) { cls = 'ok'; tag = 'Optimal'; main = `No layout can use fewer sheets: the parts' area alone needs ${sh(floor)}.`; sub = 'Only the offcut on the last sheet can still get better (see Material used).'; }
+    else if (over === 1) { cls = 'near'; tag = 'Within 1 sheet'; main = `At most 1 sheet above the best possible. The parts' area alone needs ${sh(floor)}; gaps and letter shapes often make that unreachable.`;
+      sub = `The last sheet is ${fmt(lastPct, 0)} % full${lastPct < 25 ? ': moving a few parts to the next job would save it' : ''}.`; }
+    else { cls = 'heur'; tag = 'Heuristic'; main = `Heuristic result: ${sh(n)}, area floor ${sh(floor)}. A better layout may exist.`; sub = 'Try “4 part orders”, all four rotations or Fine precision; large parts that can\u2019t share a sheet also cause this.'; }
+    if (res.failed.length) sub += ` ${res.failed.length} part(s) did not fit and are not counted.`;
+    v.className = 'verdict ' + cls;
+    v.innerHTML = `<span class="tag">${tag}</span><div><p>${esc(main)}</p><p class="sub">${esc(sub)} <a href="#optimal">What this means</a></p></div>`;
   }
   function drawSheet(cv, i, pxW, opts) {
     const { st } = result; opts = opts || {};

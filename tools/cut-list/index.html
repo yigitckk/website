@@ -34,6 +34,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/tools/_shared/brand.css">
+<link rel="stylesheet" href="/tools/_shared/product.css">
 <style>
   /* site tokens + shared components come from /tools/_shared/brand.css (docs/BRAND_STANDARD.md).
      Tool-only tokens: bar drawing (stock, piece, kept offcut, scrap). */
@@ -79,12 +80,28 @@
 </head>
 <body>
 <div class="sitebar"><a class="brand" href="/" aria-label="yigitc.tech home"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5 10 15l4.5-6.5M10 15v8.5"/><path d="M26.5 11.2a5.6 6.4 0 1 0 0 8.6"/><path d="M22 22.6v1.6l-1.6 1.6"/></g></svg>yigitc.tech</a>
-  <nav><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav></div>
-<header>
-  <div class="crumb"><a href="/">Home</a> / Tools / Cut list · <a href="/blog/cutting-stock-ffd-vs-column-generation">How it works &amp; benchmark</a></div>
-  <h1>Cut List Optimiser for bars, tubes &amp; raceways</h1>
-  <p class="lede">Paste the lengths you need, set your stock bars, prices, saw kerf and the shortest offcut worth keeping. You get a cut pattern for every bar, the waste, the material cost, how far it is from the best possible, and a printable cut sheet. Aluminium raceway and extrusions, steel tube and box section, flat bar, timber, pipe. Free, no sign-up.</p>
-  <div class="privacy">🔒 <span><b>Your list never leaves your browser.</b> Everything runs on your computer; nothing is uploaded.</span></div>
+  <nav><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/tools">Tools</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav></div>
+<header class="hero">
+  <div>
+    <div class="crumb"><a href="/">Home</a> / <a href="/tools">Tools</a> / Cut list</div>
+    <h1>Cut List Optimiser for bars, tubes &amp; raceways</h1>
+    <p class="vp">Buy fewer bars and know when you can stop looking. Paste your lengths and get a cut pattern for every bar, the waste, the cost and a proof of how close the plan is to the best possible.</p>
+    <p class="who"><b>For</b> sign shops and fabricators cutting raceway, aluminium extrusion, steel tube, flat bar, timber or pipe from stock lengths, and planning cuts by hand or in a spreadsheet. Free, no sign-up.</p>
+    <div class="privacy">🔒 <span><b>Your list never leaves your browser.</b> Nothing is uploaded.</span></div>
+    <ol class="steps" aria-label="How to use it">
+      <li><b>Paste the lengths</b>length, quantity, label; or drop a CSV.</li>
+      <li><b>Set bars &amp; saw</b>Stock lengths, prices, kerf, rack offcuts.</li>
+      <li><b>Print the cut sheet</b>One pattern per bar, plus CSV.</li>
+    </ol>
+    <div class="row">
+      <button class="btn primary" type="button" data-click="sampleRace run" data-scroll="resCard">Run the sample list</button>
+      <a class="btn" href="/blog/cutting-stock-ffd-vs-column-generation">Benchmark on 93 lists</a>
+    </div>
+  </div>
+  <figure class="fig" data-inline-svg>
+    <img src="hero.svg" width="640" height="206" alt="107 letter-return strips cut from 2440 mm stock: first-fit decreasing needs 45 strips, the tool's best plan needs 44, the lower bound is 44.">
+    <figcaption>107 letter-return strips from five real sign jobs, on 2440 mm stock. Blue = pieces, green = offcut kept, red = scrap. First-fit decreasing, the usual method, needs 45 strips; the tool finds 44, which equals the lower bound, so no plan can do better. From the <a href="/blog/cutting-stock-ffd-vs-column-generation">cutting-stock study</a>.</figcaption>
+  </figure>
 </header>
 
 <section class="card" id="inputCard">
@@ -138,6 +155,7 @@
 <section class="card hidden" id="resCard">
   <div class="printonly"><b>Cut sheet</b> · yigitc.tech/tools/cut-list · <span id="printDate"></span></div>
   <h2 class="noprint">4 · Result</h2>
+  <div class="verdict" id="verdict" role="status"></div>
   <div class="stats">
     <div class="stat"><div class="k">Bars</div><div class="v" id="sBars">–</div><div class="s" id="sBarsS"></div></div>
     <div class="stat"><div class="k">Material cost</div><div class="v" id="sCost">–</div><div class="s" id="sCostS"></div></div>
@@ -156,6 +174,19 @@
   </div>
   <div class="legend"><span><i style="background:var(--piece)"></i>piece</span><span><i style="background:var(--keep)"></i>offcut kept (≥ the length you set)</span><span><i style="background:var(--scrap)"></i>scrap</span><span>dark line = saw kerf</span></div>
   <div id="pats"></div>
+</section>
+
+<section class="card explain noprint" id="optimal">
+  <h2>Is this result optimal?</h2>
+  <div class="prose">
+    <p>For cutting bars, the best possible can be <b>proved</b>, not guessed. The tool solves a linear program (column generation, the textbook Gilmore–Gomory method) that gives a <b>lower bound</b>: the fewest bars, or the lowest cost, that any plan could reach for your list. “From the best possible” is how far your plan is above that bound. Every result gets one of three labels:</p>
+    <div class="levels">
+      <div><span class="tag ok">Optimal</span><b>Gap 0 %</b>No plan can use fewer bars or cost less. You can stop looking.</div>
+      <div><span class="tag near">Within 1 bar</span><b>One bar above the bound</b>The most you could still save is one bar. The bound can't always be reached, so this is often already optimal.</div>
+      <div><span class="tag heur">Heuristic</span><b>More than that</b>A cheaper plan may exist. Try Thorough effort; very large lists stop the bound early, so it is looser.</div>
+    </div>
+    <p>The method table shows what first-fit decreasing alone would give: that is what most cut-list software does, so the difference is what the extra methods saved you.</p>
+  </div>
 </section>
 
 <section class="card" id="howCard">
@@ -181,17 +212,36 @@
   </div>
 </section>
 
-<section class="card cta">
-  <p><b>Cutting the same profiles every week?</b> In a <a href="/#audit">measured material &amp; quote audit</a> I run your last 4–8 weeks of cut lists and compare the bars you bought and the offcuts you kept with what an optimiser would have used, on one page. I also build small tools tied to your quoting and saw: cut lists straight from your drawings, offcut stock tracking, labels.</p>
-  <a class="btn primary" href="mailto:yigitcelik798@gmail.com?subject=Cut%20list%20tool" style="text-decoration:none">Email me</a>
+<section class="card faq noprint" id="faq">
+  <h2>Questions</h2>
+  <details><summary>What can I paste or upload?</summary><div>
+    <p>One size per line: <code>length, quantity</code> and an optional label. Commas, semicolons or tabs all work, so you can copy columns straight from Excel or Google Sheets; a header row is fine. Or drop a .csv / .txt file. Units: mm, cm, m or inch.</p>
+    <p>Out: a printable cut sheet (or PDF from the print dialog), a bars CSV and a cuts CSV.</p></div></details>
+  <details><summary>Is my list uploaded anywhere?</summary><div><p>No. The optimiser runs in your browser, in a background worker. Nothing is sent to a server and there is no tracking.</p></div></details>
+  <details><summary>How is the saw kerf handled?</summary><div><p>Every cut costs one blade width, except when the last piece ends exactly at the end of the bar. “End trim” is taken off every bar first, for a squaring cut or a damaged end.</p></div></details>
+  <details><summary>Do mitres, angles or piece direction matter?</summary><div><p>Not here: pieces are straight lengths and can go anywhere on a bar. Mitre and angle cuts, grain or pattern matching and the cutting order are not modelled. Add the extra length a mitre needs to the piece length.</p></div></details>
+  <details><summary>What about offcuts?</summary><div><p>Set the shortest offcut worth keeping: longer leftovers go back on the rack, shorter ones count as scrap. Offcuts you already have go in as a stock length with price 0 and how many you have; they are used first when they fit.</p></div></details>
+  <details><summary>How accurate is it?</summary><div><p>Lengths are worked to 0.1 mm. Checked on 93 lists against my Python benchmark, the tool matched the best result on 85, beat it on 1 and was one bar (or 0.5 % with priced stock mixes) worse on 7. The “best possible” bound is exact maths, so a 0 % gap is a proof. See the limits under “How it works”.</p></div></details>
+</section>
+
+<section class="card cta offer noprint" id="audit">
+  <div>
+    <p><b>Cutting the same profiles every week?</b> In a free <b>measured material audit</b> I run your last 4–8 weeks of cut lists and compare the bars you bought and the offcuts you kept with what an optimiser would have used, in money, on one page. Free for the first five shops, in exchange for an anonymised case study.</p>
+  </div>
+  <div class="row">
+    <a class="btn primary" href="mailto:yigitcelik798@gmail.com?subject=Free%20material%20audit%20(cut%20list)">Ask for a free audit</a>
+    <a class="btn" href="mailto:yigitcelik798@gmail.com?subject=Cut%20list%20tool">Email a question</a>
+    <a class="btn" href="https://github.com/yigitckk/cut-stock-1d" rel="noopener">Code on GitHub</a>
+  </div>
 </section>
 
 <footer class="site">
-  <nav><a href="/">Home</a><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/ideas">Ideas</a><a href="/tools/sheet-nesting/">Sheet nesting tool</a><a href="/#contact">Contact</a></nav>
+  <nav><a href="/">Home</a><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/tools">Tools</a><a href="/tools/sheet-nesting/">Sheet nesting tool</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav>
   <div>Yiğit Çelik · optimisation, applied AI &amp; industrial engineering · free tool, no tracking, your list stays in your browser</div>
 </footer>
 
 <script src="engine.js"></script>
 <script src="app.js"></script>
+<script src="/tools/_shared/product.js"></script>
 </body>
 </html>
