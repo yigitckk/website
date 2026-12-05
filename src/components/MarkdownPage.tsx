@@ -205,7 +205,7 @@ const MarkdownPage: React.FC = () => {
           },
           table: ({ children }) => (
             <Box sx={{ overflowX: 'auto', mb: 3 }}>
-              <Box component="table" sx={{ borderCollapse: 'collapse', width: '100%', fontSize: '0.86rem', fontVariantNumeric: 'tabular-nums', color: theme.palette.text.primary }}>
+              <Box component="table" sx={{ borderCollapse: 'collapse', width: '100%', minWidth: { xs: 600, sm: 0 }, fontSize: '0.86rem', fontVariantNumeric: 'tabular-nums', color: theme.palette.text.primary }}>
                 {children}
               </Box>
             </Box>

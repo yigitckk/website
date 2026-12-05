@@ -21,9 +21,8 @@
     },
     {
       "title": "Next ships",
-      "text": "One finished, measured piece a week, same format every time: problem → approach → measured result → limits. If there is no measurement, it doesn't ship. Shipped so far this season: the nesting study and tool, a discrete-event simulation of a second machine, a queueing note, a RAG chunk-size ablation, a 3D pipeline retrospective and a TOPSIS decision study. Next:",
+      "text": "One finished, measured piece a week, same format every time: problem → approach → measured result → limits. If there is no measurement, it doesn't ship. Shipped so far this season: the nesting study and tool, a cut-list tool for bars and tubes with its benchmark (column generation and ALNS vs first-fit decreasing), a discrete-event simulation of a second machine, a queueing note, a RAG chunk-size ablation, a 3D pipeline retrospective and a TOPSIS decision study. Next:",
       "list": [
-        "Cut-stock tool: a free 1D cutting calculator for bars, tubes and profiles (column generation vs first-fit decreasing, with the gap to the LP bound), planned for January",
         "Problem atlas: which optimisation problems small businesses actually pay to have solved, scored on demand evidence, data and fit",
         "Role ladder: twelve small, measured pieces of applied-AI practice (an LLM regression gate in CI, a discovery-to-deployment memo, schedule repair after a breakdown, a RAG freshness evaluation, an ERP data contract, cutting-time prediction with honest intervals)",
         "Running 1B–4B LLMs on a laptop CPU: F16 vs Q8 vs Q5 vs Q4, measured",
@@ -66,6 +65,11 @@
       "title": "CAD automation and small optimisation tools",
       "text": "Parametric scripts that turn a spec (text, font, size, material) into geometry, drawings and fabrication files, with QA checks along the way, and small tools such as nesting tied to your quoting.",
       "link": { "label": "Sheet nesting tool", "url": "/tools/sheet-nesting/" }
+    },
+    {
+      "title": "Free cut-list optimiser for bars, tubes and raceways",
+      "text": "Lengths and quantities in; a cut pattern per bar, waste, cost, kept offcuts, the gap to the lower bound and a printable cut sheet out. Runs in your browser. On five combined letter-return jobs it needs 44 strips where first-fit decreasing needs 45, which is the bound.",
+      "link": { "label": "Cut list tool", "url": "/tools/cut-list/" }
     }
   ],
   "interests": [

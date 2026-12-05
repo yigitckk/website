@@ -171,6 +171,7 @@ for (const f of fs.readdirSync(blogDir).filter((x) => x.endsWith('.md'))) {
 
 // static tools (plain HTML under public/, not SPA routes)
 add('/tools/sheet-nesting/');
+add('/tools/cut-list/');
 
 // SPA fallback for unknown paths (GitHub Pages serves 404.html with status 404)
 fs.writeFileSync(path.join(build, '404.html'), fs.readFileSync(path.join(build, 'index.html'), 'utf8'));

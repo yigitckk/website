@@ -2,7 +2,7 @@
 """Typographic Open Graph cards (1200 × 630) for the site's index pages and the nesting tool.
 
 No imagery, no generated art: monogram, page name, one plain sentence, one measured line.
-Re-run after changing positioning copy:  python3 scripts/og_images.py
+Re-run after changing positioning copy:  python3 scripts/og_images.py [card ...]
 Needs python playwright and Google Chrome (executable_path below). Writes public/images/og/*.png.
 """
 from pathlib import Path
@@ -30,6 +30,10 @@ CARDS = {
                       "109 real letter faces: 2 sheets where hand-laid rows needed 4"),
     "nesting-study": ("Nesting letter parts", "Same 109 acrylic letter faces, three methods: rows by hand, CP-SAT on bounding rectangles, a true-shape heuristic.",
                       "4 sheets → 3 → 2 · measured, with the limits"),
+    "cut-list": ("Cut List Optimiser", "Free 1D cutting for bars, tubes and raceways: cut patterns, waste, cost and the gap to the best possible. Runs in your browser.",
+                 "Same engine as the benchmark: FFD, column generation, ALNS"),
+    "cutting-stock-study": ("Cutting bars to length", "First-fit decreasing vs column generation vs ALNS on 75 public instances and 18 sign-shop lists built from real job geometry.",
+                            "Optimum on 18 → 28 → 32 of 75 · 45 bars → 44 = bound"),
 }
 
 HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
@@ -44,12 +48,14 @@ p{{font-size:34px;line-height:1.35;margin:0;color:#e9ebee;max-width:980px}}
 <div><h1>{title}</h1><p>{text}</p></div><div class="foot">{foot}</div></div></body></html>"""
 
 
-def main() -> None:
+def main(only=None) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=CHROME)
         page = browser.new_page(viewport={"width": 1200, "height": 630})
         for name, (title, text, foot) in CARDS.items():
+            if only and name not in only:
+                continue
             size = 92 if len(title) < 14 else 76
             page.set_content(HTML.format(mark=MARK, title=title, text=text, foot=foot, size=size))
             page.screenshot(path=str(OUT / f"{name}.png"))
@@ -58,4 +64,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1:] or None)  # optional card names, e.g.  python3 scripts/og_images.py cut-list

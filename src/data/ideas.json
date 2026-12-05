@@ -22,8 +22,12 @@
         },
         {
           "title": "Cut-stock tool: 1D cutting for bars, tubes and profiles",
-          "why": "Free, in-browser: lengths in, cutting plan, waste % and the gap to the LP lower bound out. Column generation against first-fit decreasing on public benchmark instances first. Planned for January.",
-          "status": "building"
+          "why": "Free, in-browser: lengths in, cut pattern per bar, waste %, cost and the gap to the LP lower bound out. Benchmarked first: on 75 public instances FFD reaches the optimum on 18, column generation on 28, ALNS on 32.",
+          "status": "shipped",
+          "link": {
+            "label": "Tool",
+            "url": "/tools/cut-list/"
+          }
         },
         {
           "title": "Measured material & quote audit",
