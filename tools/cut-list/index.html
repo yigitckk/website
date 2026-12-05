@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cut List Optimiser for bars, tubes &amp; raceways: free 1D cutting in your browser · yigitc.tech</title>
+<meta name="description" content="Free 1D cut-list optimiser for sign shops and fabricators. Paste lengths and quantities, set stock lengths, prices, saw kerf and the shortest offcut worth keeping; get cut patterns per bar, waste, cost and a printable cut sheet. Runs in your browser.">
+<link rel="canonical" href="https://yigitc.tech/tools/cut-list/">
+<meta property="og:title" content="Cut List Optimiser for bars, tubes & raceways">
+<meta property="og:description" content="Lengths in → cut patterns per bar, waste %, cost, kept offcuts, a printable cut sheet and CSV. Column generation + local search, free, runs locally.">
+<meta property="og:url" content="https://yigitc.tech/tools/cut-list/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yigitc.tech/images/og/cut-list.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cut List Optimiser: free 1D cutting for bars, tubes and raceways, runs in your browser.">
+<meta property="og:site_name" content="yigitc.tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cut List Optimiser for bars, tubes & raceways">
+<meta name="twitter:description" content="Lengths in → cut patterns per bar, waste %, cost, kept offcuts, a printable cut sheet and CSV. Free, runs locally in the browser.">
+<meta name="twitter:image" content="https://yigitc.tech/images/og/cut-list.png">
+<meta name="theme-color" content="#f7f7f5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+  // theme: ?theme=… > the site's saved pick (localStorage.themeChoice) > OS preference
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme'), c = null;
+    try { c = localStorage.getItem('themeChoice'); } catch (e) {}
+    var t = q === 'light' || q === 'dark' ? q : c === 'light' || c === 'dark' ? c : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="/tools/_shared/brand.css">
+<style>
+  /* site tokens + shared components come from /tools/_shared/brand.css (docs/BRAND_STANDARD.md).
+     Tool-only tokens: bar drawing (stock, piece, kept offcut, scrap). */
+  :root { --sheet:#eef2f6; --sheetline:#94a3b8; --piece:#dbe8f6; --pieceline:#0b5cad; --keep:#e3f1e6; --scrap:#f6e3e0; }
+  :root[data-theme=dark] { --sheet:#232832; --sheetline:#4b5563; --piece:#1f3a55; --pieceline:#7cc4f0; --keep:#1d3a28; --scrap:#3f2323; }
+  .err { color:var(--bad); }
+  input[type=number] { width:96px; }
+  .two { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:16px; }
+  textarea { width:100%; min-height:190px; font:13.5px/1.45 var(--mono); padding:9px 10px; border-radius:8px; border:1px solid var(--line-strong); background:var(--bg); color:var(--fg); resize:vertical; margin-top:10px; }
+  .drop { padding:14px; }
+  .settings { margin-top:16px; }
+  table.t { width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.t th { text-align:left; color:var(--muted); font-weight:600; font-size:12px; padding:6px; border-bottom:1px solid var(--line); }
+  table.t td { padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  table.t td.num, table.t th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table.t tr.best td { font-weight:700; }
+  table.stock input[type=number] { width:100px; }
+  .pat { border:1px solid var(--line); border-radius:9px; padding:10px 12px; background:var(--bg); margin-top:10px; break-inside:avoid; }
+  .pat .head { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:13.5px; margin-bottom:7px; }
+  .pat .head b { font-size:15px; }
+  .pat .head span { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .bar { display:flex; height:34px; border:1px solid var(--sheetline); border-radius:4px; overflow:hidden; background:var(--sheet); }
+  .bar .pc { background:var(--piece); border-right:2px solid var(--pieceline); display:flex; align-items:center; justify-content:center; font:600 12px var(--mono); color:var(--fg); overflow:hidden; white-space:nowrap; min-width:0; }
+  .bar .kerf { background:var(--fg); opacity:.35; }
+  .bar .left { display:flex; align-items:center; justify-content:center; font:12px var(--mono); color:var(--muted); overflow:hidden; white-space:nowrap; }
+  .bar .left.keep { background:var(--keep); } .bar .left.scrap { background:var(--scrap); }
+  .cuts { font:12.5px var(--mono); color:var(--muted); margin-top:6px; overflow-wrap:anywhere; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:10px; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:5px; vertical-align:-2px; border:1px solid var(--sheetline); }
+  .printonly { display:none; }
+  @media (max-width:860px) { .two { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:760px) { table.t { min-width:560px; } table.t.stock { min-width:0; } table.stock input[type=number] { width:78px; } .btn { min-height:36px; } }
+  @media print {
+    :root, :root[data-theme=dark] { --bg:#fff; --paper:#fff; --fg:#000; --muted:#333; --line:#bbb; --sheet:#fff; --piece:#eee; --pieceline:#000; --keep:#fff; --scrap:#fff; }
+    body { max-width:none; padding:0; font-size:12px; }
+    .sitebar, header, .noprint, footer.site, .card.cta, #howCard, #inputCard { display:none !important; }
+    .card { border:none; padding:0; margin-top:8px; }
+    .printonly { display:block; }
+    .pat { padding:6px 0; border:none; border-bottom:1px solid #999; border-radius:0; }
+    .stat { padding:4px 6px; } .stat .v { font-size:16px; }
+  }
+</style>
+</head>
+<body>
+<div class="sitebar"><a class="brand" href="/" aria-label="yigitc.tech home"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5 10 15l4.5-6.5M10 15v8.5"/><path d="M26.5 11.2a5.6 6.4 0 1 0 0 8.6"/><path d="M22 22.6v1.6l-1.6 1.6"/></g></svg>yigitc.tech</a>
+  <nav><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav></div>
+<header>
+  <div class="crumb"><a href="/">Home</a> / Tools / Cut list · <a href="/blog/cutting-stock-ffd-vs-column-generation">How it works &amp; benchmark</a></div>
+  <h1>Cut List Optimiser for bars, tubes &amp; raceways</h1>
+  <p class="lede">Paste the lengths you need, set your stock bars, prices, saw kerf and the shortest offcut worth keeping. You get a cut pattern for every bar, the waste, the material cost, how far it is from the best possible, and a printable cut sheet. Aluminium raceway and extrusions, steel tube and box section, flat bar, timber, pipe. Free, no sign-up.</p>
+  <div class="privacy">🔒 <span><b>Your list never leaves your browser.</b> Everything runs on your computer; nothing is uploaded.</span></div>
+</header>
+
+<section class="card" id="inputCard">
+  <div class="two">
+    <div>
+      <h2>1 · Pieces to cut</h2>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a CSV cut list">
+        <div class="big">Drop a CSV here or click to choose</div>
+        <div class="small">Columns: length, quantity, optional label. Commas, semicolons or tabs; a header row is fine. Or paste below.</div>
+        <input type="file" id="file" accept=".csv,.txt,.tsv,text/csv,text/plain" class="hidden">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="sampleRace">Try with a sample list</button>
+        <button class="btn sm" id="sampleFrame">Sample with rack offcuts</button>
+        <button class="btn sm" id="clear">Clear</button>
+        <label class="msg" for="unit">Unit</label>
+        <select id="unit"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">inch</option></select>
+      </div>
+      <textarea id="list" spellcheck="false" aria-label="Cut list: length, quantity, optional label per line" placeholder="length, qty, label (one piece size per line)&#10;2400, 4, top rail&#10;1850, 6&#10;760, 12, upright"></textarea>
+      <div class="msg" id="listMsg" style="margin-top:6px">One size per line: <code>length, quantity</code> and an optional label.</div>
+    </div>
+    <div>
+      <h2>2 · Stock bars</h2>
+      <div class="tablewrap"><table class="t stock" id="stock">
+        <thead><tr><th>Length (unit above)</th><th>Price / bar</th><th>Available (bars)</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn sm" id="addStock">+ stock length</button>
+        <button class="btn sm" id="addOffcut">+ offcut from the rack</button>
+      </div>
+      <div class="msg" style="margin-top:6px">Leave <i>Available</i> empty for bars you can buy. Offcuts already on the rack: enter their length, price 0 and how many you have; they are used first when they fit.</div>
+    </div>
+  </div>
+  <h2 class="settings">3 · Saw &amp; offcuts</h2>
+  <div class="grid">
+    <div class="field"><label for="kerf">Saw kerf (<span class="u">mm</span>)</label><input type="number" id="kerf" min="0" step="0.1" value="3"><div class="hint">Blade width lost per cut.</div></div>
+    <div class="field"><label for="trim">End trim per bar (<span class="u">mm</span>)</label><input type="number" id="trim" min="0" step="1" value="0"><div class="hint">Squaring cut / damaged end.</div></div>
+    <div class="field"><label for="reuse">Shortest offcut worth keeping (<span class="u">mm</span>)</label><input type="number" id="reuse" min="0" step="10" value="500"><div class="hint">Shorter leftovers count as scrap.</div></div>
+    <div class="field"><label for="cur">Currency symbol</label><input type="text" id="cur" value="£" maxlength="4" style="width:60px"></div>
+    <div class="field"><label for="effort">Search effort</label><select id="effort"><option value="1000">Quick</option><option value="3000" selected>Standard</option><option value="12000">Thorough</option></select><div class="hint">Iterations of the improvement step.</div></div>
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="run">Optimise cut list</button>
+    <button class="btn hidden" id="cancel">Cancel</button>
+    <div class="progress" id="prog"><div></div></div>
+    <span class="msg" id="runMsg"></span>
+  </div>
+</section>
+
+<section class="card hidden" id="resCard">
+  <div class="printonly"><b>Cut sheet</b> · yigitc.tech/tools/cut-list · <span id="printDate"></span></div>
+  <h2 class="noprint">4 · Result</h2>
+  <div class="stats">
+    <div class="stat"><div class="k">Bars</div><div class="v" id="sBars">–</div><div class="s" id="sBarsS"></div></div>
+    <div class="stat"><div class="k">Material cost</div><div class="v" id="sCost">–</div><div class="s" id="sCostS"></div></div>
+    <div class="stat"><div class="k">Waste</div><div class="v" id="sWaste">–</div><div class="s">scrap + kerf ÷ stock used</div></div>
+    <div class="stat"><div class="k">Offcuts kept</div><div class="v" id="sKept">–</div><div class="s" id="sKeptS"></div></div>
+    <div class="stat"><div class="k">From the best possible</div><div class="v" id="sGap">–</div><div class="s" id="sGapS"></div></div>
+  </div>
+  <div class="tablewrap noprint" style="margin-top:14px"><table class="t" id="methods">
+    <thead><tr><th>Method</th><th class="num">Bars</th><th class="num">Cost</th><th class="num">Waste</th><th class="num">Kept offcut</th><th class="num">Time</th><th>Show</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="row noprint" style="margin-top:12px">
+    <button class="btn sm" id="print">Print cut sheet / PDF</button>
+    <button class="btn sm" id="csvBars">Bars CSV</button>
+    <button class="btn sm" id="csvPieces">Cuts CSV</button>
+  </div>
+  <div class="legend"><span><i style="background:var(--piece)"></i>piece</span><span><i style="background:var(--keep)"></i>offcut kept (≥ the length you set)</span><span><i style="background:var(--scrap)"></i>scrap</span><span>dark line = saw kerf</span></div>
+  <div id="pats"></div>
+</section>
+
+<section class="card" id="howCard">
+  <h2>How it works</h2>
+  <div class="prose">
+    <p>Four methods run on your list and you get the cheapest plan. They are the same four I benchmarked on 75 public cutting-stock instances and on real sign-shop and fabrication cut lists in the <a href="/blog/cutting-stock-ffd-vs-column-generation">case study</a>.</p>
+    <ul>
+      <li><b>First-fit decreasing (FFD)</b> and <b>best-fit decreasing (BFD)</b>: longest piece first, into the first (or the tightest) bar it fits. What most cut-list software does.</li>
+      <li><b>Column generation (CG)</b>: the textbook Gilmore–Gomory method. A linear program picks how many of each cutting pattern to use; a knapsack finds the next pattern worth adding. Its LP gives a <b>lower bound</b>: no plan can be cheaper, which is where “from the best possible” comes from. The LP answer is rounded down and the remaining pieces go in by FFD.</li>
+      <li><b>Improvement (ALNS)</b>: starts from the best plan above, repeatedly empties the emptiest bars and a few random pieces and re-packs them, and keeps changes that don't cost more. It also packs leftovers into fewer, longer offcuts.</li>
+    </ul>
+    <p>Kerf: every cut costs one blade width, except when the last piece ends exactly at the end of the bar. Several stock lengths: CG chooses the bar lengths by price, and the other methods move each bar to the cheapest length that still holds its pieces.</p>
+    <details><summary>Limits: read before cutting</summary>
+      <ul>
+        <li>Lengths are worked to 0.1 mm. Inch lists are converted to mm and back.</li>
+        <li>“From the best possible” compares the cost to the LP lower bound. 0 % means the plan is provably optimal. A gap of one bar can still be optimal: the bound is not always reachable.</li>
+        <li>On very large lists (thousands of pieces, hundreds of sizes) column generation stops after 15 s and the bound comes from the last LP (Farley bound), so it is looser.</li>
+        <li>No mitre or angle cuts, no grain or pattern matching, no bundle or multi-bar sawing, and no cutting order. Pieces longer than every stock length must be split first.</li>
+        <li>The integer step here is simpler than in the benchmark (round down + FFD, no MIP solver). Checked on 93 instances, the tool matched the best Python result on 85, beat it on 1 and was one bar (or 0.5 % with priced stock mixes) worse on 7.</li>
+        <li>Offcuts from the rack are only used when they make the plan cheaper or equal. At price 0 that is almost always.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="card cta">
+  <p><b>Cutting the same profiles every week?</b> In a <a href="/#audit">measured material &amp; quote audit</a> I run your last 4–8 weeks of cut lists and compare the bars you bought and the offcuts you kept with what an optimiser would have used, on one page. I also build small tools tied to your quoting and saw: cut lists straight from your drawings, offcut stock tracking, labels.</p>
+  <a class="btn primary" href="mailto:yigitcelik798@gmail.com?subject=Cut%20list%20tool" style="text-decoration:none">Email me</a>
+</section>
+
+<footer class="site">
+  <nav><a href="/">Home</a><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/ideas">Ideas</a><a href="/tools/sheet-nesting/">Sheet nesting tool</a><a href="/#contact">Contact</a></nav>
+  <div>Yiğit Çelik · optimisation, applied AI &amp; industrial engineering · free tool, no tracking, your list stays in your browser</div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

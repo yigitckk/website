@@ -1,9 +1,10 @@
 {
   "files": {
     "main.css": "/static/css/main.57f23e95.css",
-    "main.js": "/static/js/main.84b5fd05.js",
+    "main.js": "/static/js/main.8c9b0ed2.js",
     "static/media/choosing-a-freelance-niche-with-topsis.md": "/static/media/choosing-a-freelance-niche-with-topsis.9e00d6b17c263e0dee08.md",
     "static/media/discrete-event-simulation-second-machine.md": "/static/media/discrete-event-simulation-second-machine.00e60d77b8d78074fce9.md",
+    "static/media/cutting-stock-ffd-vs-column-generation.md": "/static/media/cutting-stock-ffd-vs-column-generation.adc3fb28eafc011a8fc4.md",
     "static/media/3d-sign-visualization-what-i-built-so-far.md": "/static/media/3d-sign-visualization-what-i-built-so-far.f92e6507adbec2bc2c13.md",
     "static/media/forecasting-a-part-that-moves-twice-a-year.md": "/static/media/forecasting-a-part-that-moves-twice-a-year.884d1c5d1fe691a0a753.md",
     "static/media/nesting-letter-parts-heuristic-vs-or-tools.md": "/static/media/nesting-letter-parts-heuristic-vs-or-tools.a9209c3bfc94e006ba47.md",
@@ -16,10 +17,10 @@
     "static/media/auth-service-postmortem.md": "/static/media/auth-service-postmortem.7297a6f28d2a356ff50e.md",
     "index.html": "/index.html",
     "main.57f23e95.css.map": "/static/css/main.57f23e95.css.map",
-    "main.84b5fd05.js.map": "/static/js/main.84b5fd05.js.map"
+    "main.8c9b0ed2.js.map": "/static/js/main.8c9b0ed2.js.map"
   },
   "entrypoints": [
     "static/css/main.57f23e95.css",
-    "static/js/main.84b5fd05.js"
+    "static/js/main.8c9b0ed2.js"
   ]
 }
