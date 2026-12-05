@@ -34,6 +34,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/tools/_shared/brand.css">
+<link rel="stylesheet" href="/tools/_shared/product.css">
 <style>
   /* site tokens + shared components come from /tools/_shared/brand.css (docs/BRAND_STANDARD.md).
      Tool-only tokens: sheet fill/outline for the canvases, --acc2 = warning text (same as --warn). */
@@ -69,12 +70,28 @@
 </head>
 <body>
 <div class="sitebar"><a class="brand" href="/" aria-label="yigitc.tech home"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5 10 15l4.5-6.5M10 15v8.5"/><path d="M26.5 11.2a5.6 6.4 0 1 0 0 8.6"/><path d="M22 22.6v1.6l-1.6 1.6"/></g></svg>yigitc.tech</a>
-  <nav><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav></div>
-<header>
-  <div class="crumb"><a href="/">Home</a> / Tools / Sheet nesting · <a href="/blog/nesting-letter-parts-heuristic-vs-or-tools">How it works &amp; benchmark</a></div>
-  <h1>Sheet Nesting for sign &amp; laser shops</h1>
-  <p class="lede">Drop your DXF cut files, set the sheet and the gap, and get true-shape nested sheets with utilisation, material cost and a cut-ready DXF per sheet. Letters drop into each other's counters, parts rotate in 90° steps. Free, no sign-up.</p>
-  <div class="privacy">🔒 <span><b>Files never leave your browser.</b> Everything is parsed and nested on your computer; nothing is uploaded.</span></div>
+  <nav><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/tools">Tools</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav></div>
+<header class="hero">
+  <div>
+    <div class="crumb"><a href="/">Home</a> / <a href="/tools">Tools</a> / Sheet nesting</div>
+    <h1>Sheet Nesting for sign &amp; laser shops</h1>
+    <p class="vp">Fewer acrylic and ACM sheets for the same letters. Drop your DXF cut files and get true-shape nested sheets, the material cost and a cut-ready DXF in seconds.</p>
+    <p class="who"><b>For</b> sign makers, laser and CNC-router shops that cut letters, logos and panels from full sheets and still lay parts out by hand or in rows. Free, no sign-up.</p>
+    <div class="privacy">🔒 <span><b>Files never leave your browser.</b> Nothing is uploaded.</span></div>
+    <ol class="steps" aria-label="How to use it">
+      <li><b>Drop DXF files</b>Closed contours become parts, holes stay free.</li>
+      <li><b>Set sheet &amp; gap</b>Sheet size, kerf + safety gap, sheet price.</li>
+      <li><b>Download the DXF</b>One per sheet, in mm, for your CAM or laser.</li>
+    </ol>
+    <div class="row">
+      <button class="btn primary" type="button" data-click="sample" data-scroll="resCard">Run the sample sign</button>
+      <a class="btn" href="/blog/nesting-letter-parts-heuristic-vs-or-tools">Benchmark: 4 sheets → 2</a>
+    </div>
+  </div>
+  <figure class="fig" data-inline-svg>
+    <img src="hero.svg" width="640" height="343" alt="The tool's sample file, 60 letter parts on 2440 × 1220 mm sheets: rows of bounding boxes need 3 sheets, the tool's true-shape nest needs 2.">
+    <figcaption>The sample file on this page (60 letter parts, 2440 × 1220 mm): rows of bounding boxes take 3 sheets, the tool nests the same parts on 2. On 109 real letter faces in my <a href="/blog/nesting-letter-parts-heuristic-vs-or-tools">study</a>: 4 sheets by hand → 2, £291 → £146 of acrylic.</figcaption>
+  </figure>
 </header>
 
 <section class="card" id="partsCard">
@@ -136,6 +153,7 @@
 
 <section class="card hidden" id="resCard">
   <h2>3 · Result</h2>
+  <div class="verdict" id="verdict" role="status"></div>
   <div class="stats">
     <div class="stat"><div class="k">Sheets</div><div class="v" id="sSheets">–</div><div class="s" id="sSheetsS"></div></div>
     <div class="stat"><div class="k">Utilisation</div><div class="v" id="sUtil">–</div><div class="s">part area ÷ sheets bought</div></div>
@@ -151,6 +169,19 @@
   <div class="legend" id="legend"></div>
   <div class="sheets" id="sheets"></div>
   <p class="msg" style="margin-top:10px">Exported DXF: R12 ASCII, millimetres ($INSUNITS = 4), every cut contour a closed polyline on layer <code>NEST_CUT</code>, origin at the sheet's bottom-left corner. Arcs and splines are exported as fine polylines (≤ 0.05 mm chord error).</p>
+</section>
+
+<section class="card explain" id="optimal">
+  <h2>Is this result optimal?</h2>
+  <div class="prose">
+    <p>Nobody can prove the best layout for real letter shapes in a reasonable time, so the tool tells you how far from the best it can be. It uses the <b>area floor</b>: the total area of your parts divided by the usable area of one sheet (inside the edge margin), rounded up. No layout can use fewer sheets than that, because the parts would not physically fit. Every result gets one of three labels:</p>
+    <div class="levels">
+      <div><span class="tag ok">Optimal</span><b>Sheets = area floor</b>No layout can use fewer sheets. Only the offcut on the last sheet can still get better.</div>
+      <div><span class="tag near">Within 1 sheet</span><b>One sheet above the floor</b>The most you could still save is one sheet. Often it can't be saved: the floor ignores the gaps and the space around letter shapes. Check how full the last sheet is.</div>
+      <div><span class="tag heur">Heuristic</span><b>Two or more above</b>A better layout may exist. Try “4 part orders”, all four rotations or Fine precision. Large parts that can't share a sheet also cause this.</div>
+    </div>
+    <p>Low utilisation is not always a bad nest: the median letter covers only 56 % of its own bounding rectangle, and the counters and the space between curved edges are real waste. The badge above the numbers tells you which case you are in.</p>
+  </div>
 </section>
 
 <section class="card">
@@ -176,13 +207,31 @@
   </div>
 </section>
 
-<section class="card cta">
-  <p><b>Want the numbers for your own shop?</b> In a <a href="/#audit">measured material &amp; quote audit</a> I run your last 4–8 weeks of cut files and compare sheets needed with sheets used, and cutting time with quoted time, on one page. The first five shops get it free, for an anonymised case study. I also build small CAD tools (nesting tied to your quoting, exports for your cutting software) and 3D sign mockups with fabrication DXFs.</p>
-  <a class="btn primary" href="mailto:yigitcelik798@gmail.com?subject=Sheet%20nesting%20tool" style="text-decoration:none">Email me</a>
+<section class="card faq" id="faq">
+  <h2>Questions</h2>
+  <details><summary>Which files can I use?</summary><div>
+    <p>ASCII DXF from any CAD or sign software (R12 to 2018): LWPOLYLINE, POLYLINE, LINE, ARC, CIRCLE, ELLIPSE, SPLINE and blocks. Closed loops become parts and loops inside a part become its holes. DWG, PDF and AI files are not read: export a DXF first. Units come from the file's <code>$INSUNITS</code>; you can override them per file.</p>
+    <p>Out: one DXF per sheet (or all sheets in one), R12 in millimetres, plus SVG and PNG previews.</p></div></details>
+  <details><summary>Are my files uploaded anywhere?</summary><div><p>No. The page reads and nests the files in your browser, in a background worker. Nothing is sent to a server and there is no tracking.</p></div></details>
+  <details><summary>What gap should I enter (kerf)?</summary><div><p>The gap is the closest two parts may come: your kerf or bit diameter plus a safety margin for hold-down and heat. Enter your shop's own value. The tool guarantees at least that gap; the real gap can be up to one grid cell larger (2.5 mm on Standard).</p></div></details>
+  <details><summary>Can parts rotate?</summary><div><p>In 90° steps (0°, 90°, 180°, 270°). Untick 90° and 270° for brushed, grained or directional finishes. Free-angle rotation is not supported; it would pack a little tighter.</p></div></details>
+  <details><summary>What happens to offcuts?</summary><div><p>Parts are placed from the left edge, so the rest of each sheet stays one usable strip. “Material used” counts only up to the last part. To cut parts from an offcut you already have, set the offcut's size as the sheet size and nest the parts that fit.</p></div></details>
+  <details><summary>How accurate is it?</summary><div><p>Part areas and utilisation come from the true shapes. The layout is conservative: parts never come closer than your gap. On 109 real letter faces it needed 2 sheets where hand-style rows needed 4 and a rectangle-packing solver needed 3. It is a nesting layout, not CAM: no lead-ins, tabs or tool paths. See the limits under “How it works”.</p></div></details>
+</section>
+
+<section class="card cta offer" id="audit">
+  <div>
+    <p><b>Want to know what nesting costs your shop?</b> In a free <b>measured material audit</b> I run your last 4–8 weeks of cut files and compare the sheets you used with the sheets the same parts need, in money, on one page. Free for the first five shops, in exchange for an anonymised case study (no shop or client names, no artwork).</p>
+  </div>
+  <div class="row">
+    <a class="btn primary" href="mailto:yigitcelik798@gmail.com?subject=Free%20material%20audit%20(sheet%20nesting)">Ask for a free audit</a>
+    <a class="btn" href="mailto:yigitcelik798@gmail.com?subject=Sheet%20nesting%20tool">Email a question</a>
+    <a class="btn" href="https://github.com/yigitckk/letter-nesting" rel="noopener">Code on GitHub</a>
+  </div>
 </section>
 
 <footer class="site">
-  <nav><a href="/">Home</a><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav>
+  <nav><a href="/">Home</a><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/tools">Tools</a><a href="/tools/cut-list/">Cut list tool</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav>
   <div>Yiğit Çelik · optimisation, applied AI &amp; industrial engineering · free tool, no tracking, files stay in your browser</div>
 </footer>
 
@@ -190,5 +239,6 @@
 <script src="nest.js"></script>
 <script src="export.js"></script>
 <script src="app.js"></script>
+<script src="/tools/_shared/product.js"></script>
 </body>
 </html>

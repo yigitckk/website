@@ -16,6 +16,7 @@ const navItems = [
   { to: '/now', label: 'Now' },
   { to: '/blog', label: 'Writing' },
   { to: '/projects', label: 'Projects' },
+  { to: '/tools', label: 'Tools' },
   { to: '/ideas', label: 'Ideas' },
   { to: '/#contact', label: 'Contact' },
 ];
@@ -28,7 +29,7 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
     if (to === '/blog') return location.pathname.startsWith('/blog');
     if (to === '/#contact') return location.hash === '#contact';
     if (to === '/projects') return location.pathname.startsWith('/projects');
-    if (to === '/now' || to === '/ideas') return location.pathname === to;
+    if (to === '/now' || to === '/ideas' || to === '/tools') return location.pathname.replace(/\/$/, '') === to;
     return false;
   };
 
@@ -82,14 +83,14 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
       </Box>
 
       {/* Nav links (Horizontal, minimal) */}
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.25, sm: 2.5 } }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.1, sm: 2.5 } }}>
         {navItems.map(({ to, label }) => (
           <Typography
             key={to}
             component={Link}
             to={to}
             sx={{
-              fontSize: { xs: '0.8rem', sm: '0.85rem' },
+              fontSize: { xs: '0.78rem', sm: '0.85rem' },
               fontWeight: isActive(to) ? 600 : 400,
               color: isActive(to) ? theme.palette.text.primary : theme.palette.text.secondary,
               textDecoration: 'none',

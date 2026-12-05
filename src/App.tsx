@@ -18,6 +18,7 @@ import ProjectsPage from './pages/ProjectsPage';
 import ProjectPage from './pages/ProjectPage';
 import NowPage from './pages/NowPage';
 import IdeasPage from './pages/IdeasPage';
+import ToolsPage from './pages/ToolsPage';
 import ScrollToTop from './components/ScrollToTop';
 import SiteFooter from './components/SiteFooter';
 import { HelmetProvider } from 'react-helmet-async';
@@ -142,6 +143,7 @@ const App: React.FC = () => {
             <Route path="/projects/:slug" element={<ProjectPage />} />
             <Route path="/now" element={<NowPage />} />
             <Route path="/ideas" element={<IdeasPage />} />
+            <Route path="/tools" element={<ToolsPage />} />
           </Routes>
         </Box>
         <SiteFooter />

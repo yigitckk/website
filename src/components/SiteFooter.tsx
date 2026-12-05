@@ -9,8 +9,10 @@ const links: { label: string; to: string; plain?: boolean }[] = [
   { label: 'Now', to: '/now' },
   { label: 'Writing', to: '/blog' },
   { label: 'Projects', to: '/projects' },
+  { label: 'Tools', to: '/tools' },
   { label: 'Ideas', to: '/ideas' },
   { label: 'Nesting tool', to: '/tools/sheet-nesting/', plain: true },
+  { label: 'Cut list tool', to: '/tools/cut-list/', plain: true },
   { label: 'Contact', to: '/#contact' },
 ];
 

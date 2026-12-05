@@ -1,0 +1,70 @@
+/* yigitc.tech — product-page layer for the static tools (docs/BRAND_STANDARD.md §7 "Product/tool pages").
+   Load AFTER brand.css:  <link rel="stylesheet" href="/tools/_shared/product.css">
+   Blocks: .hero (value prop, who, 3 steps, real figure) · .verdict (result badge) · .explain ("Is this result optimal?")
+   · .faq (collapsible questions) · .cta.offer (the audit). No gradients, shadows or accent stripes. */
+
+/* ---- hero: text left, the engine's own figure right; the tool starts right below it ---- */
+.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:24px; align-items:start; margin-bottom:4px; }
+.hero h1 { font-size:28px; margin-bottom:8px; }
+.hero .vp { font-size:17px; line-height:1.45; margin:0 0 10px; max-width:560px; }
+.hero .who { font-size:14px; color:var(--muted); margin:0 0 12px; max-width:560px; }
+.hero .who b { color:var(--fg); font-weight:600; }
+.steps { list-style:none; counter-reset:st; padding:0; margin:12px 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.steps li { counter-increment:st; font-size:13px; line-height:1.4; color:var(--muted); }
+.steps li::before { content:counter(st); display:inline-grid; place-items:center; width:22px; height:22px; margin-bottom:4px; border-radius:50%;
+  border:1px solid var(--line-strong); color:var(--fg); font:600 12px var(--mono); }
+.steps li b { display:block; color:var(--fg); font-size:13.5px; }
+.hero .row { margin-top:4px; }
+.hero .btn { min-height:38px; }
+a.btn { text-decoration:none; display:inline-flex; align-items:center; }
+.fig { margin:0; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:12px; }
+.fig svg, .fig img { width:100%; height:auto; display:block; }
+.fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.45; }
+/* figure colours follow the theme once the SVG is inlined (product.js) */
+.fig { --piece:#dbe8f6; --pieceline:var(--info); }
+:root[data-theme=dark] .fig { --piece:#1f3a55; }
+
+/* ---- result badge (in the result card, above the numbers) ---- */
+.verdict { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; margin:0 0 12px; border-radius:var(--radius-sm);
+  border:1px solid var(--line-strong); background:var(--bg); font-size:14px; line-height:1.45; }
+.verdict .tag { flex:none; font:700 11.5px var(--mono); letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; }
+.verdict.ok { border-color:var(--ok); } .verdict.ok .tag { color:var(--ok); }
+.verdict.near .tag { color:var(--info); } .verdict.near { border-color:var(--info); }
+.verdict.heur .tag { color:var(--warn); } .verdict.heur { border-color:var(--warn); }
+.verdict p { margin:0; } .verdict .sub { color:var(--muted); font-size:13px; }
+
+/* ---- "Is this result optimal?" ---- */
+.explain .prose > p:first-child { margin-top:0; }
+.levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0 4px; }
+.levels > div { border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px 12px; background:var(--bg); font-size:13.5px; line-height:1.5; }
+.levels .tag { display:inline-block; font:700 11px var(--mono); text-transform:uppercase; letter-spacing:.04em; padding:2px 7px; border-radius:999px; border:1px solid currentColor; margin-bottom:6px; }
+.levels .ok { color:var(--ok); } .levels .near { color:var(--info); } .levels .heur { color:var(--warn); }
+.levels b { display:block; margin-bottom:2px; }
+
+/* ---- FAQ ---- */
+.faq details { border-top:1px solid var(--line); margin:0; padding:10px 0; }
+.faq details:last-child { border-bottom:1px solid var(--line); }
+.faq summary { font-size:14.5px; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:"+"; font:600 16px var(--mono); color:var(--muted); }
+.faq details[open] summary::after { content:"–"; }
+.faq details > div { font-size:14px; color:var(--fg); max-width:820px; margin-top:6px; line-height:1.55; }
+.faq details > div p { margin:0 0 6px; }
+
+/* ---- offer CTA: the one card with a primary border (the audit) ---- */
+.cta.offer { border-color:var(--acc); }
+.cta.offer .row { flex:0 1 auto; min-width:0; }
+
+@media (max-width:900px) {
+  .hero { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .levels { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:760px) {
+  .hero h1 { font-size:23px; }
+  .hero .vp { font-size:15.5px; }
+  .steps { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .steps li { display:grid; grid-template-columns:28px 1fr; column-gap:6px; }
+  .steps li::before { grid-row:span 2; margin:0; }
+  .faq summary { min-height:36px; align-items:center; }
+}
+@media print { .hero, .explain, .faq { display:none !important; } }

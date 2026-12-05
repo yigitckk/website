@@ -185,6 +185,7 @@
       const unitCost = job.inst.stocks.length === 1 && !job.priced;
       $('sGapS').textContent = gap < 0.005 ? 'provably optimal' : `lower bound ${unitCost ? Math.round(lb / job.inst.stocks[0].cost) + ' bars' : job.priced ? money(lb) : (lb).toFixed(2) + ' m'}${R.cgConverged === false ? ' (approx.)' : ''}`;
     } else { $('sGap').textContent = '–'; $('sGapS').textContent = ''; }
+    showVerdict(ev);
     // methods table
     const tb = $('methods').querySelector('tbody');
     tb.innerHTML = '';
@@ -201,6 +202,27 @@
     }
     tb.querySelectorAll('input[name=show]').forEach((r) => { r.onchange = () => { shown = r.value; render(); }; });
     renderPatterns(ev);
+  }
+
+  // plain-language verdict: the plan's cost against the LP lower bound (single stock length → whole bars)
+  function showVerdict(ev) {
+    const v = $('verdict'), lb = R.lb, st = job.inst.stocks, ffd = R.methods.FFD.eval;
+    if (!(lb > 0)) { v.className = 'verdict hidden'; return; }
+    const oneStock = st.length === 1 && st[0].cost > 0, approx = R.cgConverged === false ? ' (approximate: the list was too large to finish the bound)' : '';
+    const bars = (k) => `${k} bar${k === 1 ? '' : 's'}`;
+    const lbBars = oneStock ? Math.ceil(lb / st[0].cost - 1e-6) : 0, gap = 100 * (ev.cost - lb) / lb;
+    const lbText = oneStock ? bars(lbBars) : job.priced ? money(lb) : lb.toLocaleString('en-GB', { maximumFractionDigits: 2 }) + ' m of stock';
+    let cls, tag, main;
+    if (gap < 0.005 || (oneStock && ev.n <= lbBars)) { cls = 'ok'; tag = 'Optimal'; main = oneStock ? `No plan can use fewer bars: ${bars(ev.n)} is the lower bound.` : `No plan can cost less: this equals the lower bound (${lbText}).`; }
+    else if (oneStock && ev.n - lbBars === 1) { cls = 'near'; tag = 'Within 1 bar'; main = `Within 1 bar of the best possible: the lower bound is ${lbText}${approx}. The bound can't always be reached, so this may already be optimal.`; }
+    else if (!oneStock && gap <= 1) { cls = 'near'; tag = 'Within ' + gap.toFixed(1) + ' %'; main = `Within ${gap.toFixed(1)} % of the lowest possible cost (lower bound ${lbText}${approx}).`; }
+    else { cls = 'heur'; tag = 'Heuristic'; main = `Heuristic result: lower bound ${lbText}${approx}. A cheaper plan may exist; try Thorough search effort.`; }
+    const saved = ffd.n - ev.n;
+    const sub = saved > 0 ? `First-fit decreasing, the usual method, needs ${bars(ffd.n)}: this plan saves ${bars(saved)}.`
+      : ffd.cost - ev.cost > 1e-6 ? `Cheaper than first-fit decreasing, the usual method (${costText(ffd)}).`
+      : 'First-fit decreasing, the usual method, already reaches this here, as it did on 13 of 18 sign-shop lists in my study.';
+    v.className = 'verdict ' + cls;
+    v.innerHTML = `<span class="tag">${esc(tag)}</span><div><p>${esc(main)}</p><p class="sub">${esc(sub)} <a href="#optimal">What this means</a></p></div>`;
   }
 
   function groups(ev) {

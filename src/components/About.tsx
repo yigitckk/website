@@ -68,7 +68,8 @@ const steps: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         If a result is useful more than once, it becomes something people can use without me. The free{' '}
-        <L to="/tools/sheet-nesting/">sheet-nesting tool</L> came out of the nesting study and runs entirely in the browser.
+        <L to="/tools/sheet-nesting/">sheet-nesting</L> and <L to="/tools/cut-list/">cut-list</L> tools came out of the nesting and
+        cutting-stock studies and run entirely in the browser.
       </>
     ),
   },
@@ -113,15 +114,15 @@ const About: React.FC = () => {
         </Typography>
 
         <Typography variant="body1" sx={{ color: theme.palette.text.secondary, lineHeight: 1.8, fontSize: { xs: '0.95rem', sm: '1rem' }, mb: 4 }}>
-          Right now that work runs through sign and laser shops: a free <L to="/tools/sheet-nesting/">sheet-nesting tool</L>, measured
-          material &amp; quote audits, and 3D sign mockups with fabrication files. From February 2027 I'm doing optimisation, ML and
+          Right now that work runs through sign and laser shops: free <L to="/tools/sheet-nesting/">sheet-nesting</L> and{' '}
+          <L to="/tools/cut-list/">cut-list</L> tools, measured material &amp; quote audits, and 3D sign mockups with fabrication files. From February 2027 I'm doing optimisation, ML and
           decision-science research at FCT NOVA in Lisbon, and I'm open to forward-deployed and applied-AI work on manufacturing and
           operations problems.
         </Typography>
 
         <Stack direction="row" flexWrap="wrap" gap={1.25}>
-          <Button variant="contained" href="/tools/sheet-nesting/">
-            Try the nesting tool
+          <Button variant="contained" component={RouterLink} to="/tools">
+            Try the free tools
           </Button>
           <Button variant="outlined" component={RouterLink} to="/#audit">
             Material &amp; quote audit

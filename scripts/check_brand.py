@@ -7,7 +7,8 @@ Checks
   posts   : front matter has title, ISO uploadDate, category, summary; no banned words; no
             stale promises ("will be published", "coming soon"); no leftover HTML comments.
   demos   : favicon, ?theme= support, standalone back-link, canonical token values.
-  tools   : load /tools/_shared/brand.css, favicon, Limits section, privacy line.
+  tools   : load /tools/_shared/brand.css + product.css, favicon, Limits, privacy line, product template (hero, who,
+            3 steps, figure, verdict badge, optimality box, FAQ, audit CTA), banned words.
   data    : now.json / ideas.json "updated" is ISO; ideas statuses are exploring|building|shipped,
             shipped items carry a link.
 External links are not fetched here (bot walls make that flaky); see the standard for the curl loop.
@@ -80,6 +81,22 @@ for f in sorted((ROOT / 'public/tools').glob('*/index.html')):
     if not re.search(r'>\s*Limits', t): fail(f'tool {name}: no Limits section')
     if 'class="privacy"' not in t: warn(f'tool {name}: no privacy line')
     if 'og:image' not in t: fail(f'tool {name}: no og:image')
+    # product-page template (BRAND_STANDARD §7a)
+    if '/tools/_shared/product.css' not in t: fail(f'tool {name}: does not load /tools/_shared/product.css')
+    if '/tools/_shared/product.js' not in t: warn(f'tool {name}: does not load /tools/_shared/product.js')
+    for sel, what in (('class="hero"', 'product hero'), ('class="who"', '"For …" line'), ('class="steps"', '3-step how-to'),
+                      ('class="fig"', 'real figure'), ('id="verdict"', 'result badge'), ('id="optimal"', '"Is this result optimal?" box'),
+                      ('class="card faq', 'FAQ'), ('cta offer', 'audit CTA')):
+        if sel not in t: fail(f'tool {name}: no {what} ({sel})')
+    if 'class="steps"' in t:
+        steps = re.search(r'<ol class="steps".*?</ol>', t, re.S)
+        if steps and steps.group(0).count('<li') != 3: fail(f'tool {name}: how-to must have exactly 3 steps')
+    hero_svg = f.parent / 'hero.svg'
+    if 'class="fig"' in t and hero_svg.exists() and hero_svg.stat().st_size > 40_000:
+        warn(f'tool {name}: hero.svg over 40 KB')
+    low = re.sub(r'<script.*?</script>', '', t, flags=re.S).lower()
+    for w in BANNED:
+        if re.search(rf'\b{re.escape(w)}\b', low): fail(f'tool {name}: banned word "{w}"')
 
 # ---- data
 now = json.loads((ROOT / 'src/data/now.json').read_text())

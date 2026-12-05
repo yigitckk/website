@@ -9,6 +9,7 @@ import About, { TAGLINE } from '../components/About';
 import Projects from '../components/Projects';
 import Contact, { CONTACT_EMAIL } from '../components/Contact';
 import Seo, { personJsonLd } from '../components/Seo';
+import { tools } from '../data/tools';
 
 declare const require: {
   context(
@@ -56,6 +57,14 @@ const evidence: { title: string; result: string; links: { label: string; url: st
     links: [
       { label: 'Case study', url: '/blog/nesting-letter-parts-heuristic-vs-or-tools' },
       { label: 'Free tool', url: '/tools/sheet-nesting/' },
+    ],
+  },
+  {
+    title: 'Cutting bars to length',
+    result: '75 public instances: first-fit decreasing reaches the optimum on 18, column generation on 28, ALNS on 32. Letter returns of five real sign jobs: 45 strips → 44, the lower bound.',
+    links: [
+      { label: 'Case study', url: '/blog/cutting-stock-ffd-vs-column-generation' },
+      { label: 'Free tool', url: '/tools/cut-list/' },
     ],
   },
   {
@@ -127,6 +136,49 @@ const EvidenceSection: React.FC = () => {
   );
 };
 
+/* Product cards for the free static tools (plain <a>: they are not SPA routes). */
+const ToolsStrip: React.FC = () => {
+  const theme = useTheme();
+  return (
+    <Box component="section" id="tools" sx={{ mb: 8, scrollMarginTop: '88px' }}>
+      <SectionHead title="Free tools" link={{ to: '/tools', label: 'All tools' }} />
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+        {tools.map((t) => (
+          <Box
+            key={t.slug}
+            component="a"
+            href={t.url}
+            sx={{
+              display: 'block',
+              textDecoration: 'none',
+              color: 'inherit',
+              border: `1px solid ${theme.palette.divider}`,
+              borderRadius: 2,
+              overflow: 'hidden',
+              backgroundColor: theme.palette.background.paper,
+              transition: 'border-color .15s ease',
+              '&:hover': { borderColor: theme.palette.primary.main },
+            }}
+          >
+            <Box component="img" src={t.cover} alt={t.coverAlt} width={1600} height={900} loading="lazy" decoding="async" sx={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', display: 'block', borderBottom: `1px solid ${theme.palette.divider}` }} />
+            <Box sx={{ p: 2 }}>
+              <Typography component="h3" sx={{ fontWeight: 700, fontSize: '0.95rem', mb: 0.5 }}>
+                {t.name}
+              </Typography>
+              <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.6, mb: 0.75 }}>
+                {t.proof}
+              </Typography>
+              <Typography component="span" sx={{ fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main }}>
+                Open the tool →
+              </Typography>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+};
+
 const AuditOffer: React.FC = () => {
   const theme = useTheme();
   return (
@@ -162,9 +214,13 @@ const AuditOffer: React.FC = () => {
           <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
             Rather do it yourself? The{' '}
             <MuiLink href="/tools/sheet-nesting/" sx={{ color: theme.palette.primary.main }}>
-              nesting tool
+              nesting
             </MuiLink>{' '}
-            is free and runs in your browser.
+            and{' '}
+            <MuiLink href="/tools/cut-list/" sx={{ color: theme.palette.primary.main }}>
+              cut-list
+            </MuiLink>{' '}
+            tools are free and run in your browser.
           </Typography>
         </Box>
       </Box>
@@ -246,7 +302,7 @@ const HomePage: React.FC = () => {
     <Box>
       <Seo
         title="Yiğit Çelik — optimisation & applied AI for small manufacturers"
-        description={`${TAGLINE} Industrial-engineering student: free sheet-nesting tool, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.`}
+        description={`${TAGLINE} Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.`}
         path="/"
         type="profile"
         image="/images/og/home.png"
@@ -255,6 +311,7 @@ const HomePage: React.FC = () => {
       <About />
       <Box sx={{ mt: 4 }} />
       <EvidenceSection />
+      <ToolsStrip />
       <AuditOffer />
       <RecentWritingSection />
       <Box id="projects" sx={{ mb: theme.spacing(8) }}>

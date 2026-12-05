@@ -76,7 +76,7 @@ const homeMeta = {
   route: '/',
   title: 'Yiğit Çelik — optimisation & applied AI for small manufacturers',
   description:
-    'Optimisation and applied AI for small manufacturers, measured on their own data. Industrial-engineering student: free sheet-nesting tool, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.',
+    'Optimisation and applied AI for small manufacturers, measured on their own data. Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.',
   image: '/images/og/home.png',
   type: 'profile',
   jsonLd: person,
@@ -168,6 +168,14 @@ for (const f of fs.readdirSync(blogDir).filter((x) => x.endsWith('.md'))) {
   });
   add(`/blog/${slug}`);
 }
+
+render({
+  route: '/tools',
+  title: 'Free tools — Yiğit Çelik',
+  description: 'Free browser tools for sign shops and fabricators: true-shape sheet nesting from DXF and a cut-list optimiser for bars and tubes. Files stay on your computer, and every result says how close it is to the best possible.',
+  image: '/images/projects/sheet-nesting-tool/og.jpg',
+});
+add('/tools');
 
 // static tools (plain HTML under public/, not SPA routes)
 add('/tools/sheet-nesting/');

@@ -1,6 +1,11 @@
 {
   "categories": [
     {
+      "slug": "tools",
+      "label": "Free tools",
+      "description": "Browser tools that run the method from a published benchmark on your own files, and say how close each answer is to the best possible."
+    },
+    {
       "slug": "applied-ai",
       "label": "Optimisation, data & decision science",
       "description": "Operations research, statistics and decision models applied to real business questions, each with a measured result and its limits."
@@ -25,14 +30,19 @@
     {
       "slug": "sheet-nesting-tool",
       "title": "Sheet Nesting — free true-shape DXF nesting for sign & laser shops",
-      "category": "applied-ai",
-      "summary": "The heuristic from my nesting study, shipped as a browser tool: DXF in, nested sheets, utilisation, material cost and a cut-ready DXF out. On 109 real letter faces it needs 2 sheets where hand-laid rows need 4.",
+      "category": "tools",
+      "summary": "The heuristic from my nesting study, shipped as a browser tool: DXF in, nested sheets, utilisation, material cost and a cut-ready DXF out, with a label that says whether the result is optimal. On 109 real letter faces it needs 2 sheets where hand-laid rows need 4.",
       "date": "2026-12-04",
       "status": "live",
       "cover": "/images/projects/sheet-nesting-tool/cover.webp",
-      "coverAlt": "Sheet 1 of the Sheet Nesting tool's result for its sample sign file: letters nested true-shape on a 2440 × 1220 mm sheet (screenshot of the live tool).",
+      "coverAlt": "Product cover: the tool's sample file, 60 letter parts on 2440 × 1220 mm sheets. Rows of bounding boxes need 3 sheets, the tool's true-shape nest needs 2.",
       "ogImage": "/images/projects/sheet-nesting-tool/og.jpg",
       "gallery": [
+        {
+          "src": "/images/projects/sheet-nesting-tool/sheet1.webp",
+          "alt": "Sheet 1 of the Sheet Nesting tool's result for its sample sign file: letters nested true-shape on a 2440 × 1220 mm sheet (screenshot of the live tool).",
+          "caption": "Sheet 1 of the sample run, as the tool draws it."
+        },
         {
           "src": "/images/projects/sheet-nesting-tool/result.webp",
           "alt": "Sheet Nesting result for the sample file: 2 sheets, utilisation, material used, per-sheet DXF/SVG/PNG export",
@@ -73,7 +83,56 @@
       "sections": {
         "problem": "Sign and laser shops cut letters and logos out of expensive acrylic and aluminium-composite sheets. Laying parts out in rows by hand wastes material, and dedicated nesting software is either expensive or another subscription. In my own [nesting study](/blog/nesting-letter-parts-heuristic-vs-or-tools), hand-style rows needed **4** sheets for 109 real letter faces, where a true-shape heuristic needed **2** (£291 → £146 of 3 mm acrylic).",
         "approach": "- Ported the study's **true-shape bottom-left heuristic** to the browser: the sheet becomes a grid, each part (in every allowed rotation) is drawn onto it grown by half the gap, and parts go largest first to the left-most, then lowest, free position.\n- Letter counters stay free, so small parts nest inside an O or a D.\n- A small built-in DXF parser (polylines, lines, arcs, circles, ellipses, splines, blocks; mm or inch); nesting runs in a Web Worker so the page stays responsive.\n- Export: one R12 DXF per sheet (or all sheets in one), every cut contour a closed polyline on layer `NEST_CUT`.\n- **Files never leave the browser**: nothing is uploaded.",
-        "result": "A free tool anyone can run on their own files, with utilisation, material used and sheet cost per run. The engine is the same code the benchmark measured, so the study's numbers describe what the tool does. Limits are listed on the tool page: it is a nesting layout, not CAM (no lead-ins, tabs or tool-path order), rotation is in 90° steps, and the grid makes real gaps up to one cell larger than the value set."
+        "result": "A free tool anyone can run on their own files, with utilisation, material used and sheet cost per run. The engine is the same code the benchmark measured, so the study's numbers describe what the tool does. Limits are listed on the tool page: it is a nesting layout, not CAM (no lead-ins, tabs or tool-path order), rotation is in 90° steps, and the grid makes real gaps up to one cell larger than the value set. Every run now carries a plain-language label against the area floor (total part area ÷ usable sheet area, rounded up): *Optimal* when no layout can use fewer sheets, *Within 1 sheet*, or *Heuristic*."
+      }
+    },
+    {
+      "slug": "cut-list-tool",
+      "title": "Cut List Optimiser — free 1D cutting for bars, tubes & raceways",
+      "category": "tools",
+      "summary": "The four methods from my cutting-stock study, shipped as a browser tool: lengths in, a cut pattern per bar, waste, cost and kept offcuts out, plus a lower bound that proves when no plan can do better. On 107 real letter-return strips, first-fit decreasing needs 45; the tool finds 44, the bound.",
+      "date": "2026-12-05",
+      "status": "live",
+      "cover": "/images/projects/cut-list-tool/cover.webp",
+      "coverAlt": "Product cover: 107 letter-return strips on 2440 mm stock. First-fit decreasing needs 45 strips, the tool 44, which equals the lower bound.",
+      "ogImage": "/images/projects/cut-list-tool/og.jpg",
+      "gallery": [
+        {
+          "src": "/images/projects/cut-list-tool/result.webp",
+          "alt": "Cut List Optimiser result for its sample raceway list: an Optimal label, 35 bars, 1.1 % waste, 0 % from the best possible, and the four methods side by side.",
+          "caption": "The result panel on the built-in sample (a month of sign raceways, 66 pieces on 6 m bars): all four methods reach the lower bound, so the label says Optimal."
+        },
+        {
+          "src": "/images/blog/cutting-stock/realistic-gap.webp",
+          "alt": "Cost above the LP lower bound for the sign-shop lists where the methods differ; column generation is lowest or tied on all five.",
+          "caption": "The benchmark behind the tool: where methods differ on sign-shop lists, column generation is cheapest or tied every time."
+        }
+      ],
+      "tags": [
+        "Operations research",
+        "Cutting stock",
+        "Column generation",
+        "JavaScript",
+        "Web Worker"
+      ],
+      "links": [
+        {
+          "label": "Open the tool",
+          "url": "/tools/cut-list/"
+        },
+        {
+          "label": "Case study",
+          "url": "/blog/cutting-stock-ffd-vs-column-generation"
+        },
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/yigitckk/cut-stock-1d"
+        }
+      ],
+      "sections": {
+        "problem": "Sign shops and fabricators cut raceway, extrusion, steel tube and return strip from fixed stock lengths every week, usually planned by hand, in a spreadsheet or with first-fit decreasing, which is what most cut-list software does. Nobody tells them whether a better plan exists. In my [cutting-stock study](/blog/cutting-stock-ffd-vs-column-generation), first-fit decreasing reached the known optimum on 18 of 75 public instances, column generation on 28 and ALNS on 32.",
+        "approach": "- Ported the study's four methods to the browser: **first-fit and best-fit decreasing**, **column generation** (Gilmore–Gomory: a linear program picks patterns, a knapsack finds the next one) with round-down + FFD repair, and **ALNS** local search that also merges leftovers into fewer, longer offcuts.\n- The linear program gives a **lower bound**, so every plan is reported against the best possible, and the result gets a plain-language label: *Optimal*, *Within 1 bar*, or *Heuristic*.\n- Kerf, end trim, several priced stock lengths, offcuts already on the rack, and a minimum length worth keeping.\n- Runs in a Web Worker; **the list never leaves the browser**. Printable cut sheet, bars CSV and cuts CSV.",
+        "result": "On 93 instances the tool's best plan matched the best Python result on 85, beat it on 1 and was one bar (or 0.5 % with priced stock mixes) worse on 7. On the combined letter-return list of five real sign jobs (107 strips) first-fit decreasing needs 45 strips and the tool 44, which equals the lower bound. Limits on the tool page: no mitres or cutting order, the integer step is simpler than in the benchmark, and very large lists get a looser bound."
       }
     },
     {
