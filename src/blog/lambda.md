@@ -3,6 +3,7 @@ title: "Lambda Expressions in Java"
 uploadDate: "2024-10-10"
 category: "learning-notes"
 tags: ["Java"]
+summary: "A 2024 learning note: functional interfaces, the two kinds of lambda body, lambdas with parameters, and a few small Java examples."
 ---
 
 
@@ -32,7 +33,7 @@ Now that we covered Interfaces let's review Lambda Expressions.
 
 ## Lambda Expressions
 
-It's essentialy, an anonymous or unnamed method.
+It's essentially an anonymous or unnamed method.
 
 Let's say we have a method as below:
 
@@ -54,14 +55,14 @@ Method can be written with lambda expression.
 
 There are 2 types of lambda body:
 
-# 1. A body with a single expression
+### 1. A body with a single expression
 
 ```java
 () -> System.out.println("Lambdas are great");
 
 ```
 
-# 2. A body that consist of a block code
+### 2. A body that consists of a code block
 
 ```java
 
@@ -92,7 +93,7 @@ ref = () -> 3.1415;
 
 ```
 
-# Having a parameter in lambda expression
+### A lambda expression with a parameter
 
 ```java
 

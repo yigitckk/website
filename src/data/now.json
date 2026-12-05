@@ -4,8 +4,8 @@
   "intro": "A /now page: what I'm focused on this season. I keep it current so it works as a note to myself as much as an answer to \"what are you up to?\".",
   "now": [
     {
-      "title": "Launching the sheet-nesting tool",
-      "text": "A free, in-browser true-shape nesting tool for sign and laser shops: drop DXF cut files, get nested sheets, utilisation, material cost and a cut-ready DXF per sheet. Files never leave the browser. It is the bottom-left heuristic from my nesting study, which needed 2 acrylic sheets where hand-laid rows needed 4. Now: getting it in front of shops and fixing what real files break.",
+      "title": "The sheet-nesting tool is live",
+      "text": "A free, in-browser true-shape nesting tool for sign and laser shops: drop DXF cut files, get nested sheets, utilisation, material cost and a cut-ready DXF per sheet. Files never leave the browser. It runs the bottom-left heuristic from my nesting study, which needed 2 acrylic sheets where hand-laid rows needed 4. Now: putting it in front of shops, fixing what their real files break, and benchmarking a metaheuristic (simulated annealing over part order and rotation) on the public ESICUP instances, so its numbers can be compared with published nesters.",
       "links": [
         { "label": "Open the tool", "url": "/tools/sheet-nesting/" },
         { "label": "The study behind it", "url": "/blog/nesting-letter-parts-heuristic-vs-or-tools" }
@@ -13,19 +13,21 @@
     },
     {
       "title": "Measured material & quote audits",
-      "text": "Talking to sign and laser shops about their nesting and quoting, and running audits on their own cut files: sheets needed versus sheets used, cutting time versus quoted time, and where the money leaks, on one page. The first five are free in exchange for an anonymised case study. The first published case is planned for late January.",
-      "links": [{ "label": "About the audit", "url": "/#audit" }]
+      "text": "Talking to sign and laser shops about their nesting and quoting, and running audits on their own cut files: sheets needed versus sheets used, cutting time versus quoted time, and where the money leaks, on one page. The first five are free in exchange for an anonymised case study; the first published case is planned for late January. Why this and not drawing → ERP data, which my TOPSIS study found the most robust niche: a market scan the same week (22 vendors, 24 job ads) showed nesting and quoting software is now cheap, and what is missing is proof that it works on a shop's own files. The audit measures exactly that, and its data feeds the Lisbon research. If the audits don't show a real saving by the end of January, I stop and say so here.",
+      "links": [
+        { "label": "About the audit", "url": "/#audit" },
+        { "label": "The TOPSIS study", "url": "/blog/choosing-a-freelance-niche-with-topsis" }
+      ]
     },
     {
-      "title": "Project ladder: optimisation and applied AI",
-      "text": "One finished, measured piece a week, same format every time: problem → approach → measured result → limits. If there is no measurement, it doesn't ship. Shipped so far this season: the nesting study and tool, a discrete-event simulation of a second machine, a queueing note, a RAG chunk-size ablation and a 3D pipeline retrospective. Next on the ladder:",
+      "title": "Next ships",
+      "text": "One finished, measured piece a week, same format every time: problem → approach → measured result → limits. If there is no measurement, it doesn't ship. Shipped so far this season: the nesting study and tool, a discrete-event simulation of a second machine, a queueing note, a RAG chunk-size ablation, a 3D pipeline retrospective and a TOPSIS decision study. Next:",
       "list": [
-        "Writing the sales page before the code: how I scope a demo",
-        "Gamification meets MCDM: a reading map before FCT NOVA",
+        "Cut-stock tool: a free 1D cutting calculator for bars, tubes and profiles (column generation vs first-fit decreasing, with the gap to the LP bound), planned for January",
+        "Problem atlas: which optimisation problems small businesses actually pay to have solved, scored on demand evidence, data and fit",
+        "Role ladder: twelve small, measured pieces of applied-AI practice (an LLM regression gate in CI, a discovery-to-deployment memo, schedule repair after a breakdown, a RAG freshness evaluation, an ERP data contract, cutting-time prediction with honest intervals)",
         "Running 1B–4B LLMs on a laptop CPU: F16 vs Q8 vs Q5 vs Q4, measured",
-        "From one photo to a measured sign mockup (homography, mm/px scale, error budget)",
-        "Why weighted sums mislead: AHP, TOPSIS and PROMETHEE on one dataset",
-        "Calibrating an LLM judge against human labels, then gating CI on it"
+        "Why weighted sums mislead: AHP, TOPSIS and PROMETHEE on one dataset"
       ],
       "links": [
         { "label": "Writing", "url": "/blog" },
@@ -33,12 +35,17 @@
       ]
     },
     {
+      "title": "Experiment: an API that agents pay per call (x402)",
+      "text": "A small TOPSIS ranking endpoint behind x402, the HTTP 402 \"Payment Required\" protocol: an agent calls it, gets a 402, signs a USDC authorisation and retries. Testnet only, with throwaway keys and no mainnet code path. So far: 30 of 30 paid calls through a local facilitator, replayed and tampered payments rejected, and the public facilitator checking real signatures. Real testnet settlement is the open step. It's a research experiment about machine-to-machine payments for tools, not how I bill clients."
+    },
+    {
       "title": "Client work",
-      "text": "Freelance 3D visualisation for sign makers and online sellers in the US and Europe: sign mockups with fabrication files, product listing image sets, and room renders for decor products. Every visual is built from a real, dimensioned 3D model (parametric FreeCAD + Blender), so the render, the size chart and the cut file agree with each other."
+      "text": "Freelance 3D visualisation for sign makers and online sellers in the US and Europe: sign mockups with fabrication files, product listing image sets, and room renders for decor products. Every visual is built from a real, dimensioned 3D model (parametric FreeCAD + Blender), so the render, the size chart and the cut file agree with each other.",
+      "links": [{ "label": "Projects", "url": "/projects" }]
     },
     {
       "title": "Preparing for Lisbon",
-      "text": "Finishing my industrial-engineering internship (ends 25 December) and preparing the research semester at FCT NOVA: cutting & packing and scheduling, MCDM, and how ML engineering is done properly (evaluation, baselines, latency and cost measured, not guessed)."
+      "text": "Finishing my industrial-engineering internship (ends 25 December), moving in mid-January, and preparing the research semester at FCT NOVA from February: cutting & packing and scheduling, MCDM, and how ML engineering is done properly (evaluation, baselines, latency and cost measured, not guessed)."
     }
   ],
   "services": [
@@ -63,7 +70,8 @@
   ],
   "interests": [
     { "title": "Operations research", "text": "Cutting & packing, scheduling, routing and metaheuristics: problems where a model beats a spreadsheet, checked on real data." },
-    { "title": "Applied AI engineering", "text": "Taking an existing model and making it a reliable system: golden sets, evaluation, error taxonomy, cost and latency." },
+    { "title": "Applied AI engineering", "text": "Taking an existing model and making it a reliable system: discovery, golden sets, evaluation, error taxonomy, cost and latency." },
+    { "title": "Industrial engineering", "text": "Capacity, queues and shop-floor flow: the questions an owner asks before buying a machine." },
     { "title": "Decision science (MCDM)", "text": "AHP, TOPSIS and friends, with the weights and their sensitivity made explicit." },
     { "title": "ML & data engineering", "text": "Forecasting, pipelines with data-quality gates, honest baselines." },
     { "title": "Parametric design", "text": "Geometry as code: one model that produces the render, the drawing and the cut file." }

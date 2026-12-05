@@ -15,23 +15,43 @@
           "title": "Sheet nesting tool for sign & laser shops",
           "why": "Free, in-browser true-shape nesting: DXF in, nested sheets, utilisation, material cost and DXF out. Files never leave the browser.",
           "status": "shipped",
-          "link": { "label": "Tool", "url": "/tools/sheet-nesting/" }
+          "link": {
+            "label": "Tool",
+            "url": "/tools/sheet-nesting/"
+          }
+        },
+        {
+          "title": "Cut-stock tool: 1D cutting for bars, tubes and profiles",
+          "why": "Free, in-browser: lengths in, cutting plan, waste % and the gap to the LP lower bound out. Column generation against first-fit decreasing on public benchmark instances first. Planned for January.",
+          "status": "building"
         },
         {
           "title": "Measured material & quote audit",
           "why": "A shop sends 4–8 weeks of cut files; I measure sheets needed vs used and cutting time vs quoted time, and send a one-page finding. First five free for an anonymised case study.",
           "status": "building",
-          "link": { "label": "Offer", "url": "/#audit" }
+          "link": {
+            "label": "Offer",
+            "url": "/#audit"
+          }
         },
         {
           "title": "Cutting-time and quote check from DXF",
-          "why": "Estimate cutting time from cut length and pierce count, then compare with what was quoted. Part of the audit first; a tool only if shops ask for it.",
+          "why": "Estimate cutting time from cut length and pierce count, then compare with what was quoted. Part of the audit first; later a prediction with honest intervals, checked against a shop's real run times.",
           "status": "exploring"
         },
         {
           "title": "CAD as an API / MCP endpoint",
-          "why": "Expose the parametric sign pipeline (spec in → geometry, drawing, DXF out) so other software and AI agents can call it directly.",
+          "why": "Expose the parametric sign pipeline (spec in → geometry, drawing, DXF out) so other software and AI agents can call it directly. The x402 experiment below is the payment half of this.",
           "status": "exploring"
+        },
+        {
+          "title": "Drawing → ERP data extraction",
+          "why": "Technical PDFs and drawings → structured ERP fields, with an accuracy report. The most robust option in my TOPSIS study; parked behind the audit, which needs no new engine.",
+          "status": "exploring",
+          "link": {
+            "label": "TOPSIS study",
+            "url": "/blog/choosing-a-freelance-niche-with-topsis"
+          }
         }
       ]
     },
@@ -44,36 +64,60 @@
           "title": "Nesting channel-letter parts: heuristic vs OR-Tools",
           "why": "109 real letter faces: 4 sheets by hand, 3 with CP-SAT on rectangles, 2 with a true-shape bottom-left heuristic.",
           "status": "shipped",
-          "link": { "label": "Write-up", "url": "/blog/nesting-letter-parts-heuristic-vs-or-tools" }
+          "link": {
+            "label": "Write-up",
+            "url": "/blog/nesting-letter-parts-heuristic-vs-or-tools"
+          }
         },
         {
           "title": "Discrete-event simulation: a second machine",
           "why": "When a leased second CNC router pays off, against overtime and a second shift, with confidence intervals.",
           "status": "shipped",
-          "link": { "label": "Write-up", "url": "/blog/discrete-event-simulation-second-machine" }
+          "link": {
+            "label": "Write-up",
+            "url": "/blog/discrete-event-simulation-second-machine"
+          }
         },
         {
           "title": "Queueing intuition for a busy workshop",
           "why": "Why waits explode between 80% and 95% utilisation, with an in-browser simulation and a Python check.",
           "status": "shipped",
-          "link": { "label": "Write-up", "url": "/blog/queueing-intuition-90-percent-busy" }
+          "link": {
+            "label": "Write-up",
+            "url": "/blog/queueing-intuition-90-percent-busy"
+          }
         },
         {
           "title": "Vehicle routing (CVRP) for field service",
           "why": "Route technicians with capacity limits and compare against booking-order dispatch.",
           "status": "shipped",
-          "link": { "label": "Project", "url": "/projects/field-service-route-optimizer" }
+          "link": {
+            "label": "Project",
+            "url": "/projects/field-service-route-optimizer"
+          }
         },
         {
           "title": "MCDM toolkit: AHP + TOPSIS vendor selection",
           "why": "Make a multi-criteria decision reproducible, with a consistency check and sensitivity analysis.",
           "status": "shipped",
-          "link": { "label": "Project", "url": "/projects/vendor-selection-mcdm" }
+          "link": {
+            "label": "Project",
+            "url": "/projects/vendor-selection-mcdm"
+          }
+        },
+        {
+          "title": "Metaheuristic nesting, benchmarked on ESICUP",
+          "why": "Simulated annealing over part order and rotation on top of the bottom-left placer, scored on the public ESICUP strip-packing instances against published results.",
+          "status": "building"
         },
         {
           "title": "Choosing a freelance niche with TOPSIS",
-          "why": "MCDM on my own market data, plus how much the ranking moves when the weights change.",
-          "status": "building"
+          "why": "Ten niches, seven criteria, four methods and 20,000 random weightings: one option is top 3 in 94% of them; the #1 at my own weights wins only half of nearby weightings.",
+          "status": "shipped",
+          "link": {
+            "label": "Write-up",
+            "url": "/blog/choosing-a-freelance-niche-with-topsis"
+          }
         },
         {
           "title": "AHP vs TOPSIS vs PROMETHEE on one dataset",
@@ -83,6 +127,16 @@
         {
           "title": "Auditing the scoring formulas of public tenders",
           "why": "EU tenders must publish their award weights; test real scoring formulas for rank reversals and averaging errors.",
+          "status": "exploring"
+        },
+        {
+          "title": "Optimisation problem atlas",
+          "why": "Which optimisation problems small businesses actually pay to have solved (inventory, nesting, routing, gang-run printing, scheduling), scored on demand evidence, open data and fit, with a twelve-week build order.",
+          "status": "building"
+        },
+        {
+          "title": "ALNS for vehicle routing with time windows, from scratch",
+          "why": "Adaptive large neighbourhood search on the Solomon instances, compared with OR-Tools and PyVRP at the same time budget.",
           "status": "exploring"
         }
       ]
@@ -96,13 +150,29 @@
           "title": "Chunk size vs retrieval quality (RAG)",
           "why": "300 SQuAD questions, six chunking schemes, BM25 vs a local embedding model, scored at a fixed context budget.",
           "status": "shipped",
-          "link": { "label": "Write-up", "url": "/blog/chunk-size-vs-retrieval-quality" }
+          "link": {
+            "label": "Write-up",
+            "url": "/blog/chunk-size-vs-retrieval-quality"
+          }
         },
         {
           "title": "Intermittent demand forecasting audit",
           "why": "Forecasting spare parts that sell twice a year, where most standard accuracy metrics mislead.",
           "status": "shipped",
-          "link": { "label": "Write-up", "url": "/blog/forecasting-a-part-that-moves-twice-a-year" }
+          "link": {
+            "label": "Write-up",
+            "url": "/blog/forecasting-a-part-that-moves-twice-a-year"
+          }
+        },
+        {
+          "title": "Applied-AI role ladder",
+          "why": "Twelve small, measured practice pieces that job ads for forward-deployed and applied-AI roles keep asking for: an LLM regression gate in CI, a discovery-to-deployment memo, schedule repair, RAG freshness evaluation, an ERP data contract, agent reliability with cost budgets, drift monitoring.",
+          "status": "building"
+        },
+        {
+          "title": "x402: an API that agents pay per call",
+          "why": "A TOPSIS ranking endpoint behind HTTP 402 payments, testnet only: 30/30 paid calls through a local facilitator, replayed and tampered payments rejected. Real testnet settlement is the open step.",
+          "status": "building"
         },
         {
           "title": "CPU quantization benchmark",

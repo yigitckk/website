@@ -48,7 +48,7 @@ const SectionHead: React.FC<{ title: string; link?: { to: string; label: string;
   );
 };
 
-/* Curated evidence: every number here must match the linked post (see docs/DESIGN.md, "every claim measured"). */
+/* Curated evidence: every number here must match the linked post (see docs/BRAND_STANDARD.md, "every claim measured"). */
 const evidence: { title: string; result: string; links: { label: string; url: string }[] }[] = [
   {
     title: 'Nesting letter parts onto stock sheets',
@@ -67,6 +67,14 @@ const evidence: { title: string; result: string; links: { label: string; url: st
     title: 'Forecasting spare parts that rarely move',
     result: '2,674 real part series: choosing the method per part cuts error 16.6% against an ERP-style average. 95% → 99% fill rate costs ~5× the capital.',
     links: [{ label: 'Audit write-up', url: '/blog/forecasting-a-part-that-moves-twice-a-year' }],
+  },
+  {
+    title: 'Choosing between options with TOPSIS',
+    result: 'Ten niches, seven criteria, 20,000 random weightings: one option stays in the top 3 94% of the time; the #1 at my own weights wins only 50% of nearby weightings.',
+    links: [
+      { label: 'MCDM study', url: '/blog/choosing-a-freelance-niche-with-topsis' },
+      { label: 'Weight demo', url: '/demos/topsis-niche/index.html' },
+    ],
   },
   {
     title: 'Chunk size in retrieval (RAG)',
@@ -101,7 +109,7 @@ const EvidenceSection: React.FC = () => {
             </Typography>
             <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
               {e.links.map((l) =>
-                l.url.startsWith('/tools/') ? (
+                l.url.startsWith('/tools/') || l.url.startsWith('/demos/') ? (
                   <MuiLink key={l.url} href={l.url} sx={{ fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main }}>
                     {l.label} →
                   </MuiLink>

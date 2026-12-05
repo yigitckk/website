@@ -12,7 +12,7 @@ summary: "RFM features and K-Means (k = 4) on 5,881 UK retail customers: how the
 
 Ever wonder how companies like Amazon or Netflix seem to know exactly what you want? The secret is user segmentation—grouping customers by their behaviors to deliver personalized experiences. In this data project, I dove into segmentation using a retail dataset to uncover customer patterns, inspired by how industrial engineering optimizes processes with data.
 
-Customer segmentation to me is very important because it includes machine learning topics at its core, so by this it makes it very well based in AI world today. Thanks to that companies can benefit quite efficiently from cutting-edge technologies of today. It helps optimize processes and customer satisfaction by focusing on different customer types and their specific demands, so over time it gives company a flexibility in their operations.
+Customer segmentation to me is very important because it includes machine learning topics at its core, so by this it makes it very well based in AI world today. It lets a company act on patterns in its own data instead of on guesses. It helps optimize processes and customer satisfaction by focusing on different customer types and their specific demands, so over time it gives company a flexibility in their operations.
 
 ## 2. What Is User Segmentation?
 
@@ -30,7 +30,7 @@ RFM is chosen for this study because it's very general "filtering method" in thi
 
 ## 4. What I Found: Customer Segments
 
-My analysis revealed four customer groups, from loyal high-spenders to one-time buyers. Surprisingly, a small group of recent but low-spending customers showed potential for growth. I visualized these groups with scatter plots to see how they differ in spending and activity (check out the plots in my [GitHub repo](https://github.com/yigitckk/User_Segmentation_Case_Study)).
+My analysis revealed four customer groups, from loyal high-spenders to one-time buyers. Surprisingly, a small group of recent but low-spending customers showed potential for growth. I visualised these groups with scatter plots to see how they differ in spending and activity; the segment profiles are in the figure above, and the notebook is available on request.
 
 Behaviours and motives of the groups can be easily seen in the plots.
 
@@ -42,15 +42,11 @@ Businesses can use these segments to tailor strategies: offer loyalty discounts 
 
 For a company specializing in SaaS solutions, I would design personalized onboarding email sequences or create specific video tutorials for customers in this segment. This approach encourages them to explore the full range of product features, potentially increasing their loyalty and lifetime value.
 
-For a company that provides marketing automation platforms, I would target this same segment with personalized pop-up messages triggered by their on-site Browse behavior. By identifying the product categories they're most interested in, we can guide them toward a purchase, thereby accelerating their journey from a new user to a valuable customer.
-
-<!-- **[YOU]**: Imagine you’re at a company like Kuika or Insider—how would you use these segments? (e.g., “At a SaaS company, I’d target new users with tutorials.”) -->
+For a company that provides marketing automation platforms, I would target this same segment with personalized pop-up messages triggered by their on-site browsing behaviour. By identifying the product categories they're most interested in, we can guide them toward a purchase, thereby accelerating their journey from a new user to a valuable customer.
 
 ## 6. What I Learned & Next Steps
 
 I learned that clean data is critical—messy data led to weird clusters at first. Next, I’d like to experiment with other clustering methods like DBSCAN to find even better patterns. This project showed me how data can drive business decisions, just like optimization in industrial engineering.
-
-<!-- **[YOU]**: What was a challenge or surprise? What’s next? (e.g., “I struggled with skewed data but want to try DBSCAN.”) -->
 
 ## 7. Call to Action
 

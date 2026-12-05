@@ -3,6 +3,7 @@ title: "Understanding Streams in Programming"
 uploadDate: "2024-11-10"
 category: "learning-notes"
 tags: ["Java", "Streams"]
+summary: "My first post (2024): what \"stream\" means across I/O and object-oriented programming, intermediate vs terminal operations in Java, a C# file-copy example, and how streams differ from collections."
 ---
 
 # Understanding Streams in Programming
@@ -113,9 +114,9 @@ try {
 
 ```
 
-## Streams in Java
+## Streams of bytes (C#)
 
-here is a photo about processing the the bytes.
+Here is a diagram of how the bytes are processed.
 
 ![StreamReader/StreamWriter read and write strings through a FileStream, which reads and writes the bytes of the file on disk](/images/blog/streams/stream-relations.svg)
 
@@ -140,25 +141,23 @@ foreach (string filename in Directory.EnumerateFiles(StartDirectory))
 
 
 
-## More Facts About Streams
-
 ## Difference Between Collections and Streams
 
 Collections and streams, while bearing some superficial similarities, have different goals:
 
--Collections are primarily concerned with the efficient management of and access to their elements.
+- Collections are primarily concerned with the efficient management of and access to their elements.
 
--Streams, on the other hand, do not provide a means to directly access or manipulate their elements. Instead, they are concerned with declaratively describing their source and the computational operations which will be performed in aggregate on that source.
+- Streams, on the other hand, do not provide a means to directly access or manipulate their elements. Instead, they are concerned with declaratively describing their source and the computational operations which will be performed in aggregate on that source.
 
 
 
-## Difference Between Collections and Streams
+## Three properties of streams
 
--Streams vs. Collections: Collections provide an architecture to store and manipulate groups of objects. Streams do not perform such operations; they are concerned with declaratively describing their source and computational operations. Streams do not store data, and operations on a stream produce a result without modifying its source.
+- Streams vs. Collections: Collections provide an architecture to store and manipulate groups of objects. Streams do not perform such operations; they are concerned with declaratively describing their source and computational operations. Streams do not store data, and operations on a stream produce a result without modifying its source.
 
--Consumable Nature of Streams: Streams are consumable; elements are visited once during a stream's lifetime. To access the same elements again, a new stream must be generated, similar to iterators.
+- Consumable Nature of Streams: Streams are consumable; elements are visited once during a stream's lifetime. To access the same elements again, a new stream must be generated, similar to iterators.
 
--Stream Operations: Stream operations accept parameters that describe behavior in the program. Lambda expressions or method references can be used, but they shouldn't try to modify the stream's source. In most cases, they should be stateless to avoid conflicts.
+- Stream Operations: Stream operations accept parameters that describe behavior in the program. Lambda expressions or method references can be used, but they shouldn't try to modify the stream's source. In most cases, they should be stateless to avoid conflicts.
 
 
 ______________________________________________________________________________________________
