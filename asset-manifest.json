@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/static/css/main.57f23e95.css",
-    "main.js": "/static/js/main.8c9b0ed2.js",
-    "static/media/choosing-a-freelance-niche-with-topsis.md": "/static/media/choosing-a-freelance-niche-with-topsis.9e00d6b17c263e0dee08.md",
-    "static/media/discrete-event-simulation-second-machine.md": "/static/media/discrete-event-simulation-second-machine.00e60d77b8d78074fce9.md",
-    "static/media/cutting-stock-ffd-vs-column-generation.md": "/static/media/cutting-stock-ffd-vs-column-generation.adc3fb28eafc011a8fc4.md",
+    "main.js": "/static/js/main.ef08147a.js",
+    "static/media/choosing-a-freelance-niche-with-topsis.md": "/static/media/choosing-a-freelance-niche-with-topsis.7d947c7b82c322107f87.md",
+    "static/media/discrete-event-simulation-second-machine.md": "/static/media/discrete-event-simulation-second-machine.84089fce29c76d9132c9.md",
+    "static/media/cutting-stock-ffd-vs-column-generation.md": "/static/media/cutting-stock-ffd-vs-column-generation.494bc4046fcf5e847af3.md",
     "static/media/3d-sign-visualization-what-i-built-so-far.md": "/static/media/3d-sign-visualization-what-i-built-so-far.f92e6507adbec2bc2c13.md",
+    "static/media/nesting-letter-parts-heuristic-vs-or-tools.md": "/static/media/nesting-letter-parts-heuristic-vs-or-tools.5a8dd780255bcf664a3b.md",
     "static/media/forecasting-a-part-that-moves-twice-a-year.md": "/static/media/forecasting-a-part-that-moves-twice-a-year.884d1c5d1fe691a0a753.md",
-    "static/media/nesting-letter-parts-heuristic-vs-or-tools.md": "/static/media/nesting-letter-parts-heuristic-vs-or-tools.a9209c3bfc94e006ba47.md",
     "static/media/chunk-size-vs-retrieval-quality.md": "/static/media/chunk-size-vs-retrieval-quality.1e17aaa602fd300a8046.md",
     "static/media/queueing-intuition-90-percent-busy.md": "/static/media/queueing-intuition-90-percent-busy.361a0bd2210fde4884c4.md",
     "static/media/sample-post.md": "/static/media/sample-post.6133d692b60a60efc7c1.md",
@@ -17,10 +17,10 @@
     "static/media/auth-service-postmortem.md": "/static/media/auth-service-postmortem.7297a6f28d2a356ff50e.md",
     "index.html": "/index.html",
     "main.57f23e95.css.map": "/static/css/main.57f23e95.css.map",
-    "main.8c9b0ed2.js.map": "/static/js/main.8c9b0ed2.js.map"
+    "main.ef08147a.js.map": "/static/js/main.ef08147a.js.map"
   },
   "entrypoints": [
     "static/css/main.57f23e95.css",
-    "static/js/main.8c9b0ed2.js"
+    "static/js/main.ef08147a.js"
   ]
 }

@@ -108,4 +108,4 @@ The browser engine is a JavaScript port with its own revised-simplex LP and a ro
 - **Prices for the four stock lengths are an illustrative list**, not a supplier quote; the 0.5 % saving is about the mix, not the price level.
 - **Runtimes are Python on one core** and are only comparable with each other.
 
-The benchmark code (Python, plus the validation against the browser engine) is available on request. If you cut the same profiles every week and want the numbers on your own lists, the [measured material & quote audit](/#audit) does exactly that.
+The benchmark code (Python, plus the validation against the browser engine) is on GitHub: [github.com/yigitckk/cut-stock-1d](https://github.com/yigitckk/cut-stock-1d). The sign-shop lists in it are lengths and quantities only. If you cut the same profiles every week and want the numbers on your own lists, the [measured material & quote audit](/#audit) does exactly that.

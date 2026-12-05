@@ -186,4 +186,4 @@ Drawing → data first. It's the choice that survives the method, the weights an
 - **The weights are mine, not elicited** with swing weighting or AHP. The Monte-Carlo runs are there to cover that gap, not to replace it.
 - **Speed to first cash is a forecast.** Nobody has paid for any of these lines yet. Four weeks of proposals and interviews should replace the speed and evidence columns with measured numbers, and then this gets re-run.
 
-The Python reference (decision matrix with a source on every cell, the four methods, the sensitivity runs, the chart script and the JS-vs-Python check) reproduces every number here in about 3 seconds. It's available on request.
+The Python reference (decision matrix with a source on every cell, the four methods, the sensitivity runs, the chart script and the JS-vs-Python check) reproduces every number here in about 3 seconds. It's on GitHub: [github.com/yigitckk/niche-topsis](https://github.com/yigitckk/niche-topsis).
