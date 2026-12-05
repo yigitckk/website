@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choosing a freelance niche with TOPSIS: move the weights</title>
+<style>
+  :root { --bg:#ffffff; --fg:#16181d; --muted:#4b5563; --line:#e3e3df; --acc:#0b5cad; --acc2:#c7d7ea; --warn:#d97706; --bad:#c62828; --ok:#1b7f3b; --panel:#f7f7f5; }
+  :root.dark { --bg:#1d2027; --fg:#e9ebee; --muted:#a9b0bb; --line:#343944; --acc:#7cc4f0; --acc2:#284459; --warn:#f59e0b; --bad:#f87171; --ok:#4ade80; --panel:#23272f; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:14px; font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  h1 { font-size:15px; margin:0 0 8px; }
+  h2 { font-size:12px; margin:0 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px 18px; }
+  label { display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); }
+  label b { color:var(--fg); font-variant-numeric:tabular-nums; white-space:nowrap; padding-left:6px; }
+  input[type=range] { width:100%; accent-color:var(--acc); margin:2px 0 0; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:10px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:13px; }
+  th, td { padding:3px 6px; border-bottom:1px solid var(--line); text-align:right; }
+  th { font-size:11.5px; color:var(--muted); font-weight:600; }
+  td.l, th.l { text-align:left; }
+  .bar { display:inline-block; height:9px; background:var(--acc); border-radius:2px; vertical-align:middle; margin-right:6px; }
+  .verdict { margin-top:8px; font-size:13.5px; }
+  .note { font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .flag { color:var(--warn); font-size:11.5px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .seg button { font:inherit; font-size:12.5px; padding:3px 12px; border:0; border-right:1px solid var(--line); background:var(--bg); color:var(--fg); cursor:pointer; }
+  .seg button:last-child { border-right:0; }
+  .seg button.on { background:var(--acc); color:#fff; }
+  :root.dark .seg button.on { color:#0b1020; }
+  .row { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin-bottom:8px; font-size:12.5px; color:var(--muted); }
+  svg text { fill:var(--muted); font-size:11px; }
+  svg text.n { fill:var(--fg); }
+  .mx td { text-align:center; padding:3px 2px; cursor:help; }
+  .mx td.l { text-align:left; cursor:default; }
+  .mx th { text-align:center; font-weight:500; font-size:10.5px; line-height:1.15; vertical-align:bottom; }
+  .scroll { overflow-x:auto; }
+  #rank { min-width:520px; } .mx { min-width:600px; } #acc { min-width:520px; }
+  .up { color:var(--ok); } .down { color:var(--bad); }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<h1>Choosing a freelance niche with TOPSIS: move the weights, watch the ranking</h1>
+
+<div class="panel">
+  <div class="row"><span>Start from</span>
+    <div class="seg" id="presets"><button data-p="equal">Equal</button><button data-p="career-heavy (owner-like)" class="on">Career-heavy</button><button data-p="cash-heavy">Cash-heavy</button></div>
+  </div>
+  <h2>Criterion weights (normalised to 100%)</h2>
+  <div class="grid" id="sliders"></div>
+</div>
+
+<div class="panel">
+  <h2>Ranking at these weights</h2>
+  <div class="scroll"><table id="rank"></table></div>
+  <div class="verdict" id="verdict"></div>
+  <div class="note">TOPSIS closeness C: distance to the worst corner ÷ (distance to best + distance to worst), vector-normalised scores. "Sum" = rank by plain weighted sum of the same 1–5 scores. Flags: a score of 1 on a benefit criterion or 5 on competition, which the rubric would treat as a veto and both methods average away.</div>
+</div>
+
+<div class="panel">
+  <h2>Rank acceptability: how sure is #1?</h2>
+  <div class="row">
+    <div class="seg" id="mode"><button data-m="near" class="on">Weights near mine</button><button data-m="any">Any weights</button></div>
+    <label style="gap:6px;align-items:center"><input type="checkbox" id="noise"> scores ±1 too</label>
+  </div>
+  <div class="scroll"><svg id="acc" viewBox="0 0 640 300" width="100%" role="img" aria-label="Share of weight samples in which each niche ranks first and in the top three"></svg></div>
+  <div class="note" id="accinfo"></div>
+</div>
+
+<div class="panel">
+  <h2>The decision matrix (hover a score for its source)</h2>
+  <div class="scroll"><table class="mx" id="mx"></table></div>
+  <div class="note">Scores 1–5 read off dated research notes (T = cash-offer scan 2026-12-04, N = niche falsification 2026-12-05, P = service menu 2026-12-03, H02 = sign-pricing lab report). Competition is a cost criterion: 5 = crowded. Nothing here is a new measurement.</div>
+</div>
+
+<script>
+const DATA = {"criteria":[{"key":"speed","label":"Speed to first cash","kind":"benefit"},{"key":"margin","label":"Margin after AI","kind":"benefit"},{"key":"evidence","label":"Demand evidence","kind":"benefit"},{"key":"compet","label":"Competition intensity","kind":"cost"},{"key":"fit","label":"Asset fit","kind":"benefit"},{"key":"career","label":"Career compounding (AI/OR)","kind":"benefit"},{"key":"learning","label":"Learning value","kind":"benefit"}],"alternatives":[{"id":"sign3d","label":"3D sign mockups + DXF","short":"Sign mockups","scores":[4,2,3,4,5,1,1],"why":["P: portfolio ready (5 sign projects); Upwork 1-4 wk, Fiverr 2-6 wk","P/H02: own menu $45/$120/$280; Fiverr floor $15-40; Blender work is manual hours","H02/P: 12 market price points (median ~$195/sheet) but 17 own cold emails, no paid reply logged","H02: Fiverr gigs from $15-100; marketplace sign design $20-150","P: 5 sign projects on site, Blender rig, DXF pipeline","N: touches none of the applied-AI / OR role requirements in N section 2","N: closes 0 of gaps G1-G6"]},{"id":"etsyimg","label":"Etsy/Amazon listing image sets","short":"Listing images","scores":[4,2,2,4,4,1,1],"why":["P: 13-image bakery gallery ready; same Upwork/Fiverr channels","P/T: own menu $60/$150/$300; T section 0: listing labour collapsed ($75 for 500 products)","T: no paid listing found for image sets; bulk listing work on T's killed list","T: Etsy SEO catalogues $15/$35/$65 (T killed list)","P: existing listing gallery + render pipeline","N: not on the applied-AI / OR path","N: closes 0 of gaps G1-G6"]},{"id":"drawx","label":"Drawing → structured data (accuracy report)","short":"Drawing → ERP data","scores":[4,4,4,2,5,4,3],"why":["T: T #1 H=4; first dollar 1-3 weeks","T: T #1 M=4; pilot $150 → setup $600-1,800 → $1.5-4/drawing","T: T #1 K=4; ongoing 30 h/wk listing, client spent $37K, 83 hires","T: T #1: one direct competitor catalogue ($100/$300/$600), 'rakip var ama tek tük'","T: T #1 V=5; drawing reading + DXF/PDF pipeline exists","T: T #1 B=4","N: G2 accuracy eval + G3 ERP import format"]},{"id":"invoice","label":"Supplier invoice/PO → ERP","short":"Invoice/PO → ERP","scores":[4,4,5,3,3,4,3],"why":["T: T #2 H=4; first dollar 1-3 weeks","T: T #2 M=4; $450 / $1,200 / $2,800 + $150-400/mo","T: T #2 K=5; highest listing volume, NetSuite distributor, $1,000 and $500 fixed jobs","T: header-only is commodity (Docparser $39-159/mo, Fiverr $35-90); line-item + PO match less so","T: T #2 V=3","T: T #2 B=4","N: G2 accuracy eval + G3 ERP push"]},{"id":"quote","label":"DXF quoting tool for laser/sign shops","short":"DXF quoting tool","scores":[3,3,4,5,5,5,4],"why":["T: T #3 H=3; first dollar 3-6 weeks, first delivery 15-40 h","N: T #3 gave M=5; N section 3: the exact target buyer pays $250 fixed [55]; tools $20-425/mo","T/N: T #3 K=4; laser-shop listing + r/Machinists threads; N confirms buyers exist","N: >=8 tools at $19-425/mo + free Deepnest/Nestbolt; the $250 listing drew 50+ proposals","T: T #3 V=5; DXF pipeline, nesting, sign-shop knowledge","T: T #3 B=5","N: G4 cost-model calibration + G5 web app + G6 deviation vs 10 past quotes"]},{"id":"audit","label":"Measured material & quote audit","short":"Material & quote audit","scores":[1,3,2,2,5,5,4],"why":["N: N section 7: first 5 shops free; first paid offer planned for week 8 (late Jan)","N: price deliberately not set ('no invented number'); scored at scale midpoint","N: one expert-tier listing with 'beat real production' test [56] + forum pains; no buyer has paid; nesting pain partly falsified","N: expert tier is sparse; tools sell software, not measured audits","N: own nesting study [103]: 109 real faces, 4 sheets → 2","N: N section 0/7: FDE/OR evidence file + FCT NOVA research data","N: G1 discovery interviews + G4 OR on shop cost function + G6 before/after case"]},{"id":"evals","label":"LLM eval suites for AI startups","short":"LLM eval suites","scores":[3,4,3,3,3,5,2],"why":["T: T #6 H=3","T: T #6 M=4; $450 / $1,100 / $2,500","T: T #6 K=3; $450 eval-set listing, Reddit 'vibe check' threads; some US-only","T: Fiverr from €28.68 / $263.75; free tiers of Langfuse/Braintrust","T: T #6 V=3","T: T #6 B=5, 'strongest career compounding'","N: G2 LLM evaluation"]},{"id":"agency","label":"White-label subcontracting for AI agencies","short":"Agency subcontracting","scores":[5,2,5,4,3,2,1],"why":["T: T #7 H=5; no selling, 1-3 weeks","T: T #7 M=2; $15-45/h","T: T #7 K=5; four live agency listings (FR, AU, UK, US)","T: T #7: 50+ proposals, fast replies expected","T: T #7 V=3","T: T #7 B=2, 'no brand accumulates'","N: closes 0 of gaps G1-G6"]},{"id":"smb","label":"Generic SMB automation (n8n/Make)","short":"Generic SMB automation","scores":[4,1,5,5,3,2,1],"why":["T: T section 0: many fixed-price jobs posted weekly","T: T section 0: $100 fixed for 150-200 invoices/month; Fiverr from $35","T: T section 0: ai-automation ~2,096 open jobs, n8n ~408","T: T section 0: 598 Fiverr services from $35; killed in T section 2","T: same n8n build skills as T #7 (V=3)","T: same work as T #7 (B=2)","N: closes 0 of gaps G1-G6"]},{"id":"feed","label":"E-commerce catalog & AI-shopping feed ops","short":"Catalog/feed ops","scores":[4,5,3,3,3,3,1],"why":["T: T #5 H=4","T: T #5 M=5; $250 audit / $900 / $2,400, ~90% agent work","T: T #5 K=3; $1,300 and $4,000 listings, but 'GEO' payoff unproven (weak signal)","T: feed tools $64-239/mo, AI description apps $15-19/mo; $4,000 job drew 50+ proposals","T: T #5 V=3","T: T #5 B=3","N: closes 0 of gaps G1-G6"]}],"profiles":{"equal":[0.14285714285714285,0.14285714285714285,0.14285714285714285,0.14285714285714285,0.14285714285714285,0.14285714285714285,0.14285714285714285],"career-heavy (owner-like)":[0.1,0.1,0.1,0.1,0.15,0.3,0.15],"cash-heavy":[0.3,0.2,0.2,0.1,0.1,0.05,0.05]},"reference":{"equal":[0.338826,0.300935,0.743888,0.694787,0.626723,0.579508,0.571483,0.426882,0.347649,0.516267],"career-heavy (owner-like)":[0.228914,0.192104,0.741554,0.700672,0.772653,0.734145,0.684852,0.324032,0.283585,0.463006],"cash-heavy":[0.510479,0.475067,0.744526,0.747842,0.524848,0.319399,0.5525,0.630433,0.500887,0.689563]},"reference_wsm":{"equal":[0.392857,0.321429,0.75,0.678571,0.642857,0.607143,0.571429,0.464286,0.357143,0.535714],"career-heavy (owner-like)":[0.325,0.2625,0.75,0.675,0.7375,0.7125,0.6375,0.4,0.325,0.5],"cash-heavy":[0.5,0.425,0.7625,0.7375,0.5875,0.4125,0.5625,0.6375,0.4875,0.65]},"reference_acceptability_uniform":{"p_first":[0.0,0.0,0.4719,0.1729,0.1731,0.0896,0.0246,0.0176,0.0,0.0504],"p_top3":[0.0211,0.0003,0.9398,0.7285,0.4766,0.3688,0.1384,0.1155,0.0117,0.1992],"samples":20000},"reference_acceptability_owner":{"p_first":[0.0,0.0,0.2767,0.02,0.5034,0.165,0.0348,0.0,0.0,0.0001],"p_top3":[0.0,0.0,0.8781,0.3619,0.8536,0.6294,0.2731,0.0004,0.0,0.0036],"samples":20000,"concentration":30.0}};
+// ===ENGINE-START=== (also executed by validate.mjs in the Python reference repo)
+function topsis(X, w, kinds) {
+  const n = X.length, m = w.length, norm = new Array(m).fill(0);
+  for (let j = 0; j < m; j++) { let s = 0; for (let i = 0; i < n; i++) s += X[i][j] * X[i][j]; norm[j] = Math.sqrt(s); }
+  const V = X.map(r => r.map((x, j) => x / norm[j] * w[j]));
+  const best = [], worst = [];
+  for (let j = 0; j < m; j++) {
+    let hi = -Infinity, lo = Infinity;
+    for (let i = 0; i < n; i++) { hi = Math.max(hi, V[i][j]); lo = Math.min(lo, V[i][j]); }
+    best.push(kinds[j] > 0 ? hi : lo); worst.push(kinds[j] > 0 ? lo : hi);
+  }
+  return V.map(r => {
+    let dp = 0, dm = 0;
+    for (let j = 0; j < m; j++) { dp += (r[j] - best[j]) ** 2; dm += (r[j] - worst[j]) ** 2; }
+    dp = Math.sqrt(dp); dm = Math.sqrt(dm);
+    return dm / (dp + dm);
+  });
+}
+function wsm(X, w, kinds) {
+  return X.map(r => r.reduce((s, x, j) => s + w[j] * (kinds[j] > 0 ? (x - 1) / 4 : 1 - (x - 1) / 4), 0));
+}
+function ranksOf(score) { // 1 = best, ties by order of appearance
+  const idx = score.map((_, i) => i).sort((a, b) => (score[b] - score[a]) || (a - b));
+  const r = new Array(score.length); idx.forEach((i, k) => { r[i] = k + 1; }); return r;
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function randn(rng) { let u = 0; while (u === 0) u = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rng()); }
+function gamma(rng, a) { // Marsaglia & Tsang
+  if (a < 1) { let u = 0; while (u === 0) u = rng(); return gamma(rng, a + 1) * Math.pow(u, 1 / a); }
+  const d = a - 1 / 3, c = 1 / Math.sqrt(9 * d);
+  for (;;) { let x, v; do { x = randn(rng); v = 1 + c * x; } while (v <= 0);
+    v = v * v * v; const u = rng();
+    if (u < 1 - 0.0331 * x * x * x * x || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v; }
+}
+function dirichlet(rng, alpha) { const g = alpha.map(a => gamma(rng, a)); const s = g.reduce((p, q) => p + q, 0); return g.map(x => x / s); }
+// alpha: Dirichlet parameters; noiseP: probability each score moves -1 (and +1), clipped to 1..5
+function acceptability(X, kinds, alpha, samples, seed, noiseP) {
+  const rng = mulberry32(seed), n = X.length, first = new Array(n).fill(0), top3 = new Array(n).fill(0);
+  for (let s = 0; s < samples; s++) {
+    const w = dirichlet(rng, alpha);
+    let Xs = X;
+    if (noiseP > 0) Xs = X.map(r => r.map(x => { const u = rng(); return Math.min(5, Math.max(1, x + (u < noiseP ? -1 : u > 1 - noiseP ? 1 : 0))); }));
+    const r = ranksOf(topsis(Xs, w, kinds));
+    for (let i = 0; i < n; i++) { if (r[i] === 1) first[i]++; if (r[i] <= 3) top3[i]++; }
+  }
+  return { first: first.map(x => x / samples), top3: top3.map(x => x / samples) };
+}
+// ===ENGINE-END===
+
+(function () {
+  const qs = new URLSearchParams(location.search);
+  const th = qs.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (th === 'dark') document.documentElement.classList.add('dark');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; return e; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+  const C = DATA.criteria, A = DATA.alternatives;
+  const X = A.map(a => a.scores), kinds = C.map(c => c.kind === 'benefit' ? 1 : -1);
+  const CONC = DATA.reference_acceptability_owner.concentration;
+  let mode = 'near', raw = DATA.profiles['career-heavy (owner-like)'].map(x => x * 100);
+
+  // sliders
+  $('sliders').innerHTML = C.map((c, j) => `<div><label>${esc(c.label)}${c.kind === 'cost' ? ' (cost)' : ''} <b id="wv${j}"></b></label><input id="w${j}" type="range" min="0" max="50" step="1"></div>`).join('');
+  const setSliders = () => C.forEach((_, j) => { $('w' + j).value = Math.round(raw[j]); });
+  setSliders();
+  C.forEach((_, j) => $('w' + j).addEventListener('input', () => { raw[j] = +$('w' + j).value; document.querySelectorAll('#presets button').forEach(b => b.classList.remove('on')); update(); }));
+  document.querySelectorAll('#presets button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#presets button').forEach(x => x.classList.toggle('on', x === b));
+    raw = DATA.profiles[b.dataset.p].map(x => x * 100); setSliders(); update();
+  }));
+  document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x === b)); mode = b.dataset.m; scheduleAcc();
+  }));
+  $('noise').addEventListener('change', scheduleAcc);
+
+  const weights = () => { const s = raw.reduce((p, q) => p + q, 0); return s > 0 ? raw.map(x => x / s) : raw.map(() => 1 / raw.length); };
+  const flags = i => C.filter((c, j) => (kinds[j] > 0 && X[i][j] <= 1) || (kinds[j] < 0 && X[i][j] >= 5)).map(c => c.key === 'compet' ? 'crowded' : c.label.split(' ')[0].toLowerCase() + '=1');
+
+  function update() {
+    const w = weights();
+    C.forEach((_, j) => { $('wv' + j).textContent = Math.round(w[j] * 100) + '%'; });
+    const cl = topsis(X, w, kinds), rT = ranksOf(cl), rS = ranksOf(wsm(X, w, kinds));
+    const order = cl.map((_, i) => i).sort((a, b) => rT[a] - rT[b]);
+    let h = '<tr><th class="l">#</th><th class="l">Niche</th><th class="l">TOPSIS C</th><th>Sum rank</th><th class="l">Flags</th></tr>';
+    for (const i of order) {
+      const d = rS[i] - rT[i];
+      const sr = d === 0 ? `${rS[i]}` : `<span class="${d < 0 ? 'up' : 'down'}">${rS[i]}</span>`;
+      h += `<tr><td class="l">${rT[i]}</td><td class="l">${esc(A[i].short)}</td><td class="l"><span class="bar" style="width:${Math.round(cl[i] * 120)}px"></span>${cl[i].toFixed(3)}</td><td>${sr}</td><td class="l flag">${flags(i).join(', ')}</td></tr>`;
+    }
+    $('rank').innerHTML = h;
+    const a1 = order[0], a2 = order[1], s1 = rS.indexOf(1);
+    const gap = cl[a1] - cl[a2];
+    $('verdict').innerHTML = `TOPSIS #1: <b>${esc(A[a1].short)}</b>, ahead of ${esc(A[a2].short)} by <b>${gap.toFixed(3)}</b> in closeness` +
+      (s1 === a1 ? '. The weighted sum agrees.' : `. The weighted sum picks <b>${esc(A[s1].short)}</b> instead.`);
+    scheduleAcc();
+  }
+
+  let timer = null;
+  function scheduleAcc() { clearTimeout(timer); timer = setTimeout(drawAcc, 120); }
+  function drawAcc() {
+    const w = weights(), noise = $('noise').checked, S = noise ? 1500 : 4000;
+    const alpha = mode === 'any' ? w.map(() => 1) : w.map(x => Math.max(CONC * x, 0.05));
+    const res = acceptability(X, kinds, alpha, S, 12345, noise ? 0.25 : 0);
+    const order = A.map((_, i) => i).sort((a, b) => (res.top3[b] - res.top3[a]) || (res.first[b] - res.first[a]));
+    const svg = $('acc'); svg.innerHTML = '';
+    const L = 170, R = 600, rowH = 27, top = 12;
+    svg.setAttribute('viewBox', `0 0 640 ${top + rowH * A.length + 26}`);
+    for (let p = 0; p <= 100; p += 25) {
+      const x = L + (R - L) * p / 100;
+      svg.appendChild(el('line', { x1: x, x2: x, y1: top - 4, y2: top + rowH * A.length, stroke: css('--line') }));
+      svg.appendChild(el('text', { x, y: top + rowH * A.length + 14, 'text-anchor': 'middle' }, p + '%'));
+    }
+    order.forEach((i, k) => {
+      const y = top + k * rowH;
+      svg.appendChild(el('text', { x: L - 8, y: y + 15, 'text-anchor': 'end', class: 'n' }, A[i].short));
+      svg.appendChild(el('rect', { x: L, y: y + 4, width: (R - L) * res.top3[i], height: 15, fill: css('--acc2'), rx: 2 }));
+      svg.appendChild(el('rect', { x: L, y: y + 4, width: (R - L) * res.first[i], height: 15, fill: css('--acc'), rx: 2 }));
+      svg.appendChild(el('text', { x: L + (R - L) * res.top3[i] + 5, y: y + 16 }, `${Math.round(res.first[i] * 100)}% / ${Math.round(res.top3[i] * 100)}%`));
+    });
+    $('accinfo').innerHTML = `Dark bar: share of ${S.toLocaleString('en-US')} random weight vectors in which the niche ranks #1; light bar: top 3. ` +
+      (mode === 'any' ? 'Weights drawn uniformly over all possible weightings (Dirichlet α = 1).' : `Weights drawn near the sliders (Dirichlet α = ${CONC} × weight), so each weight typically wanders ±4–8 points.`) +
+      (noise ? ' Each score also moves −1 or +1 with probability 25% each.' : '') + ' Seeded, so the same settings give the same bars.';
+  }
+
+  // decision matrix with sources
+  let mh = '<tr><th></th>' + C.map(c => `<th>${esc(c.label).replace(' (AI/OR)', '')}</th>`).join('') + '</tr>';
+  A.forEach(a => {
+    mh += `<tr><td class="l">${esc(a.short)}</td>` + a.scores.map((s, j) => {
+      const good = kinds[j] > 0 ? s : 6 - s;
+      const bg = `color-mix(in srgb, var(--acc) ${Math.round((good - 1) / 4 * (th === 'dark' ? 50 : 70))}%, transparent)`;
+      return `<td title="${esc(a.why[j])}" style="background:${bg}">${s}</td>`;
+    }).join('') + '</tr>';
+  });
+  $('mx').innerHTML = mh;
+
+  update();
+})();
+</script>
+<script>
+  // opened on its own (not embedded in the post): add the site's back-links
+  if (window.self === window.top) {
+    var b = document.createElement('div');
+    b.style.cssText = 'display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--line)';
+    b.innerHTML = '<a href="/" style="color:var(--muted);text-decoration:none">← yigitc.tech</a><a href="/blog/choosing-a-freelance-niche-with-topsis" style="color:var(--muted);text-decoration:none">Read the write-up →</a>';
+    document.body.insertBefore(b, document.body.firstChild);
+  }
+</script>
+</body>
+</html>

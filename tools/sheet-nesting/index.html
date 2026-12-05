@@ -10,8 +10,20 @@
 <meta property="og:description" content="DXF in → true-shape nested sheets, utilisation %, material cost and DXF out. Free, runs locally in the browser.">
 <meta property="og:url" content="https://yigitc.tech/tools/sheet-nesting/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://yigitc.tech/images/og/sheet-nesting.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sheet Nesting: free true-shape DXF nesting for sign and laser shops, runs in your browser.">
+<meta property="og:site_name" content="yigitc.tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sheet Nesting for sign & laser shops">
+<meta name="twitter:description" content="DXF in → true-shape nested sheets, utilisation %, material cost and DXF out. Free, runs locally in the browser.">
+<meta name="twitter:image" content="https://yigitc.tech/images/og/sheet-nesting.png">
 <meta name="theme-color" content="#f7f7f5">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
   // theme: ?theme=… > the site's saved pick (localStorage.themeChoice) > OS preference
   (function () {
@@ -21,33 +33,12 @@
     document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
+<link rel="stylesheet" href="/tools/_shared/brand.css">
 <style>
-  :root { --bg:#f7f7f5; --paper:#ffffff; --fg:#1f2328; --muted:#5b6470; --line:#e3e3df; --acc:#0b5cad; --acc2:#a8520a; --sheet:#eef2f6; --sheetline:#94a3b8; --bad:#c62828; --ok:#1b7f3b; --chip:#f1f3f5; }
-  :root[data-theme=dark] { --bg:#16181d; --paper:#1d2027; --fg:#e6e6e3; --muted:#9aa3ad; --line:#2c3038; --acc:#7cc4f0; --acc2:#f5a524; --sheet:#232832; --sheetline:#4b5563; --bad:#f87171; --ok:#4ade80; --chip:#262a33; }
-  * { box-sizing:border-box; }
-  html { background:var(--bg); }
-  body { margin:0 auto; max-width:1120px; padding:20px 18px 48px; font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
-  a { color:var(--acc); }
-  header .top { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); margin-bottom:14px; gap:12px; flex-wrap:wrap; }
-  header .top a { color:var(--muted); text-decoration:none; } header .top a:hover { color:var(--acc); }
-  h1 { font-size:26px; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em; }
-  .lede { color:var(--muted); margin:0 0 10px; max-width:780px; }
-  .privacy { display:inline-flex; gap:8px; align-items:center; font-size:13px; padding:5px 10px; border:1px solid var(--line); border-radius:999px; background:var(--paper); }
-  .privacy b { color:var(--ok); }
-  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; font-weight:600; }
-  .card { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:16px; }
-  .drop { border:1.5px dashed var(--sheetline); border-radius:10px; padding:20px; text-align:center; cursor:pointer; transition:border-color .15s, background .15s; }
-  .drop:hover, .drop.over { border-color:var(--acc); background:var(--chip); }
-  .drop .big { font-weight:600; }
-  .drop .small { font-size:13px; color:var(--muted); }
-  .btn { font:inherit; font-size:14px; padding:7px 14px; border-radius:8px; border:1px solid var(--line); background:var(--chip); color:var(--fg); cursor:pointer; }
-  .btn:hover { border-color:var(--acc); }
-  .btn.primary { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:600; }
-  :root[data-theme=dark] .btn.primary { color:#0b1520; }
-  .btn:disabled { opacity:.5; cursor:not-allowed; }
-  .btn.sm { font-size:12.5px; padding:4px 9px; }
-  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-  .tablewrap { overflow-x:auto; }
+  /* site tokens + shared components come from /tools/_shared/brand.css (docs/BRAND_STANDARD.md).
+     Tool-only tokens: sheet fill/outline for the canvases, --acc2 = warning text (same as --warn). */
+  :root { --acc2:var(--warn); --sheet:#eef2f6; --sheetline:#94a3b8; }
+  :root[data-theme=dark] { --sheet:#232832; --sheetline:#4b5563; }
   table.files { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:12px; }
   table.files th { text-align:left; color:var(--muted); font-weight:600; font-size:12px; padding:6px; border-bottom:1px solid var(--line); }
   table.files td { padding:6px; border-bottom:1px solid var(--line); vertical-align:middle; }
@@ -60,25 +51,12 @@
   .chip { display:inline-flex; gap:4px; align-items:center; font-size:12px; padding:2px 7px; border-radius:999px; border:1px solid var(--line); background:var(--chip); cursor:pointer; user-select:none; }
   .chip input { margin:0; }
   .chip .n { color:var(--muted); }
-  input[type=number], input[type=text], select { font:inherit; font-size:14px; padding:5px 7px; border-radius:7px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }
   input[type=number] { width:90px; }
   .qty { width:64px !important; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px 16px; }
-  .field label { display:block; font-size:12.5px; color:var(--muted); margin-bottom:4px; }
-  .field .hint { font-size:11.5px; color:var(--muted); margin-top:3px; }
   .field .wh { display:flex; gap:6px; align-items:center; }
   .field .wh input { width:84px; }
   .rots { display:flex; gap:8px; flex-wrap:wrap; font-size:13.5px; }
   .rots label { display:inline-flex; gap:4px; align-items:center; color:var(--fg); }
-  .actions { display:flex; gap:10px; align-items:center; margin-top:14px; flex-wrap:wrap; }
-  .progress { flex:1 1 200px; height:6px; background:var(--chip); border-radius:3px; overflow:hidden; display:none; }
-  .progress > div { height:100%; width:0; background:var(--acc); transition:width .1s; }
-  .msg { font-size:13px; color:var(--muted); }
-  .stats { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
-  .stat { border:1px solid var(--line); border-radius:9px; padding:10px 12px; background:var(--bg); }
-  .stat .k { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-  .stat .v { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
-  .stat .s { font-size:12px; color:var(--muted); }
   .sheets { display:grid; grid-template-columns:repeat(auto-fill,minmax(460px,1fr)); gap:14px; margin-top:14px; }
   .sheetcard { border:1px solid var(--line); border-radius:9px; padding:10px; background:var(--bg); }
   .sheetcard canvas { width:100%; display:block; }
@@ -86,18 +64,14 @@
   .sheetcard .cap span { color:var(--muted); font-variant-numeric:tabular-nums; }
   .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:10px; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
-  details { margin-top:10px; } summary { cursor:pointer; font-weight:600; }
-  .prose { font-size:14px; color:var(--fg); max-width:820px; }
-  .prose li { margin-bottom:4px; }
-  .cta { display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap; }
-  .cta p { margin:0; max-width:700px; }
-  .hidden { display:none !important; }
-  @media (max-width:760px) { .stats { grid-template-columns:repeat(2,1fr); } .sheets { grid-template-columns:1fr; } .card { padding:12px; } .drop { padding:14px; } table.files .hide-sm { display:none; } table.files { min-width:600px; } h1 { font-size:22px; } }
+  @media (max-width:760px) { .sheets { grid-template-columns:1fr; } table.files .hide-sm { display:none; } table.files { min-width:600px; } }
 </style>
 </head>
 <body>
+<div class="sitebar"><a class="brand" href="/" aria-label="yigitc.tech home"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5 10 15l4.5-6.5M10 15v8.5"/><path d="M26.5 11.2a5.6 6.4 0 1 0 0 8.6"/><path d="M22 22.6v1.6l-1.6 1.6"/></g></svg>yigitc.tech</a>
+  <nav><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav></div>
 <header>
-  <div class="top"><a href="/">← yigitc.tech</a><span><a href="/blog/nesting-letter-parts-heuristic-vs-or-tools">How it works &amp; benchmark</a></span></div>
+  <div class="crumb"><a href="/">Home</a> / Tools / Sheet nesting · <a href="/blog/nesting-letter-parts-heuristic-vs-or-tools">How it works &amp; benchmark</a></div>
   <h1>Sheet Nesting for sign &amp; laser shops</h1>
   <p class="lede">Drop your DXF cut files, set the sheet and the gap, and get true-shape nested sheets with utilisation, material cost and a cut-ready DXF per sheet. Letters drop into each other's counters, parts rotate in 90° steps. Free, no sign-up.</p>
   <div class="privacy">🔒 <span><b>Files never leave your browser.</b> Everything is parsed and nested on your computer; nothing is uploaded.</span></div>
@@ -203,9 +177,14 @@
 </section>
 
 <section class="card cta">
-  <p><b>Want this inside your own workflow?</b> I build small CAD tools for sign shops: nesting tied to your quoting, CorelDRAW / LightBurn-ready exports, letter files from a spec. I also make 3D sign mockups with fabrication DXFs.</p>
+  <p><b>Want the numbers for your own shop?</b> In a <a href="/#audit">measured material &amp; quote audit</a> I run your last 4–8 weeks of cut files and compare sheets needed with sheets used, and cutting time with quoted time, on one page. The first five shops get it free, for an anonymised case study. I also build small CAD tools (nesting tied to your quoting, exports for your cutting software) and 3D sign mockups with fabrication DXFs.</p>
   <a class="btn primary" href="mailto:yigitcelik798@gmail.com?subject=Sheet%20nesting%20tool" style="text-decoration:none">Email me</a>
 </section>
+
+<footer class="site">
+  <nav><a href="/">Home</a><a href="/now">Now</a><a href="/blog">Writing</a><a href="/projects">Projects</a><a href="/ideas">Ideas</a><a href="/#contact">Contact</a></nav>
+  <div>Yiğit Çelik · optimisation, applied AI &amp; industrial engineering · free tool, no tracking, files stay in your browser</div>
+</footer>
 
 <script src="dxf.js"></script>
 <script src="nest.js"></script>

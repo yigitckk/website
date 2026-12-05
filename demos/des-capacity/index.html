@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Discrete-event simulation — when does a second router pay off?</title>
 <style>
-  :root { --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --acc:#0b72d9; --warn:#d97706; --bad:#dc2626; --ok:#059669; --panel:#f8fafc; --night:#eef2f7; --base:#dc2626; }
-  :root.dark { --bg:#12151c; --fg:#e5e7eb; --muted:#9ca3af; --line:#2a2f3a; --acc:#38bdf8; --warn:#f59e0b; --bad:#f87171; --ok:#34d399; --panel:#171b24; --night:#1c212c; --base:#f87171; }
+  :root { --bg:#ffffff; --fg:#16181d; --muted:#4b5563; --line:#e3e3df; --acc:#0b5cad; --warn:#d97706; --bad:#c62828; --ok:#1b7f3b; --panel:#f7f7f5; --night:#eef2f7; --base:#dc2626; }
+  :root.dark { --bg:#1d2027; --fg:#e9ebee; --muted:#a9b0bb; --line:#343944; --acc:#7cc4f0; --warn:#f59e0b; --bad:#f87171; --ok:#4ade80; --panel:#23272f; --night:#1c212c; --base:#f87171; }
   * { box-sizing:border-box; }
-  body { margin:0; padding:14px; font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  body { margin:0; padding:14px; font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
   h1 { font-size:15px; margin:0 0 8px; }
   h2 { font-size:12px; margin:0 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-weight:600; }
   .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 16px; }
@@ -288,6 +289,15 @@ function replicate(p, reps, seed0){
     document.querySelectorAll('#mach button').forEach(x => x.classList.toggle('on', x === b)); schedule(); });
   update();
 })();
+</script>
+<script>
+  // opened on its own (not embedded in the post): add the site's back-links
+  if (window.self === window.top) {
+    var b = document.createElement('div');
+    b.style.cssText = 'display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--line)';
+    b.innerHTML = '<a href="/" style="color:var(--muted);text-decoration:none">← yigitc.tech</a><a href="/blog/discrete-event-simulation-second-machine" style="color:var(--muted);text-decoration:none">Read the write-up →</a>';
+    document.body.insertBefore(b, document.body.firstChild);
+  }
 </script>
 </body>
 </html>

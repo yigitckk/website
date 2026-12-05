@@ -1,24 +1,25 @@
 {
   "files": {
     "main.css": "/static/css/main.57f23e95.css",
-    "main.js": "/static/js/main.6a911130.js",
-    "static/media/discrete-event-simulation-second-machine.md": "/static/media/discrete-event-simulation-second-machine.b889d181915d3c33a9b6.md",
-    "static/media/3d-sign-visualization-what-i-built-so-far.md": "/static/media/3d-sign-visualization-what-i-built-so-far.f05db84b5fb40b9a39de.md",
-    "static/media/nesting-letter-parts-heuristic-vs-or-tools.md": "/static/media/nesting-letter-parts-heuristic-vs-or-tools.062cb2bee8882183e758.md",
-    "static/media/forecasting-a-part-that-moves-twice-a-year.md": "/static/media/forecasting-a-part-that-moves-twice-a-year.86cae423f432505c276d.md",
-    "static/media/chunk-size-vs-retrieval-quality.md": "/static/media/chunk-size-vs-retrieval-quality.49783b202804d20c03c1.md",
-    "static/media/queueing-intuition-90-percent-busy.md": "/static/media/queueing-intuition-90-percent-busy.c6274b16d99b095d0c21.md",
-    "static/media/sample-post.md": "/static/media/sample-post.4cff3e4c484dac43f409.md",
-    "static/media/lambda.md": "/static/media/lambda.5cf5b206c1669c1ab5d5.md",
-    "static/media/user_segmentation_blog.md": "/static/media/user_segmentation_blog.c1827fc35ae73bfab31d.md",
-    "static/media/job-queue-postmortem.md": "/static/media/job-queue-postmortem.78743d905ba5977b8d90.md",
-    "static/media/auth-service-postmortem.md": "/static/media/auth-service-postmortem.4306e87a2daf57a88da8.md",
+    "main.js": "/static/js/main.84b5fd05.js",
+    "static/media/choosing-a-freelance-niche-with-topsis.md": "/static/media/choosing-a-freelance-niche-with-topsis.9e00d6b17c263e0dee08.md",
+    "static/media/discrete-event-simulation-second-machine.md": "/static/media/discrete-event-simulation-second-machine.00e60d77b8d78074fce9.md",
+    "static/media/3d-sign-visualization-what-i-built-so-far.md": "/static/media/3d-sign-visualization-what-i-built-so-far.f92e6507adbec2bc2c13.md",
+    "static/media/forecasting-a-part-that-moves-twice-a-year.md": "/static/media/forecasting-a-part-that-moves-twice-a-year.884d1c5d1fe691a0a753.md",
+    "static/media/nesting-letter-parts-heuristic-vs-or-tools.md": "/static/media/nesting-letter-parts-heuristic-vs-or-tools.a9209c3bfc94e006ba47.md",
+    "static/media/chunk-size-vs-retrieval-quality.md": "/static/media/chunk-size-vs-retrieval-quality.1e17aaa602fd300a8046.md",
+    "static/media/queueing-intuition-90-percent-busy.md": "/static/media/queueing-intuition-90-percent-busy.361a0bd2210fde4884c4.md",
+    "static/media/sample-post.md": "/static/media/sample-post.6133d692b60a60efc7c1.md",
+    "static/media/lambda.md": "/static/media/lambda.53a8169c926c743c09cc.md",
+    "static/media/user_segmentation_blog.md": "/static/media/user_segmentation_blog.d823ee7984cb24e12e38.md",
+    "static/media/job-queue-postmortem.md": "/static/media/job-queue-postmortem.b7302e77dedfc2fbef9c.md",
+    "static/media/auth-service-postmortem.md": "/static/media/auth-service-postmortem.7297a6f28d2a356ff50e.md",
     "index.html": "/index.html",
     "main.57f23e95.css.map": "/static/css/main.57f23e95.css.map",
-    "main.6a911130.js.map": "/static/js/main.6a911130.js.map"
+    "main.84b5fd05.js.map": "/static/js/main.84b5fd05.js.map"
   },
   "entrypoints": [
     "static/css/main.57f23e95.css",
-    "static/js/main.6a911130.js"
+    "static/js/main.84b5fd05.js"
   ]
 }

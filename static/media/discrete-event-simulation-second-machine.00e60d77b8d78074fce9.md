@@ -104,7 +104,7 @@ Five percent more orders, from 4.0 to 4.2 a day, halve the break-even price of a
 
 The demo runs the same model in your browser: 20 replications for the baseline and 20 for your option every time you move a slider, plus a cost-versus-volume curve and one typical simulated week on the router(s). Try a 2.0 h mean cutting time, or a 5-minute setup, and watch the break-even move.
 
-<iframe src="/demos/des-capacity/index.html" title="Discrete-event simulation: one CNC router or two" height="1470"></iframe>
+<iframe src="/demos/des-capacity/index.html" title="Discrete-event simulation: one CNC router or two" height="1430"></iframe>
 
 If the embed doesn't load, [open the demo on its own page](/demos/des-capacity/index.html). It's a single HTML file with no external libraries. The random generator is seeded, so the same settings always give the same numbers.
 

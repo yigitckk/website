@@ -3,6 +3,7 @@ title: "Forecasting a part that moves twice a year"
 uploadDate: "2026-10-29"
 category: "engineering-case-studies"
 tags: ["Forecasting", "Inventory", "Operations research", "Python"]
+summary: "2,674 real car-part series, 75.9% of months zero. Choosing the method per part on a validation window cuts test error 16.6% against an ERP-style average, and going from 95% to 99% fill rate costs about five times the capital."
 ---
 
 # Forecasting a part that moves twice a year
@@ -109,6 +110,13 @@ Two to three years of part movement history out of the ERP, as a CSV: part numbe
 No sensors, no PLC tap, no integration project, no pilot server. The entire pipeline above runs in twelve seconds on a laptop.
 
 That constraint is deliberate. Most "predictive" projects in manufacturing die at the data-acquisition stage, not the modelling stage. The reason this one is worth doing is that the data already exists and has been sitting in the ERP for years.
+
+## Limits
+
+- **One dataset, and an old one.** Car Parts is monthly automotive parts demand from 1998–2002. A different catalogue (industrial MRO, electronics) will split differently across the classes.
+- **The capital curve uses a flat €40 per part.** Real unit costs vary by orders of magnitude, and a value-weighted curve can look quite different. The simulation covers only the 200 fastest-moving parts, with one fixed 2-month lead time.
+- **MASE on a 12-month test window.** It is a reasonable point-forecast metric for intermittent demand, but the inventory decision depends on the whole demand distribution, not just the mean.
+- **No supplier, budget or shelf constraints** in the order-up-to simulation.
 
 ## Reproducing it
 

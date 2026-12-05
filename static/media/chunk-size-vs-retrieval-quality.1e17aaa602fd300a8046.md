@@ -51,7 +51,7 @@ With 300 questions, a single cell has a 95% margin of about ±4 to ±6 percentag
 
 Explore the numbers and look at what each retriever actually returns for a few questions:
 
-<iframe src="/demos/rag-chunk-size/index.html" title="Chunk size vs retrieval quality, measured results explorer" height="790"></iframe>
+<iframe src="/demos/rag-chunk-size/index.html" title="Chunk size vs retrieval quality, measured results explorer" height="805"></iframe>
 
 If the embed doesn't load, [open the demo on its own page](/demos/rag-chunk-size/index.html).
 
@@ -79,7 +79,7 @@ for idx in order:
 hit_budget += first_relevant_rank <= k
 ```
 
-The full script (about 190 lines plus a 30-line bootstrap: loader, chunkers, BM25, Ollama embedding with an on-disk cache, metrics, bootstrap) will be published on GitHub. It is deterministic: two runs gave identical numbers.
+The full script (about 190 lines plus a 30-line bootstrap: loader, chunkers, BM25, Ollama embedding with an on-disk cache, metrics, bootstrap) is available on request. It is deterministic: two runs gave identical numbers.
 
 ## Limits: read these before reusing the numbers
 

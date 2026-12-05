@@ -60,7 +60,7 @@ When a line of text is justified to a fixed length, the letter spacing (tracking
 
 Every gate was correct and none of them was looking at it. The DXF gate checked whether a contour crosses *itself*, not whether two letters overlap each other. A gate catches exactly what it measures. Try it:
 
-<iframe src="/demos/negative-tracking/index.html" title="Negative tracking demo" height="520"></iframe>
+<iframe src="/demos/negative-tracking/index.html" title="Negative tracking demo" height="565"></iframe>
 
 If the embed doesn't load, [open the demo on its own page](/demos/negative-tracking/index.html).
 
