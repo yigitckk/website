@@ -75,7 +75,7 @@ const IdeasPage: React.FC = () => {
     <Box sx={{ py: theme.spacing(4) }}>
       <Seo
         title="Ideas & directions — Yiğit Çelik"
-        description="Tools, measured studies, research directions and business-model notes around optimisation and applied AI for small manufacturers — each with an honest status: exploring, building or shipped."
+        description="Tools, measured studies, research directions and business-model notes around optimisation, applied AI and decision systems — each with an honest status: exploring, building or shipped."
         path="/ideas"
         image="/images/og/ideas.png"
       />
@@ -87,7 +87,7 @@ const IdeasPage: React.FC = () => {
         Last updated: {formatDate(ideas.updated)}
       </Typography>
       <Typography variant="body1" sx={{ color: theme.palette.text.secondary, lineHeight: 1.7, mb: 2 }}>
-        Everything here serves one direction: optimisation, applied AI and decision science for small manufacturers. These are
+        Everything here serves one direction: optimisation, applied AI and decision science for operations, from a single workshop to platform scale. These are
         things I'm exploring, not promises. Most will change shape or be dropped; the ones that ship get a write-up and a link.
         What I'm doing this week is on{' '}
         <MuiLink component={RouterLink} to="/now" sx={{ color: theme.palette.primary.main }}>

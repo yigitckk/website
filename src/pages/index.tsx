@@ -301,7 +301,7 @@ const HomePage: React.FC = () => {
   return (
     <Box>
       <Seo
-        title="Yiğit Çelik — optimisation & applied AI for small manufacturers"
+        title="Yiğit Çelik — optimisation, applied AI & decision systems"
         description={`${TAGLINE} Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.`}
         path="/"
         type="profile"

@@ -29,7 +29,7 @@ const person = {
   name: 'Yiğit Çelik',
   url: SITE,
   jobTitle: 'Industrial engineering student · optimisation & applied AI',
-  description: 'Optimisation and applied AI for small manufacturers, measured on their own data.',
+  description: 'Optimisation, applied AI and decision systems for operations, measured on real data.',
   knowsAbout: ['Operations research', 'Optimisation', 'Applied AI engineering', 'Machine learning', 'Decision science (MCDM)', 'Industrial engineering', 'Parametric CAD'],
   address: { '@type': 'PostalAddress', addressLocality: 'Manisa', addressCountry: 'TR' },
   sameAs: ['https://github.com/yigitckk', 'https://www.linkedin.com/in/yigitck/', 'https://x.com/yigitopt'],
@@ -74,9 +74,9 @@ const add = (r, lastmod) => routes.push({ loc: SITE + (r === '/' ? '/' : r), las
 
 const homeMeta = {
   route: '/',
-  title: 'Yiğit Çelik — optimisation & applied AI for small manufacturers',
+  title: 'Yiğit Çelik — optimisation, applied AI & decision systems',
   description:
-    'Optimisation and applied AI for small manufacturers, measured on their own data. Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.',
+    'Optimisation, applied AI and decision systems for operations, measured on real data. Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.',
   image: '/images/og/home.png',
   type: 'profile',
   jsonLd: person,
@@ -145,7 +145,7 @@ add('/now', JSON.parse(fs.readFileSync(path.join(root, 'src/data/now.json'), 'ut
 render({
   route: '/ideas',
   title: 'Ideas & directions — Yiğit Çelik',
-  description: 'Tools, measured studies, research directions and business-model notes around optimisation and applied AI for small manufacturers — each with an honest status: exploring, building or shipped.',
+  description: 'Tools, measured studies, research directions and business-model notes around optimisation, applied AI and decision systems — each with an honest status: exploring, building or shipped.',
   image: '/images/og/ideas.png',
 });
 add('/ideas', JSON.parse(fs.readFileSync(path.join(root, 'src/data/ideas.json'), 'utf8')).updated);

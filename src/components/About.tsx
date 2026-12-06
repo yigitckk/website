@@ -6,7 +6,7 @@ import { Box, Typography, Button, Stack, Link as MuiLink } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 
-export const TAGLINE = 'Optimisation and applied AI for small manufacturers, measured on their own data.';
+export const TAGLINE = 'Optimisation, applied AI and decision systems for operations, measured on real data.';
 
 /** Inline link: SPA routes go through the router; static /tools/ and /demos/ pages need a plain <a>. */
 const L: React.FC<{ to: string; children: React.ReactNode }> = ({ to, children }) => {
@@ -114,10 +114,10 @@ const About: React.FC = () => {
         </Typography>
 
         <Typography variant="body1" sx={{ color: theme.palette.text.secondary, lineHeight: 1.8, fontSize: { xs: '0.95rem', sm: '1rem' }, mb: 4 }}>
-          Right now that work runs through sign and laser shops: free <L to="/tools/sheet-nesting/">sheet-nesting</L> and{' '}
+          My first public work came from sign and laser shops: free <L to="/tools/sheet-nesting/">sheet-nesting</L> and{' '}
           <L to="/tools/cut-list/">cut-list</L> tools, measured material &amp; quote audits, and 3D sign mockups with fabrication files. From February 2027 I'm doing optimisation, ML and
-          decision-science research at FCT NOVA in Lisbon, and I'm open to forward-deployed and applied-AI work on manufacturing and
-          operations problems.
+          decision-science research at FCT NOVA in Lisbon, and I'm open to forward-deployed, applied-AI, optimisation and data roles on operations problems,
+          from a single workshop to platform-scale logistics, retail, fintech and manufacturing.
         </Typography>
 
         <Stack direction="row" flexWrap="wrap" gap={1.25}>
