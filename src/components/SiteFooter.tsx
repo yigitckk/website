@@ -40,7 +40,7 @@ const SiteFooter: React.FC = () => {
           )}
         </Box>
         <Typography variant="caption" sx={{ color: theme.palette.text.secondary, lineHeight: 1.5 }}>
-          Yiğit Çelik · applied AI &amp; ML for manufacturing decisions · Manisa, TR → Lisbon, PT (Feb 2027)
+          Yiğit Çelik · applied AI &amp; ML · AI agent systems · Manisa, TR → Lisbon, PT (Feb 2027)
         </Typography>
       </Box>
       <AnnealingField />

@@ -16,17 +16,18 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
 
 ## 1. Positioning (use these words; keep them in sync)
 
-- **Identity (frozen until June 2027, Obsidian `Kimlik_ML_AI_Muhendisi_Uretim_2026-12-10`):** applied AI/ML for manufacturing
-  and supply-chain decisions. Industrial engineering is the lens; optimisation is a tool inside the work, never the headline.
-- **Tagline:** *Applied AI and ML for manufacturing decisions, measured on real data.*
+- **Identity (owner's call, 2026-12-11):** applied AI & ML engineer, currently working on AI agent systems. Not limited to
+  manufacturing: manufacturing is where the first public work came from (proof), not the boundary. Industrial engineering is
+  the lens; optimisation is a tool inside the work, never the headline.
+- **Tagline:** *Applied AI and ML: forecasting, optimisation and AI agent systems, measured on real data.*
   Lives in `src/components/About.tsx` (`TAGLINE`), `src/components/Seo.tsx`, `scripts/postbuild.js` (home meta),
   `public/index.html`, `scripts/og_images.py`. Change all together and re-run `python3 scripts/og_images.py home`.
-- **Hero (home, `HERO` in About.tsx):** headline *Measured AI for factory decisions* + "I'm Yiğit Çelik. I study industrial
-  engineering and build applied AI and ML for manufacturing: forecasting, cutting, scheduling and stock decisions, each
-  tested against an honest baseline." + one sentence on tools and Lisbon. Pattern: what I build + what is different about
+- **Hero (home, `HERO` in About.tsx):** headline *Building AI systems you can check* + "I'm Yiğit Çelik. I study industrial
+  engineering and build applied AI and ML: forecasting models, optimisation, and lately AI agent systems, each tested
+  against an honest baseline or an evaluation set." + one sentence on tools and Lisbon. Pattern: what I build + what is different about
   it, then who I am, in ≤ 60 words. No adjectives about myself.
 - **How I work (`/about`, in this order):** problem → discovery → model → measured result → tool.
-- **Focus areas:** applied AI & ML engineering · manufacturing & supply-chain decisions · optimisation and simulation (the
+- **Focus areas:** applied AI & ML engineering · AI agent systems · operations decisions · optimisation and simulation (the
   toolbox) · decision science / MCDM · ML engineering (next) · R&D (NOVA FCT, Lisbon, from Feb 2027).
 - **Offers today:** measured material & quote audit (first five shops free, for an anonymised case) · free sheet-nesting
   tool · 3D sign mockups + fabrication DXF · listing image sets / room renders · CAD automation.

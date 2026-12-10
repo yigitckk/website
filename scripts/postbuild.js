@@ -28,8 +28,8 @@ const person = {
   '@type': 'Person',
   name: 'Yiğit Çelik',
   url: SITE,
-  jobTitle: 'Industrial engineering student · applied AI & ML for manufacturing',
-  description: 'Applied AI and ML for manufacturing decisions, measured on real data.',
+  jobTitle: 'Industrial engineering student · applied AI & ML engineer',
+  description: 'Applied AI and ML: forecasting, optimisation and AI agent systems, measured on real data.',
   knowsAbout: ['Applied AI engineering', 'Machine learning', 'Forecasting', 'Operations research', 'Optimisation', 'Industrial engineering', 'Decision science (MCDM)'],
   address: { '@type': 'PostalAddress', addressLocality: 'Manisa', addressCountry: 'TR' },
   sameAs: ['https://github.com/yigitckk', 'https://www.linkedin.com/in/yigitck/'],
@@ -74,9 +74,9 @@ const add = (r, lastmod) => routes.push({ loc: SITE + (r === '/' ? '/' : r), las
 
 const homeMeta = {
   route: '/',
-  title: 'Yiğit Çelik — measured AI for factory decisions',
+  title: 'Yiğit Çelik — applied AI & ML, measured',
   description:
-    'Applied AI and ML for manufacturing decisions, measured on real data. Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in forecasting, cutting, scheduling, simulation and RAG.',
+    'Applied AI and ML: forecasting, optimisation and AI agent systems, measured on real data. Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in forecasting, cutting, scheduling, simulation and RAG.',
   image: '/images/og/home.png',
   type: 'profile',
   jsonLd: person,
@@ -194,7 +194,7 @@ add('/education');
 render({
   route: '/about',
   title: 'How I work — Yiğit Çelik',
-  description: 'Problem → discovery → model → measured result → tool, and the areas I work in: applied AI and ML, manufacturing decisions, optimisation, decision science.',
+  description: 'Problem → discovery → model → measured result → tool, and the areas I work in: applied AI and ML, AI agent systems, optimisation, decision science.',
 });
 add('/about');
 

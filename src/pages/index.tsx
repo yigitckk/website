@@ -298,7 +298,7 @@ const HomePage: React.FC = () => {
   return (
     <Box>
       <Seo
-        title="Yiğit Çelik — measured AI for factory decisions"
+        title="Yiğit Çelik — applied AI & ML, measured"
         description={`${TAGLINE} Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in forecasting, cutting, scheduling, simulation and RAG.`}
         path="/"
         type="profile"

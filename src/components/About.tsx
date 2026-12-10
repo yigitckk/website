@@ -8,14 +8,14 @@ import Seo from './Seo';
 import { Link as RouterLink } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 
-export const TAGLINE = 'Applied AI and ML for manufacturing decisions, measured on real data.';
+export const TAGLINE = 'Applied AI and ML: forecasting, optimisation and AI agent systems, measured on real data.';
 
 /** Home hero: a headline that says what I build and what is different about it, then who I am in two sentences. */
 export const HERO = {
-  headline: 'Measured AI for factory decisions',
+  headline: 'Building AI systems you can check',
   intro:
-    "I'm Yiğit Çelik. I study industrial engineering and build applied AI and ML for manufacturing: forecasting, cutting, scheduling and stock decisions, each tested against an honest baseline.",
-  more: 'I ship small free tools along the way, and from February 2027 I do this as research at NOVA FCT in Lisbon.',
+    "I'm Yiğit Çelik. I study industrial engineering and build applied AI and ML: forecasting models, optimisation, and lately AI agent systems, each tested against an honest baseline or an evaluation set.",
+  more: 'My first public work came from manufacturing; I ship small free tools along the way, and from February 2027 I do research at NOVA FCT in Lisbon.',
 };
 
 /** Inline link: SPA routes go through the router; static /tools/ and /demos/ pages need a plain <a>. */
@@ -86,8 +86,9 @@ const steps: { title: string; body: React.ReactNode }[] = [
 ];
 
 const focus: { label: string; status: 'active' | 'next'; note: string }[] = [
-  { label: 'Applied AI & ML engineering', status: 'active', note: 'forecasting, LLM tools with an evaluation set, agents that hand the maths to a solver' },
-  { label: 'Manufacturing & supply-chain decisions', status: 'active', note: 'cutting, scheduling, stock and capacity: the industrial-engineering lens' },
+  { label: 'Applied AI & ML engineering', status: 'active', note: 'forecasting, retrieval, LLM tools with an evaluation set' },
+  { label: 'AI agent systems', status: 'active', note: 'agents with tools, evaluation and tracing; agents that hand the maths to a solver' },
+  { label: 'Operations decisions', status: 'active', note: 'cutting, scheduling, stock and capacity; manufacturing is where my first public work came from, not a limit' },
   { label: 'Optimisation and simulation (the toolbox)', status: 'active', note: 'LP/MILP, CP-SAT, column generation, metaheuristics, discrete-event simulation' },
   { label: 'Decision science / MCDM', status: 'active', note: 'TOPSIS, AHP, VIKOR, with the weights and their sensitivity in the open' },
   { label: 'ML engineering (MLOps)', status: 'next', note: 'pipelines with tests, deployment and drift monitoring around a forecasting model' },
@@ -102,7 +103,7 @@ const About: React.FC = () => {
     <Box sx={{ width: '100%', py: theme.spacing(4) }}>
       <Seo
         title="How I work — Yiğit Çelik"
-        description="Problem → discovery → model → measured result → tool, and the areas I work in: applied AI and ML, manufacturing decisions, optimisation, decision science."
+        description="Problem → discovery → model → measured result → tool, and the areas I work in: applied AI and ML, AI agent systems, optimisation, decision science."
         path="/about"
       />
       <Box sx={{ mb: theme.spacing(5) }}>
