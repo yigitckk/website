@@ -1,12 +1,22 @@
 // src/components/About.tsx
-// Home hero + "How I work" + focus areas. The tagline is mirrored in scripts/postbuild.js (home meta),
-// public/index.html, scripts/og_images.py and docs/BRAND_STANDARD.md (§ Positioning) — change them together.
+// /about: "How I work" + focus areas. TAGLINE and HERO (the home hero) live here too; the tagline is mirrored in
+// scripts/postbuild.js (home meta), public/index.html, src/components/Seo.tsx, scripts/og_images.py and
+// docs/BRAND_STANDARD.md (§1 Positioning) — change them together.
 import React from 'react';
-import { Box, Typography, Button, Stack, Link as MuiLink } from '@mui/material';
+import { Box, Typography, Link as MuiLink } from '@mui/material';
+import Seo from './Seo';
 import { Link as RouterLink } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 
-export const TAGLINE = 'Optimisation, applied AI and decision systems for operations, measured on real data.';
+export const TAGLINE = 'Applied AI and ML for manufacturing decisions, measured on real data.';
+
+/** Home hero: a headline that says what I build and what is different about it, then who I am in two sentences. */
+export const HERO = {
+  headline: 'Measured AI for factory decisions',
+  intro:
+    "I'm Yiğit Çelik. I study industrial engineering and build applied AI and ML for manufacturing: forecasting, cutting, scheduling and stock decisions, each tested against an honest baseline.",
+  more: 'I ship small free tools along the way, and from February 2027 I do this as research at NOVA FCT in Lisbon.',
+};
 
 /** Inline link: SPA routes go through the router; static /tools/ and /demos/ pages need a plain <a>. */
 const L: React.FC<{ to: string; children: React.ReactNode }> = ({ to, children }) => {
@@ -76,12 +86,12 @@ const steps: { title: string; body: React.ReactNode }[] = [
 ];
 
 const focus: { label: string; status: 'active' | 'next'; note: string }[] = [
-  { label: 'Operations research & optimisation', status: 'active', note: 'cutting & packing, scheduling, routing, simulation, metaheuristics' },
-  { label: 'Applied AI engineering (forward-deployed)', status: 'active', note: 'discovery with the people doing the work, messy data, a system that passes an evaluation' },
-  { label: 'Industrial engineering', status: 'active', note: 'capacity, shop-floor problems, parametric CAD and fabrication files' },
+  { label: 'Applied AI & ML engineering', status: 'active', note: 'forecasting, LLM tools with an evaluation set, agents that hand the maths to a solver' },
+  { label: 'Manufacturing & supply-chain decisions', status: 'active', note: 'cutting, scheduling, stock and capacity: the industrial-engineering lens' },
+  { label: 'Optimisation and simulation (the toolbox)', status: 'active', note: 'LP/MILP, CP-SAT, column generation, metaheuristics, discrete-event simulation' },
   { label: 'Decision science / MCDM', status: 'active', note: 'TOPSIS, AHP, VIKOR, with the weights and their sensitivity in the open' },
-  { label: 'Data & ML engineering', status: 'next', note: 'forecasting, pipelines with quality gates, honest baselines' },
-  { label: 'R&D', status: 'next', note: 'research semester at FCT NOVA from February 2027: cutting & packing on real shop data' },
+  { label: 'ML engineering (MLOps)', status: 'next', note: 'pipelines with tests, deployment and drift monitoring around a forecasting model' },
+  { label: 'R&D', status: 'next', note: 'research term at NOVA FCT from February 2027, on real shop data' },
 ];
 
 const About: React.FC = () => {
@@ -90,53 +100,24 @@ const About: React.FC = () => {
 
   return (
     <Box sx={{ width: '100%', py: theme.spacing(4) }}>
-      {/* Hero */}
-      <Box sx={{ mb: theme.spacing(6) }}>
-        <Typography
-          variant="h3"
-          component="h1"
-          sx={{ fontWeight: 700, fontSize: { xs: '1.9rem', sm: '2.5rem' }, letterSpacing: '-0.02em', color: theme.palette.text.primary, mb: 1 }}
-        >
-          Yiğit Çelik
+      <Seo
+        title="How I work — Yiğit Çelik"
+        description="Problem → discovery → model → measured result → tool, and the areas I work in: applied AI and ML, manufacturing decisions, optimisation, decision science."
+        path="/about"
+      />
+      <Box sx={{ mb: theme.spacing(5) }}>
+        <Typography component="h1" sx={{ fontWeight: 600, fontSize: { xs: '1.6rem', sm: '2rem' }, letterSpacing: '-0.02em', mb: 1.5 }}>
+          How I work
         </Typography>
-
-        <Typography
-          component="p"
-          sx={{ color: theme.palette.text.primary, fontWeight: 500, mb: 3, fontSize: { xs: '1.1rem', sm: '1.25rem' }, lineHeight: 1.45, maxWidth: 620 }}
-        >
-          {TAGLINE}
+        <Typography sx={{ color: theme.palette.text.secondary, lineHeight: 1.8, fontSize: { xs: '0.95rem', sm: '1rem' }, maxWidth: 620 }}>
+          {HERO.intro} The same five steps run through every project on this site, and each step points at a piece of work that shows it.
         </Typography>
-
-        <Typography variant="body1" sx={{ color: theme.palette.text.primary, lineHeight: 1.8, fontSize: { xs: '0.95rem', sm: '1rem' }, mb: 2 }}>
-          I'm an industrial-engineering student (PAU, Türkiye) who builds measured software for operations decisions: nesting and
-          cutting stock, queueing and simulation, forecasting audits and multi-criteria selection, plus the LLM tooling around them.
-          Each project starts from a real process and its data, states a baseline, and reports what changed and where it breaks.
-        </Typography>
-
-        <Typography variant="body1" sx={{ color: theme.palette.text.secondary, lineHeight: 1.8, fontSize: { xs: '0.95rem', sm: '1rem' }, mb: 4 }}>
-          My first public work came from sign and laser shops: free <L to="/tools/sheet-nesting/">sheet-nesting</L> and{' '}
-          <L to="/tools/cut-list/">cut-list</L> tools, measured material &amp; quote audits, and 3D sign mockups with fabrication files. From February 2027 I'm doing optimisation, ML and
-          decision-science research at FCT NOVA in Lisbon, and I'm open to forward-deployed, applied-AI, optimisation and data roles on operations problems,
-          from a single workshop to platform-scale logistics, retail, fintech and manufacturing.
-        </Typography>
-
-        <Stack direction="row" flexWrap="wrap" gap={1.25}>
-          <Button variant="contained" component={RouterLink} to="/tools">
-            Try the free tools
-          </Button>
-          <Button variant="outlined" component={RouterLink} to="/#audit">
-            Material &amp; quote audit
-          </Button>
-          <Button variant="text" component={RouterLink} to="/blog">
-            Read the case studies
-          </Button>
-        </Stack>
       </Box>
 
       {/* How I work */}
       <Box component="section" id="how-i-work" sx={{ mb: theme.spacing(6), scrollMarginTop: '88px' }}>
         <Typography variant="overline" component="h2" sx={label}>
-          How I work
+          The five steps
         </Typography>
         <Box
           component="ol"

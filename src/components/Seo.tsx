@@ -46,9 +46,9 @@ export const personJsonLd = {
   '@type': 'Person',
   name: 'Yiğit Çelik',
   url: SITE_URL,
-  jobTitle: 'Industrial engineering student · optimisation & applied AI',
-  description: 'Optimisation, applied AI and decision systems for operations, measured on real data.',
-  knowsAbout: ['Operations research', 'Optimisation', 'Applied AI engineering', 'Machine learning', 'Decision science (MCDM)', 'Industrial engineering', 'Parametric CAD'],
+  jobTitle: 'Industrial engineering student · applied AI & ML for manufacturing',
+  description: 'Applied AI and ML for manufacturing decisions, measured on real data.',
+  knowsAbout: ['Applied AI engineering', 'Machine learning', 'Forecasting', 'Operations research', 'Optimisation', 'Industrial engineering', 'Decision science (MCDM)'],
   address: { '@type': 'PostalAddress', addressLocality: 'Manisa', addressCountry: 'TR' },
-  sameAs: ['https://github.com/yigitckk', 'https://www.linkedin.com/in/yigitck/', 'https://x.com/yigitopt'],
+  sameAs: ['https://github.com/yigitckk', 'https://www.linkedin.com/in/yigitck/'],
 };

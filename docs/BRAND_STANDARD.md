@@ -1,6 +1,6 @@
 # yigitc.tech — Brand & UX quality standard
 
-Binding for the React site, `public/tools/*` and `public/demos/*`. Version 2026-12-05.
+Binding for the React site, `public/tools/*` and `public/demos/*`. Version 2026-12-11 (home redesign: floating nav, quiet hero, project marquee, /highlights, annealing footer field).
 Turkish summary + operations checklist: Obsidian `👑 Sovereign Empire/Marka_ve_Kalite_Standardi_2026-12-05.md`.
 Machine checks: `python3 scripts/check_brand.py` (§12). If this file and the code disagree, fix one of them in the same commit.
 
@@ -16,19 +16,26 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
 
 ## 1. Positioning (use these words; keep them in sync)
 
-- **Tagline:** *Optimisation and applied AI for small manufacturers, measured on their own data.*
-  Lives in `src/components/About.tsx` (`TAGLINE`), `scripts/postbuild.js` (home meta), `public/index.html`,
-  `scripts/og_images.py`. Change all four together and re-run `python3 scripts/og_images.py`.
-- **One-paragraph version (hero):** I'm an industrial-engineering student who builds measured software for operations
-  decisions: nesting and cutting stock, queueing and simulation, forecasting audits and multi-criteria selection, plus the
-  LLM tooling around them. Each project starts from a real process and its data, states a baseline, and reports what
-  changed and where it breaks.
-- **How I work (home section, in this order):** problem → discovery → model → measured result → tool.
-- **Focus areas:** operations research & optimisation (incl. metaheuristics) · applied AI engineering (forward-deployed) ·
-  industrial engineering · decision science / MCDM · data & ML engineering · R&D (FCT NOVA, Lisbon, from Feb 2027).
+- **Identity (frozen until June 2027, Obsidian `Kimlik_ML_AI_Muhendisi_Uretim_2026-12-10`):** applied AI/ML for manufacturing
+  and supply-chain decisions. Industrial engineering is the lens; optimisation is a tool inside the work, never the headline.
+- **Tagline:** *Applied AI and ML for manufacturing decisions, measured on real data.*
+  Lives in `src/components/About.tsx` (`TAGLINE`), `src/components/Seo.tsx`, `scripts/postbuild.js` (home meta),
+  `public/index.html`, `scripts/og_images.py`. Change all together and re-run `python3 scripts/og_images.py home`.
+- **Hero (home, `HERO` in About.tsx):** headline *Measured AI for factory decisions* + "I'm Yiğit Çelik. I study industrial
+  engineering and build applied AI and ML for manufacturing: forecasting, cutting, scheduling and stock decisions, each
+  tested against an honest baseline." + one sentence on tools and Lisbon. Pattern: what I build + what is different about
+  it, then who I am, in ≤ 60 words. No adjectives about myself.
+- **How I work (`/about`, in this order):** problem → discovery → model → measured result → tool.
+- **Focus areas:** applied AI & ML engineering · manufacturing & supply-chain decisions · optimisation and simulation (the
+  toolbox) · decision science / MCDM · ML engineering (next) · R&D (NOVA FCT, Lisbon, from Feb 2027).
 - **Offers today:** measured material & quote audit (first five shops free, for an anonymised case) · free sheet-nesting
   tool · 3D sign mockups + fabrication DXF · listing image sets / room renders · CAD automation.
-- `/now` = this season (dated). `/ideas` = everything else, each with a status. Home = positioning + evidence + offer.
+- `/now` = this season (dated). `/ideas` = everything else, each with a status. `/highlights` = sourced record
+  (`src/data/highlights.ts`: every entry links to its proof; "CV" when that is the only source; counts computed, not typed).
+- **Home, in this order:** hero → Things I build (two slow marquee rows of real covers, pause on hover, static under
+  reduced motion) → Measured results (5 rows) → Writing (6 latest, title + summary + month) → audit offer → Open source →
+  Highlights (5 latest) → Get in touch. Sections are separated by a 1 px divider, headed by a plain 1 rem label with a
+  muted "See all N" link on the right; rows are title + one muted line + right-aligned date/tag, no cards.
 
 ## 2. Voice and writing
 
@@ -123,7 +130,8 @@ focus ring) ≥ 3:1; `series-2` never carries text. React theme = `src/App.tsx`;
 - **CTA:** one primary button per section. The audit card is the only element with a coloured (`primary`) border.
   E-mail CTAs are `mailto:` with a subject line.
 - **Status chip:** small outlined pill: `exploring` muted · `building` info blue (MUI `secondary`) · `shipped` primary amber.
-- **Footer:** same links everywhere (Now · Writing · Projects · Tools · Ideas · Nesting tool · Cut list tool · Contact). Every post ends with
+- **Nav:** floating 800 px bar, 12 px radius, wordmark `yigitc` + amber block caret (blinks; static under reduced motion), Writing · Projects · Tools · Highlights · Now, GitHub/LinkedIn/email icons (≥ 900 px), theme toggle. X is left out while the account is deactivated.
+- **Footer:** same links everywhere (Now · Writing · Projects · Tools · Ideas · Highlights · How I work · Nesting tool · Cut list tool · Contact), then the annealing dot field (§10). Every post ends with
   contact + onward links (rendered by `MarkdownPage.tsx`).
 
 ## 7. Tools and demos
@@ -208,7 +216,11 @@ token block from §4; honours `?theme=light|dark`; seeded randomness with the se
 
 - Contrast per §4. Visible focus ring on every interactive element (`:focus-visible`, 2 px `info`).
 - Everything works by keyboard: upload zone opens on Enter/Space, sliders are native `<input type=range>`.
-- `prefers-reduced-motion` turns off transitions; no auto-playing motion.
+- `prefers-reduced-motion` turns off transitions and all motion. **Allowed ambient motion, nothing else:** (1) the footer
+  annealing field (`AnnealingField.tsx`: dithered contour dots in `info` blue, simulated-annealing walkers in amber,
+  aria-hidden, ~30 fps, runs only while on screen and while the tab is visible, one still frame under reduced motion,
+  pointer drops a basin); (2) the home project marquee (pauses on hover/focus, becomes a static scroll row under reduced
+  motion); (3) the nav caret blink. No motion in tools, demos or posts beyond what a demo's own controls start.
 - Colour is never the only signal: pass/fail also has a word or icon; chart series also differ by dash or label.
 - `lang="en"`, one h1, landmark elements (`header`, `main`/`section`, `footer`), labelled form fields, `title` on iframes.
 - Touch targets ≥ 36 px on mobile; no horizontal scroll at 390 px (wide tables scroll inside an `overflow-x:auto` wrapper).

@@ -1,88 +1,113 @@
-// src/components/Contact.tsx
-import React from 'react';
-import { Box, Typography, Link } from '@mui/material';
+// src/components/Contact.tsx — "Get in touch": one row per channel, email first with a Copy button.
+// X is not listed while the account is deactivated (Dec 2026); add it back here and in Seo/postbuild sameAs when it returns.
+import React, { useState } from 'react';
+import { Box, Typography, Link, ButtonBase } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import TwitterIcon from '@mui/icons-material/Twitter';
-import EmailIcon from '@mui/icons-material/Email';
-import DescriptionIcon from '@mui/icons-material/Description';
+import MailOutlineIcon from '@mui/icons-material/MailOutline';
+import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+import NorthEastIcon from '@mui/icons-material/NorthEast';
 import { useTheme } from '@mui/material/styles';
 
 export const CONTACT_EMAIL = 'yigitcelik798@gmail.com';
 
 const links = [
-  { label: 'Email', href: `mailto:${CONTACT_EMAIL}`, icon: <EmailIcon fontSize="small" />, handle: CONTACT_EMAIL },
-  { label: 'GitHub', href: 'https://github.com/yigitckk', icon: <GitHubIcon fontSize="small" />, handle: 'github.com/yigitckk' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yigitck/', icon: <LinkedInIcon fontSize="small" />, handle: 'linkedin.com/in/yigitck' },
-  { label: 'X / Twitter', href: 'https://x.com/yigitopt', icon: <TwitterIcon fontSize="small" />, handle: '@yigitopt' },
+  { label: 'GitHub', href: 'https://github.com/yigitckk', icon: <GitHubIcon sx={{ fontSize: 16 }} />, handle: '@yigitckk' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yigitck/', icon: <LinkedInIcon sx={{ fontSize: 17 }} />, handle: 'yigitck' },
   {
     label: 'CV (PDF)',
     href: 'https://github.com/yigitckk/aboutMe/blob/main/YiğitÇelikcv.pdf',
-    icon: <DescriptionIcon fontSize="small" />,
-    handle: 'github.com/yigitckk/aboutMe',
+    icon: <DescriptionOutlinedIcon sx={{ fontSize: 17 }} />,
+    handle: 'Curriculum vitae',
   },
-  { label: 'University email', href: 'mailto:ycelik221@posta.pau.edu.tr', icon: <EmailIcon fontSize="small" />, handle: 'ycelik221@posta.pau.edu.tr' },
 ];
 
-const Contact: React.FC = () => {
+const Contact: React.FC<{ title?: string }> = ({ title = 'Get in touch' }) => {
   const theme = useTheme();
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
+    }
+  };
+
+  const iconBox = (icon: React.ReactNode) => (
+    <Box
+      sx={{
+        width: 30,
+        height: 30,
+        borderRadius: '7px',
+        border: `1px solid ${theme.palette.divider}`,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: theme.palette.text.secondary,
+        flexShrink: 0,
+      }}
+    >
+      {icon}
+    </Box>
+  );
+
+  const rowSx = { display: 'flex', alignItems: 'center', gap: 1.5, py: 1.25 };
+  const name = { fontSize: '0.95rem', color: theme.palette.text.primary, lineHeight: 1.3 };
+  const sub = { fontSize: '0.78rem', color: theme.palette.text.secondary, lineHeight: 1.3 };
 
   return (
-    <Box component="section" sx={{ width: '100%', py: theme.spacing(4) }}>
-      <Typography variant="overline" component="h2" sx={{ color: theme.palette.text.secondary, letterSpacing: 2, fontWeight: 700, display: 'block', mb: 1 }}>
-        Contact
+    <Box component="section" sx={{ width: '100%' }}>
+      <Typography component="h2" sx={{ fontSize: '1rem', fontWeight: 500, mb: 1 }}>
+        {title}
       </Typography>
-      <Typography variant="body2" sx={{ color: theme.palette.text.secondary, mb: 2.5, lineHeight: 1.7 }}>
-        Email is fastest. For sign or nesting work, attach a DXF, a photo or the dimensions. For research or roles in optimisation and
-        applied AI, a line about the problem is enough.
+      <Typography sx={{ color: theme.palette.text.secondary, mb: 2, lineHeight: 1.7, fontSize: '0.95rem', maxWidth: 560 }}>
+        Email reaches me fastest: a project, a role, a question about something I wrote. For shop work, attach a DXF or the dimensions.
+        Based in Manisa, Türkiye; in Lisbon from February 2027.
       </Typography>
 
-      <Box
-        component="ul"
-        sx={{
-          listStyle: 'none',
-          p: 0,
-          m: 0,
-          border: `1px solid ${theme.palette.divider}`,
-          borderRadius: 2,
-          backgroundColor: theme.palette.background.paper,
-          overflow: 'hidden',
-        }}
-      >
-        {links.map(({ label, href, icon, handle }, i) => (
-          <Box component="li" key={label} sx={{ borderTop: i === 0 ? 'none' : `1px solid ${theme.palette.divider}` }}>
-            <Link
-              href={href}
-              target={href.startsWith('mailto:') ? undefined : '_blank'}
-              rel="noopener noreferrer"
-              underline="none"
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 2,
-                px: 2,
-                py: 1.5,
-                color: theme.palette.text.primary,
-                '&:hover': { color: theme.palette.primary.main },
-              }}
-            >
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <Box sx={{ color: theme.palette.primary.main, display: 'flex', alignItems: 'center' }}>{icon}</Box>
-                <Typography variant="body2" sx={{ fontWeight: 600, color: 'inherit' }}>
-                  {label}
-                </Typography>
+      <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+        {links.map(({ label, href, icon, handle }) => (
+          <Box component="li" key={label}>
+            <Link href={href} target="_blank" rel="noopener noreferrer" underline="none" sx={{ ...rowSx, '&:hover .arrow': { color: theme.palette.text.primary } }}>
+              {iconBox(icon)}
+              <Box sx={{ flex: 1, minWidth: 0 }}>
+                <Typography sx={name}>{handle}</Typography>
+                <Typography sx={sub}>{label}</Typography>
               </Box>
-              <Typography
-                variant="caption"
-                sx={{ color: theme.palette.text.secondary, fontFamily: 'monospace', overflowWrap: 'anywhere', textAlign: 'right' }}
-              >
-                {handle}
-              </Typography>
+              <NorthEastIcon className="arrow" sx={{ fontSize: 14, color: theme.palette.text.secondary }} />
             </Link>
           </Box>
         ))}
+        <Box component="li" sx={rowSx}>
+          {iconBox(<MailOutlineIcon sx={{ fontSize: 17 }} />)}
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Link href={`mailto:${CONTACT_EMAIL}`} underline="hover" sx={{ ...name, display: 'block', overflowWrap: 'anywhere' }}>
+              {CONTACT_EMAIL}
+            </Link>
+            <Typography sx={sub}>Email</Typography>
+          </Box>
+          <ButtonBase
+            onClick={copy}
+            sx={{
+              fontSize: '0.75rem',
+              px: 1,
+              py: 0.4,
+              borderRadius: '6px',
+              border: `1px solid ${theme.palette.divider}`,
+              color: theme.palette.text.secondary,
+              '&:hover': { color: theme.palette.text.primary },
+            }}
+          >
+            {copied ? 'Copied' : 'Copy'}
+          </ButtonBase>
+        </Box>
       </Box>
+      <Typography aria-live="polite" sx={{ position: 'absolute', left: -9999 }}>
+        {copied ? 'Email address copied' : ''}
+      </Typography>
     </Box>
   );
 };

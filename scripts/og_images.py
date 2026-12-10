@@ -16,8 +16,8 @@ MARK = """<svg viewBox="0 0 32 32" width="64" height="64"><rect width="32" heigh
 <path d="M5.5 8.5 10 15l4.5-6.5M10 15v8.5"/><path d="M26.5 11.2a5.6 6.4 0 1 0 0 8.6"/><path d="M22 22.6v1.6l-1.6 1.6"/></g></svg>"""
 
 CARDS = {
-    "home": ("Yiğit Çelik", "Optimisation, applied AI and decision systems for operations, measured on real data.",
-             "Nesting · simulation · forecasting · RAG · MCDM"),
+    "home": ("Yiğit Çelik", "Applied AI and ML for manufacturing decisions, measured on real data.",
+             "Forecasting · cutting · scheduling · stock — tested against a baseline"),
     "now": ("Now", "Launching a free sheet-nesting tool, measured material & quote audits, a weekly optimisation / applied-AI ladder, and research in Lisbon.",
             "Updated December 2026"),
     "ideas": ("Ideas & directions", "Tools, measured studies and research directions for operations — each marked exploring, building or shipped.",
