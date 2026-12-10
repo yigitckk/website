@@ -28,11 +28,11 @@ const person = {
   '@type': 'Person',
   name: 'Yiğit Çelik',
   url: SITE,
-  jobTitle: 'Industrial engineering student · optimisation & applied AI',
-  description: 'Optimisation, applied AI and decision systems for operations, measured on real data.',
-  knowsAbout: ['Operations research', 'Optimisation', 'Applied AI engineering', 'Machine learning', 'Decision science (MCDM)', 'Industrial engineering', 'Parametric CAD'],
+  jobTitle: 'Industrial engineering student · applied AI & ML engineer',
+  description: 'Applied AI and ML: forecasting, optimisation and AI agent systems, measured on real data.',
+  knowsAbout: ['Applied AI engineering', 'Machine learning', 'Forecasting', 'Operations research', 'Optimisation', 'Industrial engineering', 'Decision science (MCDM)'],
   address: { '@type': 'PostalAddress', addressLocality: 'Manisa', addressCountry: 'TR' },
-  sameAs: ['https://github.com/yigitckk', 'https://www.linkedin.com/in/yigitck/', 'https://x.com/yigitopt'],
+  sameAs: ['https://github.com/yigitckk', 'https://www.linkedin.com/in/yigitck/'],
 };
 
 function render({ route, title, description, image, type = 'website', jsonLd }) {
@@ -74,9 +74,9 @@ const add = (r, lastmod) => routes.push({ loc: SITE + (r === '/' ? '/' : r), las
 
 const homeMeta = {
   route: '/',
-  title: 'Yiğit Çelik — optimisation, applied AI & decision systems',
+  title: 'Yiğit Çelik — applied AI & ML, measured',
   description:
-    'Optimisation, applied AI and decision systems for operations, measured on real data. Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.',
+    'Applied AI and ML: forecasting, optimisation and AI agent systems, measured on real data. Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in forecasting, cutting, scheduling, simulation and RAG.',
   image: '/images/og/home.png',
   type: 'profile',
   jsonLd: person,
@@ -176,6 +176,27 @@ render({
   image: '/images/projects/sheet-nesting-tool/og.jpg',
 });
 add('/tools');
+
+render({
+  route: '/highlights',
+  title: 'Highlights — Yiğit Çelik',
+  description: 'A sourced record of what I have shipped, written and studied: free tools, measured write-ups, open-source repositories and study. Every entry links to the thing it describes.',
+});
+add('/highlights');
+
+render({
+  route: '/education',
+  title: 'Education — Yiğit Çelik',
+  description: 'Industrial Engineering & Management at Pamukkale University and an exchange year at Białystok University of Technology.',
+});
+add('/education');
+
+render({
+  route: '/about',
+  title: 'How I work — Yiğit Çelik',
+  description: 'Problem → discovery → model → measured result → tool, and the areas I work in: applied AI and ML, AI agent systems, optimisation, decision science.',
+});
+add('/about');
 
 // static tools (plain HTML under public/, not SPA routes)
 add('/tools/sheet-nesting/');

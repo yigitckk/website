@@ -1,25 +1,20 @@
-// src/pages/index.tsx
+// src/pages/index.tsx — home: hero → things I build → measured results → writing → offer → open source → highlights → contact.
+// Layout and rhythm follow a calm one-column personal site (see Obsidian "Rol_Model_Mert_Cobanov_*" for what we took and
+// what we didn't). Numbers repeated here must match their source post (docs/BRAND_STANDARD.md §2).
 import React, { useEffect, useState } from 'react';
 import { Box, Typography, Link as MuiLink, Button } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 import frontMatter from 'front-matter';
 
-import About, { TAGLINE } from '../components/About';
-import Projects from '../components/Projects';
+import { HERO, TAGLINE } from '../components/About';
 import Contact, { CONTACT_EMAIL } from '../components/Contact';
 import Seo, { personJsonLd } from '../components/Seo';
-import { tools } from '../data/tools';
+import projectsData from '../data/projects.json';
+import { highlights, openSource } from '../data/highlights';
 
 declare const require: {
-  context(
-    path: string,
-    deep?: boolean,
-    filter?: RegExp
-  ): {
-    keys(): string[];
-    <T>(id: string): T;
-  };
+  context(path: string, deep?: boolean, filter?: RegExp): { keys(): string[]; <T>(id: string): T };
 };
 
 const markdownFiles = require.context('../blog', false, /\.md$/);
@@ -27,297 +22,367 @@ const markdownFiles = require.context('../blog', false, /\.md$/);
 interface Post {
   slug: string;
   title: string;
+  summary: string;
   uploadDate: string;
 }
 
-const SectionHead: React.FC<{ title: string; link?: { to: string; label: string; external?: boolean } }> = ({ title, link }) => {
+const isStatic = (url: string) => url.startsWith('/tools/') || url.startsWith('/demos/');
+const isExternal = (url: string) => url.startsWith('http');
+
+/** One link component for SPA routes, static pages and external URLs. */
+const SmartLink: React.FC<{ to: string; sx?: object; children: React.ReactNode; underline?: 'none' | 'hover' | 'always' }> = ({ to, sx, children, underline = 'none' }) =>
+  isExternal(to) ? (
+    <MuiLink href={to} target="_blank" rel="noopener noreferrer" underline={underline} sx={sx}>
+      {children}
+    </MuiLink>
+  ) : isStatic(to) ? (
+    <MuiLink href={to} underline={underline} sx={sx}>
+      {children}
+    </MuiLink>
+  ) : (
+    <MuiLink component={RouterLink} to={to} underline={underline} sx={sx}>
+      {children}
+    </MuiLink>
+  );
+
+const fmtMonth = (d: string) => {
+  if (/^\d{4}$/.test(d)) return d;
+  const [y, m] = d.split('-').map(Number);
+  return new Date(Date.UTC(y, (m || 1) - 1, 1)).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+};
+
+const Section: React.FC<{ id: string; title: string; link?: { to: string; label: string }; children: React.ReactNode }> = ({ id, title, link, children }) => {
   const theme = useTheme();
   return (
-    <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 2, mb: 2 }}>
-      <Typography variant="overline" component="h2" sx={{ color: theme.palette.text.secondary, letterSpacing: 2, fontWeight: 700 }}>
-        {title}
-      </Typography>
-      {link && (
-        <MuiLink
-          {...(link.external ? { href: link.to } : { component: RouterLink, to: link.to })}
-          sx={{ fontSize: '0.8rem', color: theme.palette.primary.main, fontFamily: 'monospace', whiteSpace: 'nowrap' }}
-        >
-          {link.label} →
-        </MuiLink>
-      )}
+    <Box component="section" id={id} sx={{ py: { xs: 4, sm: 5 }, borderTop: `1px solid ${theme.palette.divider}`, scrollMarginTop: '88px' }}>
+      <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 2, mb: 2.5 }}>
+        <Typography component="h2" sx={{ fontSize: '1rem', fontWeight: 500, color: theme.palette.text.primary }}>
+          {title}
+        </Typography>
+        {link && (
+          <SmartLink to={link.to} sx={{ fontSize: '0.85rem', color: theme.palette.text.secondary, whiteSpace: 'nowrap', '&:hover': { color: theme.palette.text.primary } }}>
+            {link.label}
+          </SmartLink>
+        )}
+      </Box>
+      {children}
     </Box>
   );
 };
 
-/* Curated evidence: every number here must match the linked post (see docs/BRAND_STANDARD.md, "every claim measured"). */
-const evidence: { title: string; result: string; links: { label: string; url: string }[] }[] = [
+/** A list row: title + one muted line on the left, a date or tag on the right. */
+const Row: React.FC<{ to: string; title: React.ReactNode; sub: React.ReactNode; right?: React.ReactNode }> = ({ to, title, sub, right }) => {
+  const theme = useTheme();
+  return (
+    <Box component="li" sx={{ listStyle: 'none' }}>
+      <SmartLink
+        to={to}
+        sx={{
+          display: 'flex',
+          alignItems: 'baseline',
+          justifyContent: 'space-between',
+          gap: 2,
+          py: 1.1,
+          color: 'inherit',
+          '&:hover .row-title': { color: theme.palette.primary.main },
+        }}
+      >
+        <Box sx={{ minWidth: 0, flex: 1 }}>
+          <Typography className="row-title" sx={{ fontSize: '0.95rem', color: theme.palette.text.primary, lineHeight: 1.45, transition: 'color .15s ease' }}>
+            {title}
+          </Typography>
+          <Typography
+            sx={{
+              fontSize: '0.85rem',
+              color: theme.palette.text.secondary,
+              lineHeight: 1.5,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              display: '-webkit-box',
+              WebkitLineClamp: { xs: 2, sm: 1 },
+              WebkitBoxOrient: 'vertical',
+            }}
+          >
+            {sub}
+          </Typography>
+        </Box>
+        {right && (
+          <Typography component="span" sx={{ fontSize: '0.8rem', color: theme.palette.text.secondary, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>
+            {right}
+          </Typography>
+        )}
+      </SmartLink>
+    </Box>
+  );
+};
+
+/* ---------------- Things I build: two slow marquee rows of real screenshots/renders ---------------- */
+
+type Tile = { slug: string; title: string; url: string; cover: string; alt: string; w: number; h: number };
+const tile = (slug: string, url: string, w = 1600, h = 900): Tile => {
+  const p = projectsData.projects.find((x) => x.slug === slug)!;
+  return { slug, title: p.title.split(' — ')[0], url, cover: p.cover, alt: p.coverAlt || p.title, w, h };
+};
+const rowA: Tile[] = [
+  tile('sheet-nesting-tool', '/tools/sheet-nesting/'),
+  tile('field-service-route-optimizer', '/projects/field-service-route-optimizer'),
+  tile('cut-list-tool', '/tools/cut-list/'),
+  tile('f1-strategy-lab', '/projects/f1-strategy-lab'),
+  tile('vendor-selection-mcdm', '/projects/vendor-selection-mcdm'),
+  tile('job-queue', '/projects/job-queue'),
+];
+const rowB: Tile[] = [
+  tile('signage-cad-fabrication-pipeline', '/projects/signage-cad-fabrication-pipeline'),
+  tile('halo-lit-channel-letter-sign', '/projects/halo-lit-channel-letter-sign', 1600, 899),
+  tile('hexagon-metal-logo-sign-halo-lit', '/projects/hexagon-metal-logo-sign-halo-lit', 1400, 1000),
+  tile('storefront-sign-etsy-listing-gallery', '/projects/storefront-sign-etsy-listing-gallery', 1800, 1350),
+  tile('lobby-3d-logo-sign-metal-finishes', '/projects/lobby-3d-logo-sign-metal-finishes', 1600, 1143),
+  tile('wallpaper-true-scale-room-renders', '/projects/wallpaper-true-scale-room-renders', 1800, 1200),
+];
+
+const MarqueeRow: React.FC<{ tiles: Tile[]; reverse?: boolean; seconds: number }> = ({ tiles, reverse, seconds }) => {
+  const theme = useTheme();
+  const H = { xs: 150, sm: 200 };
+  const renderTile = (t: Tile, i: number, hidden: boolean) => (
+    <Box
+      key={`${t.slug}-${i}`}
+      {...(isStatic(t.url) ? { component: 'a' as const, href: t.url } : { component: RouterLink, to: t.url })}
+      aria-hidden={hidden || undefined}
+      tabIndex={hidden ? -1 : undefined}
+      aria-label={hidden ? undefined : t.title}
+      sx={{
+        position: 'relative',
+        flex: 'none',
+        height: H,
+        aspectRatio: `${t.w} / ${t.h}`,
+        borderRadius: '10px',
+        overflow: 'hidden',
+        border: `1px solid ${theme.palette.divider}`,
+        backgroundColor: theme.palette.background.paper,
+        display: 'block',
+        '&:hover .cap, &:focus-visible .cap': { opacity: 1 },
+        '&:hover, &:focus-visible': { borderColor: theme.palette.primary.main },
+      }}
+    >
+      <Box component="img" src={t.cover} alt={hidden ? '' : t.alt} loading="lazy" decoding="async" width={t.w} height={t.h} sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+      <Box
+        className="cap"
+        sx={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          px: 1.25,
+          py: 0.75,
+          fontSize: '0.78rem',
+          color: '#e9ebee',
+          backgroundColor: 'rgba(22,24,29,0.82)',
+          opacity: 0,
+          transition: 'opacity .15s ease',
+        }}
+      >
+        {t.title}
+      </Box>
+    </Box>
+  );
+  return (
+    <Box
+      sx={{
+        overflow: 'hidden',
+        '&:hover .track, &:focus-within .track': { animationPlayState: 'paused' },
+        '@media (prefers-reduced-motion: reduce)': { overflowX: 'auto' },
+      }}
+    >
+      <Box
+        className="track"
+        sx={{
+          display: 'flex',
+          gap: 1.5,
+          width: 'max-content',
+          animation: `${reverse ? 'marqueeR' : 'marqueeL'} ${seconds}s linear infinite`,
+          '@keyframes marqueeL': { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(calc(-50% - 6px))' } },
+          '@keyframes marqueeR': { from: { transform: 'translateX(calc(-50% - 6px))' }, to: { transform: 'translateX(0)' } },
+          '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+        }}
+      >
+        {tiles.map((t, i) => renderTile(t, i, false))}
+        {tiles.map((t, i) => renderTile(t, i + tiles.length, true))}
+      </Box>
+    </Box>
+  );
+};
+
+const ThingsIBuild: React.FC = () => (
+  <Section id="build" title="Things I build" link={{ to: '/projects', label: `See all ${projectsData.projects.length}` }}>
+    {/* Full-bleed inside the 720 px column, faded at both edges. */}
+    <Box
+      sx={{
+        mx: { xs: -2.5, sm: -3 },
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1.5,
+        maskImage: 'linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)',
+        WebkitMaskImage: 'linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)',
+      }}
+    >
+      <MarqueeRow tiles={rowA} seconds={70} />
+      <MarqueeRow tiles={rowB} seconds={80} reverse />
+    </Box>
+  </Section>
+);
+
+/* ---------------- Measured results ---------------- */
+
+const results: { title: string; result: string; url: string; tag: string }[] = [
   {
     title: 'Nesting letter parts onto stock sheets',
-    result: '109 real letter faces: 4 sheets laid out by hand, 2 with a true-shape heuristic (£291 → £146 of acrylic). CP-SAT on bounding rectangles: 3.',
-    links: [
-      { label: 'Case study', url: '/blog/nesting-letter-parts-heuristic-vs-or-tools' },
-      { label: 'Free tool', url: '/tools/sheet-nesting/' },
-    ],
-  },
-  {
-    title: 'Cutting bars to length',
-    result: '75 public instances: first-fit decreasing reaches the optimum on 18, column generation on 28, ALNS on 32. Letter returns of five real sign jobs: 45 strips → 44, the lower bound.',
-    links: [
-      { label: 'Case study', url: '/blog/cutting-stock-ffd-vs-column-generation' },
-      { label: 'Free tool', url: '/tools/cut-list/' },
-    ],
-  },
-  {
-    title: 'When does a second machine pay off?',
-    result: 'A CNC router 85% busy ships 7.6% of jobs late. A leased second router pays once a late job costs more than about $270.',
-    links: [{ label: 'Simulation study', url: '/blog/discrete-event-simulation-second-machine' }],
+    result: '109 real letter faces: 4 sheets by hand, 2 with a true-shape heuristic (£291 → £146 of acrylic).',
+    url: '/blog/nesting-letter-parts-heuristic-vs-or-tools',
+    tag: 'cutting',
   },
   {
     title: 'Forecasting spare parts that rarely move',
-    result: '2,674 real part series: choosing the method per part cuts error 16.6% against an ERP-style average. 95% → 99% fill rate costs ~5× the capital.',
-    links: [{ label: 'Audit write-up', url: '/blog/forecasting-a-part-that-moves-twice-a-year' }],
+    result: '2,674 real part series: choosing the method per part cuts error 16.6% against an ERP-style average.',
+    url: '/blog/forecasting-a-part-that-moves-twice-a-year',
+    tag: 'stock',
   },
   {
-    title: 'Choosing between options with TOPSIS',
-    result: 'Ten niches, seven criteria, 20,000 random weightings: one option stays in the top 3 94% of the time; the #1 at my own weights wins only 50% of nearby weightings.',
-    links: [
-      { label: 'MCDM study', url: '/blog/choosing-a-freelance-niche-with-topsis' },
-      { label: 'Weight demo', url: '/demos/topsis-niche/index.html' },
-    ],
+    title: 'When does a second machine pay off?',
+    result: 'A CNC router 85% busy ships 7.6% of jobs late; a second one pays once a late job costs more than about $270.',
+    url: '/blog/discrete-event-simulation-second-machine',
+    tag: 'capacity',
+  },
+  {
+    title: 'Cutting bars to length',
+    result: '75 public instances: first-fit decreasing reaches the optimum on 18, column generation on 28, ALNS on 32.',
+    url: '/blog/cutting-stock-ffd-vs-column-generation',
+    tag: 'cutting',
   },
   {
     title: 'Chunk size in retrieval (RAG)',
-    result: 'At a fixed 512-word context, ~100-word paragraphs win; 512-word chunks drop dense retrieval from 87% to 48%.',
-    links: [{ label: 'Ablation', url: '/blog/chunk-size-vs-retrieval-quality' }],
-  },
-  {
-    title: 'Queueing: why 90% busy hurts',
-    result: 'One machine, random jobs: going from 80% to 90% busy takes the average wait from 4 h to 9 h.',
-    links: [{ label: 'Learning note', url: '/blog/queueing-intuition-90-percent-busy' }],
-  },
-  {
-    title: 'Sign CAD → fabrication pipeline',
-    result: 'One spec file drives CAD, cut DXF, a technical PDF and renders behind QA gates; the first runs on new job types found 9 and then 8 real bugs.',
-    links: [{ label: 'Retrospective', url: '/blog/3d-sign-visualization-what-i-built-so-far' }],
+    result: 'At a fixed 512-word context, 512-word chunks drop dense retrieval from 87% to 48%.',
+    url: '/blog/chunk-size-vs-retrieval-quality',
+    tag: 'LLM',
   },
 ];
 
-const EvidenceSection: React.FC = () => {
-  const theme = useTheme();
-  return (
-    <Box component="section" id="work" sx={{ mb: 8, scrollMarginTop: '88px' }}>
-      <SectionHead title="Selected work" link={{ to: '/projects', label: 'All projects' }} />
-      <Box sx={{ border: `1px solid ${theme.palette.divider}`, borderRadius: 2, backgroundColor: theme.palette.background.paper, overflow: 'hidden' }}>
-        {evidence.map((e, i) => (
-          <Box key={e.title} sx={{ p: 2, borderTop: i === 0 ? 'none' : `1px solid ${theme.palette.divider}` }}>
-            <Typography component="h3" sx={{ fontWeight: 700, fontSize: '0.95rem', mb: 0.5 }}>
-              {e.title}
-            </Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.65, mb: 0.75 }}>
-              {e.result}
-            </Typography>
-            <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-              {e.links.map((l) =>
-                l.url.startsWith('/tools/') || l.url.startsWith('/demos/') ? (
-                  <MuiLink key={l.url} href={l.url} sx={{ fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main }}>
-                    {l.label} →
-                  </MuiLink>
-                ) : (
-                  <MuiLink key={l.url} component={RouterLink} to={l.url} sx={{ fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main }}>
-                    {l.label} →
-                  </MuiLink>
-                ),
-              )}
-            </Box>
-          </Box>
-        ))}
-      </Box>
-    </Box>
-  );
-};
+/* ---------------- Writing (front matter of src/blog/*.md) ---------------- */
 
-/* Product cards for the free static tools (plain <a>: they are not SPA routes). */
-const ToolsStrip: React.FC = () => {
-  const theme = useTheme();
-  return (
-    <Box component="section" id="tools" sx={{ mb: 8, scrollMarginTop: '88px' }}>
-      <SectionHead title="Free tools" link={{ to: '/tools', label: 'All tools' }} />
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
-        {tools.map((t) => (
-          <Box
-            key={t.slug}
-            component="a"
-            href={t.url}
-            sx={{
-              display: 'block',
-              textDecoration: 'none',
-              color: 'inherit',
-              border: `1px solid ${theme.palette.divider}`,
-              borderRadius: 2,
-              overflow: 'hidden',
-              backgroundColor: theme.palette.background.paper,
-              transition: 'border-color .15s ease',
-              '&:hover': { borderColor: theme.palette.primary.main },
-            }}
-          >
-            <Box component="img" src={t.cover} alt={t.coverAlt} width={1600} height={900} loading="lazy" decoding="async" sx={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', display: 'block', borderBottom: `1px solid ${theme.palette.divider}` }} />
-            <Box sx={{ p: 2 }}>
-              <Typography component="h3" sx={{ fontWeight: 700, fontSize: '0.95rem', mb: 0.5 }}>
-                {t.name}
-              </Typography>
-              <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.6, mb: 0.75 }}>
-                {t.proof}
-              </Typography>
-              <Typography component="span" sx={{ fontSize: '0.8rem', fontFamily: 'monospace', color: theme.palette.primary.main }}>
-                Open the tool →
-              </Typography>
-            </Box>
-          </Box>
-        ))}
-      </Box>
-    </Box>
-  );
-};
-
-const AuditOffer: React.FC = () => {
-  const theme = useTheme();
-  return (
-    <Box component="section" id="audit" sx={{ mb: 8, scrollMarginTop: '88px' }}>
-      <SectionHead title="Offer: measured material & quote audit" />
-      <Box sx={{ border: `1px solid ${theme.palette.primary.main}`, borderRadius: 2, backgroundColor: theme.palette.background.paper, p: { xs: 2, sm: 2.5 } }}>
-        <Typography variant="body1" sx={{ fontWeight: 600, mb: 1 }}>
-          For sign and laser shops: find out what your nesting and your quotes are costing you, on your own files.
-        </Typography>
-        <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.7, mb: 1 }}>
-          Send the cut files (DXF) from the last 4–8 weeks of jobs and how many sheets you actually used. You get back a one-page
-          finding:
-        </Typography>
-        <Box component="ol" sx={{ pl: 2.5, m: 0, mb: 1.5, color: theme.palette.text.secondary }}>
-          {[
-            'how many sheets the same parts need when nested tightly, and the difference in money;',
-            'cutting time estimated from cut length and pierce count, next to the times you quoted;',
-            'where the money leaks, in one page you can act on.',
-          ].map((li) => (
-            <Typography key={li} component="li" variant="body2" sx={{ lineHeight: 1.7 }}>
-              {li}
-            </Typography>
-          ))}
-        </Box>
-        <Typography variant="body2" sx={{ color: theme.palette.text.primary, lineHeight: 1.7, mb: 2 }}>
-          The first five shops get it free, in exchange for permission to publish an anonymised case study (no shop or client names,
-          no artwork).
-        </Typography>
-        <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', alignItems: 'center' }}>
-          <Button variant="contained" href={`mailto:${CONTACT_EMAIL}?subject=Material%20%26%20quote%20audit`}>
-            Ask for an audit
-          </Button>
-          <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
-            Rather do it yourself? The{' '}
-            <MuiLink href="/tools/sheet-nesting/" sx={{ color: theme.palette.primary.main }}>
-              nesting
-            </MuiLink>{' '}
-            and{' '}
-            <MuiLink href="/tools/cut-list/" sx={{ color: theme.palette.primary.main }}>
-              cut-list
-            </MuiLink>{' '}
-            tools are free and run in your browser.
-          </Typography>
-        </Box>
-      </Box>
-    </Box>
-  );
-};
-
-const RecentWritingSection: React.FC = () => {
-  const theme = useTheme();
+const useposts = () => {
   const [posts, setPosts] = useState<Post[]>([]);
-
   useEffect(() => {
     const slugs: string[] = markdownFiles.keys().map((f: string) => f.replace('./', '').replace('.md', ''));
-
     Promise.all(
       slugs.map((slug) =>
         import(`../blog/${slug}.md`).then((res) =>
           fetch(res.default)
             .then((r) => r.text())
             .then((text) => {
-              const { attributes } = frontMatter<{ uploadDate?: string; title?: string }>(text);
-              return {
-                slug,
-                title: attributes.title || slug.replace(/-/g, ' '),
-                uploadDate: attributes.uploadDate || '',
-              };
+              const { attributes } = frontMatter<{ uploadDate?: string; title?: string; summary?: string }>(text);
+              return { slug, title: attributes.title || slug.replace(/-/g, ' '), summary: attributes.summary || '', uploadDate: attributes.uploadDate || '' };
             }),
         ),
       ),
-    ).then((results) => {
-      const sorted = results
-        .filter((p) => p.uploadDate)
-        .sort((a, b) => new Date(b.uploadDate).getTime() - new Date(a.uploadDate).getTime());
-      setPosts(sorted);
-    });
+    ).then((r) => setPosts(r.filter((p) => p.uploadDate).sort((a, b) => b.uploadDate.localeCompare(a.uploadDate))));
   }, []);
-
-  if (posts.length === 0) return null;
-
-  return (
-    <Box component="section" id="writing" sx={{ mb: 8 }}>
-      <SectionHead title="Latest writing" link={{ to: '/blog', label: `All posts (${posts.length})` }} />
-      <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
-        {posts.slice(0, 5).map((post) => (
-          <Box
-            component="li"
-            key={post.slug}
-            sx={{
-              display: 'flex',
-              alignItems: 'baseline',
-              justifyContent: 'space-between',
-              gap: 2,
-              py: 1.25,
-              borderBottom: `1px solid ${theme.palette.divider}`,
-            }}
-          >
-            <MuiLink
-              component={RouterLink}
-              to={`/blog/${post.slug}`}
-              underline="none"
-              sx={{ fontWeight: 600, fontSize: '0.95rem', color: theme.palette.text.primary, '&:hover': { color: theme.palette.primary.main } }}
-            >
-              {post.title}
-            </MuiLink>
-            <Typography variant="caption" sx={{ color: theme.palette.text.secondary, fontFamily: 'monospace', whiteSpace: 'nowrap' }}>
-              {new Date(post.uploadDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'short' })}
-            </Typography>
-          </Box>
-        ))}
-      </Box>
-    </Box>
-  );
+  return posts;
 };
+
+/* ---------------- Page ---------------- */
 
 const HomePage: React.FC = () => {
   const theme = useTheme();
+  const posts = useposts();
+  const muted = theme.palette.text.secondary;
 
   return (
     <Box>
       <Seo
-        title="Yiğit Çelik — optimisation, applied AI & decision systems"
-        description={`${TAGLINE} Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in OR, simulation, forecasting and RAG.`}
+        title="Yiğit Çelik — applied AI & ML, measured"
+        description={`${TAGLINE} Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in forecasting, cutting, scheduling, simulation and RAG.`}
         path="/"
         type="profile"
         image="/images/og/home.png"
         jsonLd={personJsonLd}
       />
-      <About />
-      <Box sx={{ mt: 4 }} />
-      <EvidenceSection />
-      <ToolsStrip />
-      <AuditOffer />
-      <RecentWritingSection />
-      <Box id="projects" sx={{ mb: theme.spacing(8) }}>
-        <Projects compact />
+
+      {/* Hero */}
+      <Box component="section" sx={{ pt: { xs: 3, sm: 5 }, pb: { xs: 4, sm: 5 } }}>
+        <Typography component="h1" sx={{ fontSize: { xs: '1.15rem', sm: '1.2rem' }, fontWeight: 500, color: theme.palette.text.primary, mb: 1 }}>
+          {HERO.headline}
+        </Typography>
+        <Typography sx={{ color: muted, fontSize: { xs: '0.98rem', sm: '1.02rem' }, lineHeight: 1.7, maxWidth: 600 }}>
+          {HERO.intro} {HERO.more}
+        </Typography>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2.5, mt: 2 }}>
+          {[
+            { to: '/tools', label: 'Free tools' },
+            { to: '/about', label: 'How I work' },
+            { to: '/now', label: 'What I’m doing now' },
+          ].map((l) => (
+            <SmartLink key={l.to} to={l.to} sx={{ fontSize: '0.88rem', color: theme.palette.primary.main }}>
+              {l.label} →
+            </SmartLink>
+          ))}
+        </Box>
       </Box>
-      <Box id="contact" sx={{ scrollMarginTop: '88px' }}>
+
+      <ThingsIBuild />
+
+      <Section id="results" title="Measured results" link={{ to: '/projects', label: 'All projects' }}>
+        <Box component="ul" sx={{ p: 0, m: 0 }}>
+          {results.map((r) => (
+            <Row key={r.title} to={r.url} title={r.title} sub={r.result} right={r.tag} />
+          ))}
+        </Box>
+      </Section>
+
+      {posts.length > 0 && (
+        <Section id="writing" title="Writing" link={{ to: '/blog', label: `See all ${posts.length}` }}>
+          <Box component="ul" sx={{ p: 0, m: 0 }}>
+            {posts.slice(0, 6).map((p) => (
+              <Row key={p.slug} to={`/blog/${p.slug}`} title={p.title} sub={p.summary} right={fmtMonth(p.uploadDate)} />
+            ))}
+          </Box>
+        </Section>
+      )}
+
+      <Section id="audit" title="Offer: measured material & quote audit">
+        <Typography sx={{ fontSize: '0.95rem', color: theme.palette.text.primary, lineHeight: 1.7, mb: 1 }}>
+          For sign and laser shops: send the cut files (DXF) from the last 4–8 weeks and the sheets you actually used. You get one page back:
+          the sheets the same parts need when nested tightly, cutting time against your quoted time, and where the money leaks.
+        </Typography>
+        <Typography sx={{ fontSize: '0.88rem', color: muted, lineHeight: 1.7, mb: 2 }}>
+          The first five shops get it free, in exchange for an anonymised case study (no shop or client names, no artwork).
+        </Typography>
+        <Button variant="outlined" size="small" href={`mailto:${CONTACT_EMAIL}?subject=Material%20%26%20quote%20audit`}>
+          Ask for an audit
+        </Button>
+      </Section>
+
+      <Section id="code" title="Open source" link={{ to: 'https://github.com/yigitckk', label: 'GitHub' }}>
+        <Box component="ul" sx={{ p: 0, m: 0 }}>
+          {openSource.map((r) => (
+            <Row
+              key={r.name}
+              to={r.url}
+              title={<Box component="span" sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', fontSize: '0.9rem' }}>{r.name}</Box>}
+              sub={r.desc}
+              right={r.lang}
+            />
+          ))}
+        </Box>
+      </Section>
+
+      <Section id="highlights" title="Highlights" link={{ to: '/highlights', label: `See all ${highlights.length}` }}>
+        <Box component="ul" sx={{ p: 0, m: 0 }}>
+          {highlights.slice(0, 5).map((h) => (
+            <Row key={h.title} to={h.url} title={h.title} sub={h.where} right={fmtMonth(h.date)} />
+          ))}
+        </Box>
+      </Section>
+
+      <Box id="contact" sx={{ py: { xs: 4, sm: 5 }, borderTop: `1px solid ${theme.palette.divider}`, scrollMarginTop: '88px' }}>
         <Contact />
       </Box>
     </Box>
