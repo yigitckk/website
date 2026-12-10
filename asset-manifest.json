@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.57f23e95.css",
-    "main.js": "/static/js/main.dca6f94c.js",
+    "main.js": "/static/js/main.d71f7014.js",
     "static/media/choosing-a-freelance-niche-with-topsis.md": "/static/media/choosing-a-freelance-niche-with-topsis.7d947c7b82c322107f87.md",
     "static/media/discrete-event-simulation-second-machine.md": "/static/media/discrete-event-simulation-second-machine.84089fce29c76d9132c9.md",
     "static/media/cutting-stock-ffd-vs-column-generation.md": "/static/media/cutting-stock-ffd-vs-column-generation.494bc4046fcf5e847af3.md",
@@ -17,10 +17,10 @@
     "static/media/auth-service-postmortem.md": "/static/media/auth-service-postmortem.7297a6f28d2a356ff50e.md",
     "index.html": "/index.html",
     "main.57f23e95.css.map": "/static/css/main.57f23e95.css.map",
-    "main.dca6f94c.js.map": "/static/js/main.dca6f94c.js.map"
+    "main.d71f7014.js.map": "/static/js/main.d71f7014.js.map"
   },
   "entrypoints": [
     "static/css/main.57f23e95.css",
-    "static/js/main.dca6f94c.js"
+    "static/js/main.d71f7014.js"
   ]
 }
