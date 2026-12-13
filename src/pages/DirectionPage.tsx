@@ -120,7 +120,8 @@ const DirectionPage: React.FC = () => {
           <Button variant="contained" size="small" disableElevation href={`mailto:${CONTACT_EMAIL}?subject=An%20operational%20problem`}>
             Send me a problem
           </Button>
-          <AnyLink to="/about" sx={{ fontSize: '0.88rem', color: muted }}>How I work →</AnyLink>
+          <AnyLink to="/agenda" sx={{ fontSize: '0.88rem', color: muted }}>2027 agenda →</AnyLink>
+          <AnyLink to="/about" sx={{ fontSize: '0.88rem', color: muted }}>About →</AnyLink>
         </Box>
       </Box>
     </Box>

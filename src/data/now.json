@@ -1,36 +1,72 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-13",
   "season": "December 2026 – February 2027",
   "intro": "A /now page: what I'm focused on this season. I keep it current so it works as a note to myself as much as an answer to \"what are you up to?\".",
   "now": [
     {
+      "title": "A direction, written down",
+      "text": "After counting my year (108 commits across 14 repositories, but the month with a real client produced far more than the months with plans), I narrowed my work to five operational problem families and wrote a 2027 agenda in five lanes: academic, operational, technology & systems, economic, human & cultural.",
+      "links": [
+        {
+          "label": "Problems I work on",
+          "url": "/direction"
+        },
+        {
+          "label": "2027 agenda",
+          "url": "/agenda"
+        },
+        {
+          "label": "Why",
+          "url": "/blog/where-im-heading-operational-problems"
+        }
+      ]
+    },
+    {
       "title": "The sheet-nesting tool is live",
       "text": "A free, in-browser true-shape nesting tool for sign and laser shops: drop DXF cut files, get nested sheets, utilisation, material cost and a cut-ready DXF per sheet. Files never leave the browser. It runs the bottom-left heuristic from my nesting study, which needed 2 acrylic sheets where hand-laid rows needed 4. Now: putting it in front of shops, fixing what their real files break, and benchmarking a metaheuristic (simulated annealing over part order and rotation) on the public ESICUP instances, so its numbers can be compared with published nesters.",
       "links": [
-        { "label": "Open the tool", "url": "/tools/sheet-nesting/" },
-        { "label": "The study behind it", "url": "/blog/nesting-letter-parts-heuristic-vs-or-tools" }
+        {
+          "label": "Open the tool",
+          "url": "/tools/sheet-nesting/"
+        },
+        {
+          "label": "The study behind it",
+          "url": "/blog/nesting-letter-parts-heuristic-vs-or-tools"
+        }
       ]
     },
     {
       "title": "Measured material & quote audits",
       "text": "Talking to sign and laser shops about their nesting and quoting, and running audits on their own cut files: sheets needed versus sheets used, cutting time versus quoted time, and where the money leaks, on one page. The first five are free in exchange for an anonymised case study; the first published case is planned for late January. Why this and not drawing → ERP data, which my TOPSIS study found the most robust niche: a market scan the same week (22 vendors, 24 job ads) showed nesting and quoting software is now cheap, and what is missing is proof that it works on a shop's own files. The audit measures exactly that, and its data feeds the Lisbon research. If the audits don't show a real saving by the end of January, I stop and say so here.",
       "links": [
-        { "label": "About the audit", "url": "/#audit" },
-        { "label": "The TOPSIS study", "url": "/blog/choosing-a-freelance-niche-with-topsis" }
+        {
+          "label": "About the audit",
+          "url": "/#audit"
+        },
+        {
+          "label": "The TOPSIS study",
+          "url": "/blog/choosing-a-freelance-niche-with-topsis"
+        }
       ]
     },
     {
       "title": "Next ships",
       "text": "One finished, measured piece a week, same format every time: problem → approach → measured result → limits. If there is no measurement, it doesn't ship. Shipped so far this season: the nesting study and tool, a cut-list tool for bars and tubes with its benchmark (column generation and ALNS vs first-fit decreasing), a discrete-event simulation of a second machine, a queueing note, a RAG chunk-size ablation, a 3D pipeline retrospective and a TOPSIS decision study. Next:",
       "list": [
-        "Problem atlas: which optimisation problems small businesses actually pay to have solved, scored on demand evidence, data and fit",
-        "Role ladder: twelve small, measured pieces of applied-AI practice (an LLM regression gate in CI, a discovery-to-deployment memo, schedule repair after a breakdown, a RAG freshness evaluation, an ERP data contract, cutting-time prediction with honest intervals)",
-        "Running 1B–4B LLMs on a laptop CPU: F16 vs Q8 vs Q5 vs Q4, measured",
-        "Why weighted sums mislead: AHP, TOPSIS and PROMETHEE on one dataset"
+        "An LLM regression gate in CI: error taxonomy on 172 real drafts from my outreach tool (December)",
+        "Repairing a schedule after a breakdown: CP-SAT warm start vs right-shift on Taillard instances (January)",
+        "The first anonymised material audit case (end of January)",
+        "Gamification meets MCDM: a reading map before the Lisbon research term (January)"
       ],
       "links": [
-        { "label": "Writing", "url": "/blog" },
-        { "label": "Full list on /ideas", "url": "/ideas" }
+        {
+          "label": "Writing",
+          "url": "/blog"
+        },
+        {
+          "label": "The full 2027 agenda",
+          "url": "/agenda"
+        }
       ]
     },
     {
@@ -38,20 +74,38 @@
       "text": "A small TOPSIS ranking endpoint behind x402, the HTTP 402 \"Payment Required\" protocol: an agent calls it, gets a 402, signs a USDC authorisation and retries. Testnet only, with throwaway keys and no mainnet code path. So far: 30 of 30 paid calls through a local facilitator, replayed and tampered payments rejected, and the public facilitator checking real signatures. Real testnet settlement is the open step. It's a research experiment about machine-to-machine payments for tools, not how I bill clients."
     },
     {
-      "title": "Client work",
-      "text": "Freelance 3D visualisation for sign makers and online sellers in the US and Europe: sign mockups with fabrication files, product listing image sets, and room renders for decor products. Every visual is built from a real, dimensioned 3D model (parametric FreeCAD + Blender), so the render, the size chart and the cut file agree with each other.",
-      "links": [{ "label": "Projects", "url": "/projects" }]
+      "title": "3D and CAD services",
+      "text": "Until December I made 3D visualisation for sign makers and online sellers: sign mockups with fabrication files, product listing image sets and room renders for decor products. The services stay open. Every visual is built from a real, dimensioned 3D model (parametric FreeCAD + Blender), so the render, the size chart and the cut file agree with each other.",
+      "links": [
+        {
+          "label": "Projects",
+          "url": "/projects"
+        }
+      ]
     },
     {
       "title": "Preparing for Lisbon",
-      "text": "Finishing my industrial-engineering internship (ends 25 December), moving in mid-January, and preparing the research semester at FCT NOVA from February: cutting & packing and scheduling, MCDM, and how ML engineering is done properly (evaluation, baselines, latency and cost measured, not guessed)."
+      "text": "Finishing my industrial-engineering internship (ends 25 December), moving in mid-January, and preparing the research term at NOVA FCT from February: preference learning for multi-criteria decisions, cutting & packing on real shop data, and ML engineering done properly (evaluation, baselines, latency and cost measured, not guessed). The plan by lane is on /agenda.",
+      "links": [
+        {
+          "label": "2027 agenda",
+          "url": "/agenda"
+        },
+        {
+          "label": "Problems I work on",
+          "url": "/direction"
+        }
+      ]
     }
   ],
   "services": [
     {
       "title": "Measured material & quote audit",
       "text": "For sign and laser shops: send 4–8 weeks of cut files and the sheets you used; get back sheets needed vs used, cutting time vs quoted time, and a one-page finding. First five shops free, for an anonymised case study.",
-      "link": { "label": "Details", "url": "/#audit" }
+      "link": {
+        "label": "Details",
+        "url": "/#audit"
+      }
     },
     {
       "title": "3D sign mockups + fabrication DXF",
@@ -64,21 +118,45 @@
     {
       "title": "CAD automation and small optimisation tools",
       "text": "Parametric scripts that turn a spec (text, font, size, material) into geometry, drawings and fabrication files, with QA checks along the way, and small tools such as nesting tied to your quoting.",
-      "link": { "label": "Sheet nesting tool", "url": "/tools/sheet-nesting/" }
+      "link": {
+        "label": "Sheet nesting tool",
+        "url": "/tools/sheet-nesting/"
+      }
     },
     {
       "title": "Free cut-list optimiser for bars, tubes and raceways",
       "text": "Lengths and quantities in; a cut pattern per bar, waste, cost, kept offcuts, the gap to the lower bound and a printable cut sheet out. Runs in your browser. On five combined letter-return jobs it needs 44 strips where first-fit decreasing needs 45, which is the bound.",
-      "link": { "label": "Cut list tool", "url": "/tools/cut-list/" }
+      "link": {
+        "label": "Cut list tool",
+        "url": "/tools/cut-list/"
+      }
     }
   ],
   "interests": [
-    { "title": "Operations research", "text": "Cutting & packing, scheduling, routing and metaheuristics: problems where a model beats a spreadsheet, checked on real data." },
-    { "title": "Applied AI engineering", "text": "Taking an existing model and making it a reliable system: discovery, golden sets, evaluation, error taxonomy, cost and latency." },
-    { "title": "Industrial engineering", "text": "Capacity, queues and shop-floor flow: the questions an owner asks before buying a machine." },
-    { "title": "Decision science (MCDM)", "text": "AHP, TOPSIS and friends, with the weights and their sensitivity made explicit." },
-    { "title": "ML & data engineering", "text": "Forecasting, pipelines with data-quality gates, honest baselines." },
-    { "title": "Parametric design", "text": "Geometry as code: one model that produces the render, the drawing and the cut file." }
+    {
+      "title": "Operations research",
+      "text": "Cutting & packing, scheduling, routing and metaheuristics: problems where a model beats a spreadsheet, checked on real data."
+    },
+    {
+      "title": "Applied AI engineering",
+      "text": "Taking an existing model and making it a reliable system: discovery, golden sets, evaluation, error taxonomy, cost and latency."
+    },
+    {
+      "title": "Industrial engineering",
+      "text": "Capacity, queues and shop-floor flow: the questions an owner asks before buying a machine."
+    },
+    {
+      "title": "Decision science (MCDM)",
+      "text": "AHP, TOPSIS and friends, with the weights and their sensitivity made explicit."
+    },
+    {
+      "title": "ML & data engineering",
+      "text": "Forecasting, pipelines with data-quality gates, honest baselines."
+    },
+    {
+      "title": "Parametric design",
+      "text": "Geometry as code: one model that produces the render, the drawing and the cut file."
+    }
   ],
   "next": "From February 2027 I'm in Lisbon for an Erasmus research semester at FCT NOVA (NOVA School of Science and Technology), across operations research, machine learning, MCDM and gamification. The plan is to build on the audit work: a set of real, anonymised sign-shop nesting instances and an honest comparison of heuristics, exact solvers and learned placement. Expect the weekly pieces to lean towards research write-ups from then."
 }
