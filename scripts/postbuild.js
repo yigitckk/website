@@ -192,6 +192,13 @@ render({
 add('/education');
 
 render({
+  route: '/direction',
+  title: 'Direction — the operational problems I work on · Yiğit Çelik',
+  description: 'Five problem families: material, capacity and time, stock, multi-criteria decisions and checkable AI systems. For each: shipped work with measured numbers, an open research question and the next technique.',
+});
+add('/direction');
+
+render({
   route: '/about',
   title: 'How I work — Yiğit Çelik',
   description: 'Problem → discovery → model → measured result → tool, and the areas I work in: applied AI and ML, AI agent systems, optimisation, decision science.',

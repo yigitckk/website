@@ -8,6 +8,7 @@ import AnnealingField from './AnnealingField';
 
 const links: { label: string; to: string; plain?: boolean }[] = [
   { label: 'Now', to: '/now' },
+  { label: 'Direction', to: '/direction' },
   { label: 'Writing', to: '/blog' },
   { label: 'Projects', to: '/projects' },
   { label: 'Tools', to: '/tools' },
