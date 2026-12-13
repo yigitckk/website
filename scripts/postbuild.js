@@ -199,9 +199,16 @@ render({
 add('/direction');
 
 render({
+  route: '/agenda',
+  title: '2027 agenda — what I will study, research and ship · Yiğit Çelik',
+  description: 'My 2027 agenda in five lanes (academic, operational, technology & systems, economic, human & cultural): research at NOVA FCT, measured studies, tools, and the study tracks behind them, each with a month and a status.',
+});
+add('/agenda');
+
+render({
   route: '/about',
-  title: 'How I work — Yiğit Çelik',
-  description: 'Problem → discovery → model → measured result → tool, and the areas I work in: applied AI and ML, AI agent systems, optimisation, decision science.',
+  title: 'About — how I work · Yiğit Çelik',
+  description: 'Who I am in two paragraphs, the five lanes my work sits in (academic, operational, technology & systems, economic, human & cultural), the five steps every project follows, and my focus areas.',
 });
 add('/about');
 

@@ -318,8 +318,9 @@ const HomePage: React.FC = () => {
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2.5, mt: 2 }}>
           {[
             { to: '/direction', label: 'Problems I work on' },
+            { to: '/agenda', label: '2027 agenda' },
             { to: '/tools', label: 'Free tools' },
-            { to: '/about', label: 'How I work' },
+            { to: '/about', label: 'About' },
             { to: '/now', label: 'What I’m doing now' },
           ].map((l) => (
             <SmartLink key={l.to} to={l.to} sx={{ fontSize: '0.88rem', color: theme.palette.primary.main }}>

@@ -7,6 +7,7 @@ import { Box, Typography, Link as MuiLink } from '@mui/material';
 import Seo from './Seo';
 import { Link as RouterLink } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
+import { STATEMENT, lanes } from '../data/agenda';
 
 export const TAGLINE = 'Applied AI and ML: forecasting, optimisation and AI agent systems, measured on real data.';
 
@@ -86,12 +87,13 @@ const steps: { title: string; body: React.ReactNode }[] = [
 ];
 
 const focus: { label: string; status: 'active' | 'next'; note: string }[] = [
-  { label: 'Applied AI & ML engineering', status: 'active', note: 'forecasting, retrieval, LLM tools with an evaluation set' },
-  { label: 'AI agent systems', status: 'active', note: 'agents with tools, evaluation and tracing; agents that hand the maths to a solver' },
+  { label: 'Applied AI & ML engineering', status: 'active', note: 'forecasting under intermittent demand, retrieval (RAG) with ablations, LLM tools gated by an evaluation set and an LLM judge checked against human labels' },
+  { label: 'AI agent systems', status: 'active', note: 'agents with tools, evaluation and tracing; agents that hand the maths to a solver; decision tools other agents can call and pay for (testnet)' },
   { label: 'Operations decisions', status: 'active', note: 'cutting, scheduling, stock and capacity; manufacturing is where my first public work came from, not a limit' },
   { label: 'Optimisation and simulation (the toolbox)', status: 'active', note: 'LP/MILP, CP-SAT, column generation, metaheuristics, discrete-event simulation' },
   { label: 'Decision science / MCDM', status: 'active', note: 'TOPSIS, AHP, VIKOR, with the weights and their sensitivity in the open' },
-  { label: 'ML engineering (MLOps)', status: 'next', note: 'pipelines with tests, deployment and drift monitoring around a forecasting model' },
+  { label: 'ML engineering (MLOps)', status: 'next', note: 'pipelines with tests, versioned data, deployment and drift monitoring around a forecasting model' },
+  { label: 'Preference learning & behavioural decisions', status: 'next', note: 'learning criteria weights from the choices people actually make; gamification as a way to collect those choices' },
   { label: 'R&D', status: 'next', note: 'research term at NOVA FCT from February 2027, on real shop data' },
 ];
 
@@ -102,23 +104,48 @@ const About: React.FC = () => {
   return (
     <Box sx={{ width: '100%', py: theme.spacing(4) }}>
       <Seo
-        title="How I work — Yiğit Çelik"
-        description="Problem → discovery → model → measured result → tool, and the areas I work in: applied AI and ML, AI agent systems, optimisation, decision science."
+        title="About — how I work · Yiğit Çelik"
+        description="Who I am in two paragraphs, the five lanes my work sits in (academic, operational, technology & systems, economic, human & cultural), the five steps every project follows, and my focus areas."
         path="/about"
       />
       <Box sx={{ mb: theme.spacing(5) }}>
         <Typography component="h1" sx={{ fontWeight: 600, fontSize: { xs: '1.6rem', sm: '2rem' }, letterSpacing: '-0.02em', mb: 1.5 }}>
-          How I work
+          About
         </Typography>
-        <Typography sx={{ color: theme.palette.text.secondary, lineHeight: 1.8, fontSize: { xs: '0.95rem', sm: '1rem' }, maxWidth: 620 }}>
-          {HERO.intro} The same five steps run through every project on this site, and each step points at a piece of work that shows it.
+        {STATEMENT.map((p) => (
+          <Typography key={p.slice(0, 24)} sx={{ color: theme.palette.text.primary, lineHeight: 1.8, fontSize: { xs: '0.95rem', sm: '1rem' }, maxWidth: 640, mb: 1.5 }}>
+            {p}
+          </Typography>
+        ))}
+      </Box>
+
+      {/* Where my work sits */}
+      <Box component="section" id="lanes" sx={{ mb: theme.spacing(6), scrollMarginTop: '88px' }}>
+        <Typography variant="overline" component="h2" sx={label}>
+          Where my work sits
+        </Typography>
+        <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+          {lanes.map((l) => (
+            <Box component="li" key={l.key} sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '170px 1fr' }, gap: { xs: 0.25, sm: 2 }, py: 1, borderTop: `1px solid ${theme.palette.divider}` }}>
+              <MuiLink component={RouterLink} to={`/agenda#${l.key}`} underline="hover" sx={{ fontWeight: 700, fontSize: '0.95rem', color: theme.palette.text.primary }}>
+                {l.name}
+              </MuiLink>
+              <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.7 }}>
+                {l.line}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+        <Typography variant="caption" sx={{ display: 'block', mt: 1.5, color: theme.palette.text.secondary, fontFamily: 'monospace' }}>
+          the problems: <MuiLink component={RouterLink} to="/direction" sx={{ color: theme.palette.primary.main }}>/direction</MuiLink> · the plan, by lane:{' '}
+          <MuiLink component={RouterLink} to="/agenda" sx={{ color: theme.palette.primary.main }}>/agenda</MuiLink>
         </Typography>
       </Box>
 
       {/* How I work */}
       <Box component="section" id="how-i-work" sx={{ mb: theme.spacing(6), scrollMarginTop: '88px' }}>
         <Typography variant="overline" component="h2" sx={label}>
-          The five steps
+          How I work: the five steps
         </Typography>
         <Box
           component="ol"

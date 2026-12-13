@@ -23,6 +23,11 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     description: 'Sign and product visualization: parametric CAD, fabrication files, renders.',
   },
   {
+    key: 'essays',
+    label: 'Essays & reading notes',
+    description: 'Written by me, by hand, after reading or thinking something through. No AI drafting.',
+  },
+  {
     key: 'ideas-notes',
     label: 'Ideas & notes',
     description: 'Shorter notes, open questions and work in progress.',

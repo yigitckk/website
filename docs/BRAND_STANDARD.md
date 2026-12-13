@@ -26,7 +26,8 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
   engineering and build applied AI and ML: forecasting models, optimisation, and lately AI agent systems, each tested
   against an honest baseline or an evaluation set." + one sentence on tools and Lisbon. Pattern: what I build + what is different about
   it, then who I am, in ≤ 60 words. No adjectives about myself.
-- **How I work (`/about`, in this order):** problem → discovery → model → measured result → tool.
+- **About (`/about`, in this order):** two-paragraph statement (`STATEMENT`) → Where my work sits (5 lanes → `/agenda#lane`) →
+  How I work: problem → discovery → model → measured result → tool → Focus areas.
 - **Focus areas:** applied AI & ML engineering · AI agent systems · operations decisions · optimisation and simulation (the
   toolbox) · decision science / MCDM · ML engineering (next) · R&D (NOVA FCT, Lisbon, from Feb 2027).
 - **Offers today:** measured material & quote audit (first five shops free, for an anonymised case) · free sheet-nesting
@@ -34,6 +35,11 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
 - `/direction` = the five operational problem families (material · capacity & time · stock · multi-criteria decisions ·
   AI systems you can check), each with shipped evidence + status chip, open research question and next technique
   (`src/data/direction.ts`; canon: Obsidian `Yon_Problem_Haritasi_2026-12-13`). New work must fit a family or open one there.
+- `/agenda` = the dated 2027 plan in five **lanes** (academic · operational · technology & systems · economic · human &
+  cultural), study tracks, and reading notes (section hidden while `reading` is empty). Data + the /about statement and
+  lanes: `src/data/agenda.ts`. Every item has a month, a status and (if any) a problem family; `/ideas` keeps the undated backlog.
+- **Writing kinds:** technical studies (measured, AI tools allowed while building) vs **Essays & reading notes** (category
+  `essays`, written by the owner by hand, no AI drafting — never generate these). Empty blog categories are hidden.
 - `/now` = this season (dated). `/ideas` = everything else, each with a status. `/highlights` = sourced record
   (`src/data/highlights.ts`: every entry links to its proof; "CV" when that is the only source; counts computed, not typed).
 - **Home, in this order:** hero → Problems I work on (5 rows → `/direction#key`) → Things I build (two slow marquee rows of real covers, pause on hover, static under
@@ -135,7 +141,7 @@ focus ring) ≥ 3:1; `series-2` never carries text. React theme = `src/App.tsx`;
   E-mail CTAs are `mailto:` with a subject line.
 - **Status chip:** small outlined pill: `exploring` muted · `building` info blue (MUI `secondary`) · `shipped` primary amber.
 - **Nav:** floating 800 px bar, 12 px radius, wordmark `yigitc` + amber block caret (blinks; static under reduced motion), Direction (≥ sm) · Writing · Projects · Tools · Highlights · Now, GitHub/LinkedIn/email icons (≥ 900 px), theme toggle. X is left out while the account is deactivated.
-- **Footer:** same links everywhere (Now · Direction · Writing · Projects · Tools · Ideas · Highlights · How I work · Nesting tool · Cut list tool · Contact), then the annealing dot field (§10). Every post ends with
+- **Footer:** same links everywhere (Now · Direction · 2027 agenda · Writing · Projects · Tools · Ideas · Highlights · About · Nesting tool · Cut list tool · Contact), then the annealing dot field (§10). Every post ends with
   contact + onward links (rendered by `MarkdownPage.tsx`).
 
 ## 7. Tools and demos

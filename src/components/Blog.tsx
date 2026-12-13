@@ -115,7 +115,7 @@ const Blog: React.FC = () => {
           aria-pressed={active === 'all'}
           sx={filterChipSx(active === 'all')}
         />
-        {BLOG_CATEGORIES.map((c) => (
+        {BLOG_CATEGORIES.filter((c) => (counts[c.key] || 0) > 0).map((c) => (
           <Chip
             key={c.key}
             label={`${c.label} (${counts[c.key] || 0})`}
