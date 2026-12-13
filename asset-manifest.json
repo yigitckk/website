@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.57f23e95.css",
-    "main.js": "/static/js/main.6686517a.js",
+    "main.js": "/static/js/main.ecd39978.js",
     "static/media/choosing-a-freelance-niche-with-topsis.md": "/static/media/choosing-a-freelance-niche-with-topsis.7d947c7b82c322107f87.md",
     "static/media/discrete-event-simulation-second-machine.md": "/static/media/discrete-event-simulation-second-machine.84089fce29c76d9132c9.md",
     "static/media/cutting-stock-ffd-vs-column-generation.md": "/static/media/cutting-stock-ffd-vs-column-generation.494bc4046fcf5e847af3.md",
@@ -11,6 +11,7 @@
     "static/media/chunk-size-vs-retrieval-quality.md": "/static/media/chunk-size-vs-retrieval-quality.1e17aaa602fd300a8046.md",
     "static/media/queueing-intuition-90-percent-busy.md": "/static/media/queueing-intuition-90-percent-busy.361a0bd2210fde4884c4.md",
     "static/media/sample-post.md": "/static/media/sample-post.6133d692b60a60efc7c1.md",
+    "static/media/my-2027-agenda-five-lanes-one-method.md": "/static/media/my-2027-agenda-five-lanes-one-method.d726eb19bd356c26327e.md",
     "static/media/lambda.md": "/static/media/lambda.53a8169c926c743c09cc.md",
     "static/media/where-im-heading-operational-problems.md": "/static/media/where-im-heading-operational-problems.a91180714500467a69fb.md",
     "static/media/user_segmentation_blog.md": "/static/media/user_segmentation_blog.d823ee7984cb24e12e38.md",
@@ -18,10 +19,10 @@
     "static/media/auth-service-postmortem.md": "/static/media/auth-service-postmortem.7297a6f28d2a356ff50e.md",
     "index.html": "/index.html",
     "main.57f23e95.css.map": "/static/css/main.57f23e95.css.map",
-    "main.6686517a.js.map": "/static/js/main.6686517a.js.map"
+    "main.ecd39978.js.map": "/static/js/main.ecd39978.js.map"
   },
   "entrypoints": [
     "static/css/main.57f23e95.css",
-    "static/js/main.6686517a.js"
+    "static/js/main.ecd39978.js"
   ]
 }
