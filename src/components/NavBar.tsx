@@ -16,6 +16,7 @@ interface NavBarProps {
 }
 
 const navItems: { to: string; label: string; hideXs?: boolean }[] = [
+  { to: '/direction', label: 'Direction', hideXs: true },
   { to: '/blog', label: 'Writing' },
   { to: '/projects', label: 'Projects' },
   { to: '/tools', label: 'Tools' },

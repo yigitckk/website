@@ -31,9 +31,12 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
   toolbox) · decision science / MCDM · ML engineering (next) · R&D (NOVA FCT, Lisbon, from Feb 2027).
 - **Offers today:** measured material & quote audit (first five shops free, for an anonymised case) · free sheet-nesting
   tool · 3D sign mockups + fabrication DXF · listing image sets / room renders · CAD automation.
+- `/direction` = the five operational problem families (material · capacity & time · stock · multi-criteria decisions ·
+  AI systems you can check), each with shipped evidence + status chip, open research question and next technique
+  (`src/data/direction.ts`; canon: Obsidian `Yon_Problem_Haritasi_2026-12-13`). New work must fit a family or open one there.
 - `/now` = this season (dated). `/ideas` = everything else, each with a status. `/highlights` = sourced record
   (`src/data/highlights.ts`: every entry links to its proof; "CV" when that is the only source; counts computed, not typed).
-- **Home, in this order:** hero → Things I build (two slow marquee rows of real covers, pause on hover, static under
+- **Home, in this order:** hero → Problems I work on (5 rows → `/direction#key`) → Things I build (two slow marquee rows of real covers, pause on hover, static under
   reduced motion) → Measured results (5 rows) → Writing (6 latest, title + summary + month) → audit offer → Open source →
   Highlights (5 latest) → Get in touch. Sections are separated by a 1 px divider, headed by a plain 1 rem label with a
   muted "See all N" link on the right; rows are title + one muted line + right-aligned date/tag, no cards.
@@ -131,8 +134,8 @@ focus ring) ≥ 3:1; `series-2` never carries text. React theme = `src/App.tsx`;
 - **CTA:** one primary button per section. The audit card is the only element with a coloured (`primary`) border.
   E-mail CTAs are `mailto:` with a subject line.
 - **Status chip:** small outlined pill: `exploring` muted · `building` info blue (MUI `secondary`) · `shipped` primary amber.
-- **Nav:** floating 800 px bar, 12 px radius, wordmark `yigitc` + amber block caret (blinks; static under reduced motion), Writing · Projects · Tools · Highlights · Now, GitHub/LinkedIn/email icons (≥ 900 px), theme toggle. X is left out while the account is deactivated.
-- **Footer:** same links everywhere (Now · Writing · Projects · Tools · Ideas · Highlights · How I work · Nesting tool · Cut list tool · Contact), then the annealing dot field (§10). Every post ends with
+- **Nav:** floating 800 px bar, 12 px radius, wordmark `yigitc` + amber block caret (blinks; static under reduced motion), Direction (≥ sm) · Writing · Projects · Tools · Highlights · Now, GitHub/LinkedIn/email icons (≥ 900 px), theme toggle. X is left out while the account is deactivated.
+- **Footer:** same links everywhere (Now · Direction · Writing · Projects · Tools · Ideas · Highlights · How I work · Nesting tool · Cut list tool · Contact), then the annealing dot field (§10). Every post ends with
   contact + onward links (rendered by `MarkdownPage.tsx`).
 
 ## 7. Tools and demos

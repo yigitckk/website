@@ -1,4 +1,4 @@
-// src/pages/index.tsx — home: hero → things I build → measured results → writing → offer → open source → highlights → contact.
+// src/pages/index.tsx — home: hero → problems I work on → things I build → measured results → writing → offer → open source → highlights → contact.
 // Layout and rhythm follow a calm one-column personal site (see Obsidian "Rol_Model_Mert_Cobanov_*" for what we took and
 // what we didn't). Numbers repeated here must match their source post (docs/BRAND_STANDARD.md §2).
 import React, { useEffect, useState } from 'react';
@@ -12,6 +12,7 @@ import Contact, { CONTACT_EMAIL } from '../components/Contact';
 import Seo, { personJsonLd } from '../components/Seo';
 import projectsData from '../data/projects.json';
 import { highlights, openSource } from '../data/highlights';
+import { families } from '../data/direction';
 
 declare const require: {
   context(path: string, deep?: boolean, filter?: RegExp): { keys(): string[]; <T>(id: string): T };
@@ -316,6 +317,7 @@ const HomePage: React.FC = () => {
         </Typography>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2.5, mt: 2 }}>
           {[
+            { to: '/direction', label: 'Problems I work on' },
             { to: '/tools', label: 'Free tools' },
             { to: '/about', label: 'How I work' },
             { to: '/now', label: 'What I’m doing now' },
@@ -326,6 +328,14 @@ const HomePage: React.FC = () => {
           ))}
         </Box>
       </Box>
+
+      <Section id="problems" title="Problems I work on" link={{ to: '/direction', label: 'Direction' }}>
+        <Box component="ul" sx={{ p: 0, m: 0 }}>
+          {families.map((f) => (
+            <Row key={f.key} to={`/direction#${f.key}`} title={f.name} sub={f.question} right={`${f.evidence.filter((e) => e.status === 'shipped').length} shipped`} />
+          ))}
+        </Box>
+      </Section>
 
       <ThingsIBuild />
 
