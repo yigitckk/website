@@ -7,7 +7,7 @@ export type Status = 'exploring' | 'building' | 'shipped';
 export type Family = 'material' | 'capacity' | 'stock' | 'decisions' | 'ai-systems';
 export type Output = 'study' | 'tool' | 'research' | 'post' | 'case' | 'notes';
 
-export const AGENDA_UPDATED = '2026-12-13';
+export const AGENDA_UPDATED = '2026-12-15';
 
 /** The personal statement. Short, first person, no adjectives about myself. */
 export const STATEMENT = [
@@ -49,18 +49,19 @@ export const items: AgendaItem[] = [
 
   // Operational
   { lane: 'operational', family: 'material', output: 'case', when: 'Jan 2027', status: 'building', title: 'Measured material & quote audits', note: 'First five shops free. The first anonymised case is due by the end of January; if no shop finds a real saving, I say so on /now.', url: '/#audit' },
-  { lane: 'operational', family: 'capacity', output: 'study', when: 'Jan 2027', status: 'exploring', title: 'Repairing a schedule after a breakdown', note: 'Taillard flow-shop instances with injected machine failures: CP-SAT warm start against right-shift repair.' },
-  { lane: 'operational', family: 'capacity', output: 'study', when: 'Feb–Mar 2027', status: 'exploring', title: 'Energy-aware scheduling on Portuguese hourly prices', note: 'Laser and CNC jobs against real OMIE prices: makespan versus energy cost, as a Pareto front.' },
+  { lane: 'operational', family: 'capacity', output: 'study', when: 'Jul 2027', status: 'exploring', title: 'Repairing a schedule after a breakdown', note: 'Taillard flow-shop instances with injected machine failures: CP-SAT warm start against right-shift repair.' },
+  { lane: 'operational', family: 'capacity', output: 'study', when: 'Oct 2027', status: 'exploring', title: 'Energy-aware scheduling on Portuguese hourly prices', note: 'Laser and CNC jobs against real OMIE prices: makespan versus energy cost, as a Pareto front.' },
 
   // Technology & systems
   { lane: 'technology', family: 'ai-systems', output: 'study', when: 'Dec 2026', status: 'building', title: 'An LLM regression gate in CI', note: '172 real drafts from an LLM outreach tool: error taxonomy, then a check that fails the build when quality drops.' },
-  { lane: 'technology', family: 'capacity', output: 'study', when: 'Feb 2027', status: 'exploring', title: 'A factory event pipeline (Industry 4.0 data)', note: 'Open-source ERP manufacturing orders → data contracts → an event table → OEE and late-order alerts.' },
-  { lane: 'technology', family: 'capacity', output: 'tool', when: 'Mar 2027', status: 'exploring', title: 'The LLM parses, the solver solves', note: 'Production scheduling from plain-language requests: the model only translates, CP-SAT decides, and the result is checked.' },
-  { lane: 'technology', family: 'stock', output: 'study', when: 'Apr 2027', status: 'exploring', title: 'ML engineering around a forecasting model', note: 'The spare-parts forecast as a reproducible pipeline: versioned data, tracked runs, a served model and drift checks.' },
-  { lane: 'technology', family: 'ai-systems', output: 'study', when: 'Q1 2027', status: 'building', title: 'Agent payments on testnet (x402)', note: 'A decision API that AI agents pay per call over HTTP 402. Testnet only; the open step is real testnet settlement.', url: 'https://github.com/yigitckk/x402-paid-tool' },
+  { lane: 'technology', family: 'ai-systems', output: 'study', when: 'Jan 2027', status: 'building', title: 'Can a vision model turn a drawing into CAD that passes a check?', note: 'Dimensioned drawings go to several vision LLMs, which write CadQuery; a geometric checker that catches 15 of 15 planted mistakes grades the parts. Pass rates, failure types and cost.' },
+  { lane: 'technology', family: 'capacity', output: 'study', when: 'Sep 2027', status: 'exploring', title: 'A factory event pipeline (Industry 4.0 data)', note: 'Open-source ERP manufacturing orders → data contracts → an event table → OEE and late-order alerts.' },
+  { lane: 'technology', family: 'capacity', output: 'tool', when: 'Aug 2027', status: 'exploring', title: 'The LLM parses, the solver solves', note: 'Production scheduling from plain-language requests: the model only translates, CP-SAT decides, and the result is checked.' },
+  { lane: 'technology', family: 'stock', output: 'study', when: 'Sep 2027', status: 'exploring', title: 'ML engineering around a forecasting model', note: 'The spare-parts forecast as a reproducible pipeline: versioned data, tracked runs, a served model and drift checks.' },
+  { lane: 'technology', family: 'ai-systems', output: 'study', when: 'Apr 2027', status: 'exploring', title: 'Agent payments on testnet (x402)', note: 'A decision API that AI agents pay per call over HTTP 402. Testnet only; the open step is real testnet settlement.', url: 'https://github.com/yigitckk/x402-paid-tool' },
 
   // Economic
-  { lane: 'economic', family: 'ai-systems', output: 'study', when: 'Jun 2027', status: 'exploring', title: 'Who should get the email?', note: 'Uplift modelling on a public dataset, then a pre-registered test on my own outreach.' },
+  { lane: 'economic', family: 'ai-systems', output: 'study', when: 'Oct 2027', status: 'exploring', title: 'Who should get the email?', note: 'Uplift modelling on a public dataset, then a pre-registered test on my own outreach.' },
   { lane: 'economic', family: 'stock', output: 'study', when: 'Jun 2027', status: 'exploring', title: 'Predict-then-optimise for spare parts', note: 'The most accurate forecast is not always the cheapest stock policy; measured on real car-part series.' },
   { lane: 'economic', output: 'post', when: 'Feb 2027', status: 'exploring', title: 'Eight weeks of outreach in numbers', note: 'Emails, replies, conversations and what shipped, including what did not work.' },
 
