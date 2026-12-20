@@ -8,9 +8,10 @@ Checks
             stale promises ("will be published", "coming soon"); no leftover HTML comments.
   demos   : favicon, ?theme= support, standalone back-link, canonical token values.
   tools   : load /tools/_shared/brand.css + product.css, favicon, Limits, privacy line, product template (hero, who,
-            3 steps, figure, verdict badge, optimality box, FAQ, audit CTA), banned words.
-  data    : now.json / ideas.json "updated" is ISO; ideas statuses are exploring|building|shipped,
-            shipped items carry a link.
+            3 steps, figure, verdict badge, optimality box, FAQ, contact CTA), banned words.
+  position: the tagline is identical in every file that carries it (§1); the retired positioning (problem families,
+            /now, /ideas, /direction, /agenda, the material & quote audit offer) does not come back in src/ or tools.
+  covers  : every item in src/data/build.ts points at an existing 16:9 cover (§9).
 External links are not fetched here (bot walls make that flaky); see the standard for the curl loop.
 """
 import json, re, sys, pathlib
@@ -54,8 +55,7 @@ for f in sorted((ROOT / 'src/blog').glob('*.md')):
             fail(f'{f.name}: stale promise "{w}"')
     if '<!--' in body:
         warn(f'{f.name}: HTML comment left in post')
-    if f.name not in ('lambda.md', 'sample-post.md', 'auth-service-postmortem.md', 'job-queue-postmortem.md',
-                      'user_segmentation_blog.md') and not re.search(r'^#+ .*limit', body, re.I | re.M):
+    if f.name not in ('auth-service-postmortem.md', 'job-queue-postmortem.md', 'user_segmentation_blog.md') and not re.search(r'^#+ .*limit', body, re.I | re.M):
         warn(f'{f.name}: no "Limits" heading')
 
 # ---- demos
@@ -86,7 +86,7 @@ for f in sorted((ROOT / 'public/tools').glob('*/index.html')):
     if '/tools/_shared/product.js' not in t: warn(f'tool {name}: does not load /tools/_shared/product.js')
     for sel, what in (('class="hero"', 'product hero'), ('class="who"', '"For …" line'), ('class="steps"', '3-step how-to'),
                       ('class="fig"', 'real figure'), ('id="verdict"', 'result badge'), ('id="optimal"', '"Is this result optimal?" box'),
-                      ('class="card faq', 'FAQ'), ('cta offer', 'audit CTA')):
+                      ('class="card faq', 'FAQ'), ('cta offer', 'contact CTA')):
         if sel not in t: fail(f'tool {name}: no {what} ({sel})')
     if 'class="steps"' in t:
         steps = re.search(r'<ol class="steps".*?</ol>', t, re.S)
@@ -98,17 +98,30 @@ for f in sorted((ROOT / 'public/tools').glob('*/index.html')):
     for w in BANNED:
         if re.search(rf'\b{re.escape(w)}\b', low): fail(f'tool {name}: banned word "{w}"')
 
-# ---- data
-now = json.loads((ROOT / 'src/data/now.json').read_text())
-ideas = json.loads((ROOT / 'src/data/ideas.json').read_text())
-for n, d in (('now.json', now), ('ideas.json', ideas)):
-    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d.get('updated', '')): fail(f'{n}: "updated" not ISO')
-for g in ideas['groups']:
-    for it in g['items']:
-        if it['status'] not in ('exploring', 'building', 'shipped'):
-            fail(f'ideas: "{it["title"]}" has status {it["status"]}')
-        if it['status'] == 'shipped' and not it.get('link'):
-            fail(f'ideas: shipped item "{it["title"]}" has no link')
+# ---- positioning (BRAND_STANDARD §1)
+TAGLINE = 'AI engineering, ML engineering and agentic development, measured.'
+for rel in ('src/components/About.tsx', 'src/components/Seo.tsx', 'scripts/postbuild.js', 'public/index.html', 'scripts/og_images.py',
+            'docs/BRAND_STANDARD.md'):
+    if TAGLINE not in (ROOT / rel).read_text():
+        fail(f'{rel}: tagline missing or out of sync (expected "{TAGLINE}")')
+RETIRED = [r'Problems I work on', r'problem famil', r'five lanes', r'material (?:&|&amp;|and) quote audit', r'measured material audit',
+           r'Ask for (?:a free )?(?:an )?audit', r'For shop work, attach a DXF', r'Applied AI and ML: forecasting, optimisation']
+RETIRED_LINK = re.compile(r"""(?:to|href)=["'{`]+/(?:now|ideas|direction|agenda)\b""")
+scan = [f for f in (ROOT / 'src').rglob('*') if f.suffix in ('.ts', '.tsx', '.json', '.md') and '_archive' not in f.parts]
+scan += list((ROOT / 'public/tools').glob('*/index.html')) + [ROOT / 'public/index.html', ROOT / 'scripts/postbuild.js']
+for f in scan:
+    txt = f.read_text()
+    for pat in RETIRED:
+        if re.search(pat, txt, re.I):
+            fail(f'{f.relative_to(ROOT)}: retired positioning "{pat}"')
+    if f.suffix in ('.tsx', '.html') and RETIRED_LINK.search(txt):
+        fail(f'{f.relative_to(ROOT)}: links to a retired page')
+
+# ---- covers (§9): every catalogue cover exists
+build_ts = (ROOT / 'src/data/build.ts').read_text()
+for c in re.findall(r"cover: '([^']+)'", build_ts):
+    if not (ROOT / 'public' / c.lstrip('/')).exists():
+        fail(f'build.ts: cover {c} does not exist')
 
 for w in warns: print('WARN', w)
 for m in fails: print('FAIL', m)

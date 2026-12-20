@@ -64,8 +64,7 @@ const Contact: React.FC<{ title?: string }> = ({ title = 'Get in touch' }) => {
         {title}
       </Typography>
       <Typography sx={{ color: theme.palette.text.secondary, mb: 2, lineHeight: 1.7, fontSize: '0.95rem', maxWidth: 560 }}>
-        Email reaches me fastest: a project, a role, a question about something I wrote. For shop work, attach a DXF or the dimensions.
-        Based in Manisa, Türkiye; in Lisbon from February 2027.
+        Email reaches me fastest: a project, a role, a question about something I wrote. Based in Manisa, Türkiye; in Lisbon from February 2027.
       </Typography>
 
       <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>

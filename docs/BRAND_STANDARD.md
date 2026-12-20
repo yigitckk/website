@@ -1,6 +1,6 @@
 # yigitc.tech — Brand & UX quality standard
 
-Binding for the React site, `public/tools/*` and `public/demos/*`. Version 2026-12-11 (home redesign: floating nav, quiet hero, project marquee, /highlights, annealing footer field).
+Binding for the React site, `public/tools/*` and `public/demos/*`. Version 2026-12-20 (repositioning: AI engineering, ML engineering and agentic development; one calm home; /projects with search, filters and designed covers; /direction, /agenda, /now, /ideas and the audit offer retired).
 Turkish summary + operations checklist: Obsidian `👑 Sovereign Empire/Marka_ve_Kalite_Standardi_2026-12-05.md`.
 Machine checks: `python3 scripts/check_brand.py` (§12). If this file and the code disagree, fix one of them in the same commit.
 
@@ -16,45 +16,44 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
 
 ## 1. Positioning (use these words; keep them in sync)
 
-- **Identity (owner's call, 2026-12-11):** applied AI & ML engineer, currently working on AI agent systems. Not limited to
-  manufacturing: manufacturing is where the first public work came from (proof), not the boundary. Industrial engineering is
-  the lens; optimisation is a tool inside the work, never the headline.
-- **Tagline:** *Applied AI and ML: forecasting, optimisation and AI agent systems, measured on real data.*
+- **Identity (owner's call, 2026-12-20):** AI engineering, ML engineering, applied AI/ML and agentic development. Every
+  piece of work is measured: evaluation sets, honest baselines, regression gates. Industrial engineering is his degree, not
+  the headline. Manufacturing, nesting, stock and material topics are **not** positioning; the sheet-nesting tool and the
+  OR studies stay as projects. No "problem families", no lanes, no paid-offer sections.
+- **Tagline:** *AI engineering, ML engineering and agentic development, measured.*
   Lives in `src/components/About.tsx` (`TAGLINE`), `src/components/Seo.tsx`, `scripts/postbuild.js` (home meta),
   `public/index.html`, `scripts/og_images.py`. Change all together and re-run `python3 scripts/og_images.py home`.
-- **Hero (home, `HERO` in About.tsx):** headline *Building AI systems you can check* + "I'm Yiğit Çelik. I study industrial
-  engineering and build applied AI and ML: forecasting models, optimisation, and lately AI agent systems, each tested
-  against an honest baseline or an evaluation set." + one sentence on tools and Lisbon. Pattern: what I build + what is different about
-  it, then who I am, in ≤ 60 words. No adjectives about myself.
-- **About (`/about`, in this order):** two-paragraph statement (`STATEMENT`) → Where my work sits (5 lanes → `/agenda#lane`) →
-  How I work: problem → discovery → model → measured result → tool → Focus areas.
-- **Focus areas:** applied AI & ML engineering · AI agent systems · operations decisions · optimisation and simulation (the
-  toolbox) · decision science / MCDM · ML engineering (next) · R&D (NOVA FCT, Lisbon, from Feb 2027).
-- **Offers today:** measured material & quote audit (first five shops free, for an anonymised case) · free sheet-nesting
-  tool · 3D sign mockups + fabrication DXF · listing image sets / room renders · CAD automation.
-- `/direction` = the five operational problem families (material · capacity & time · stock · multi-criteria decisions ·
-  AI systems you can check), each with shipped evidence + status chip, open research question and next technique
-  (`src/data/direction.ts`; canon: Obsidian `Yon_Problem_Haritasi_2026-12-13`). New work must fit a family or open one there.
-- `/agenda` = the dated 2027 plan in five **lanes** (academic · operational · technology & systems · economic · human &
-  cultural), study tracks, and reading notes (section hidden while `reading` is empty). Data + the /about statement and
-  lanes: `src/data/agenda.ts`. Every item has a month, a status and (if any) a problem family; `/ideas` keeps the undated backlog.
+  `check_brand.py` fails when a copy drifts.
+- **Hero (home, `HERO` in About.tsx):** headline *Building AI systems you can check* + ≤ 50 words: who I am, what I build,
+  how it is measured, Lisbon from February 2027. No adjectives about myself. The current text is a draft marked
+  `// DRAFT: owner to rewrite in own voice`.
+- **What I work on** (home + /about, `pillars` in `src/data/build.ts`): AI engineering (LLM apps, retrieval, evaluation,
+  tools & protocols such as MCP) · ML engineering (models, forecasting, training, serving, monitoring) · Agentic
+  development (agents, multi-agent systems, approvals and safety). Under them a muted *Areas I build and study in* list
+  (`areas`, ~10 items condensed from an AI/ML curriculum). It is a study map, never a claim of expertise.
+- **About (`/about`, in this order):** short statement (`STATEMENT`, DRAFT-marked) → What I work on → Education and
+  experience links (education, experience, certifications, highlights, CV).
+- **Home, in this order (one calm page, cobanov.dev-style):** hero → What I work on → Things I build (6 project cards,
+  `SELECTED` in `build.ts`, "See all N") → Writing (6 latest technical posts, title + summary + month) → Open source
+  (public repos, one line each) → Highlights (5 latest) → Get in touch. Sections are separated by a 1 px divider, headed
+  by a plain 1 rem label with a muted link on the right.
+- **Nav:** Writing · Projects · Highlights · About. `/tools/*` pages stay live and are reached from their projects, not
+  the nav. `/direction`, `/agenda`, `/now` and `/ideas` are retired: React Router and `postbuild.js` redirect them to `/`.
 - **Writing kinds:** technical studies (measured, AI tools allowed while building) vs **Essays & reading notes** (category
   `essays`, written by the owner by hand, no AI drafting — never generate these). Empty blog categories are hidden.
-- `/now` = this season (dated). `/ideas` = everything else, each with a status. `/highlights` = sourced record
-  (`src/data/highlights.ts`: every entry links to its proof; "CV" when that is the only source; counts computed, not typed).
-- **Home, in this order:** hero → Problems I work on (5 rows → `/direction#key`) → Things I build (two slow marquee rows of real covers, pause on hover, static under
-  reduced motion) → Measured results (5 rows) → Writing (6 latest, title + summary + month) → audit offer → Open source →
-  Highlights (5 latest) → Get in touch. Sections are separated by a 1 px divider, headed by a plain 1 rem label with a
-  muted "See all N" link on the right; rows are title + one muted line + right-aligned date/tag, no cards.
+  Subjective or plan posts ("I counted my year", agendas) are not published. Unpublished posts move to
+  `src/blog/_archive/` (not loaded, not pre-rendered; their old URLs redirect to `/blog`).
+- `/highlights` = sourced record (`src/data/highlights.ts`: every entry links to its proof; "CV" when that is the only
+  source; counts computed, not typed).
 
 ## 2. Voice and writing
 
 - Plain British English (*utilisation, colour, optimise*), first person, short sentences, active verbs.
 - **No number, no claim.** Every result states the number, how it was measured, and its limits. A number repeated on another
-  page (home *Selected work*, `/now`, `/ideas`, OG cards, project pages) must match the source post exactly. Current anchors:
+  page (home and /projects cards, covers, OG cards, project pages) must match the source post exactly. Current anchors:
   nesting 4 → 3 → 2 sheets, £291 → £146 (109 faces); DES 7.6% late at 4 orders/day (85% load), break-even ≈ $270 per late
   job; queueing 80% → 90% busy = 4 h → 9 h; RAG dense 87% → 48% at 512-word chunks; forecasting −16.6% MASE, 95% → 99% fill
-  ≈ 5× capital; TOPSIS top-3 in 94% of 20,000 weightings.
+  ≈ 5× capital.
 - **Banned words:** revolutionary, cutting-edge, seamless, AI-powered, sovereign, world-class, leverage, unlock,
   game-changing, next-gen, supercharge. Also avoid unearned adjectives (*expert, passionate, robust* without a test).
 - **Promise only what exists.** Code not public → "available on request". Never "will be published", "coming soon",
@@ -132,17 +131,29 @@ focus ring) ≥ 3:1; `series-2` never carries text. React theme = `src/App.tsx`;
 
 ## 6. Site components
 
-- **Section label:** overline, `muted`, letter-spacing 2; optional right-aligned "Label →" monospace link.
-- **List card:** one bordered `paper` card with dividers between rows (home *Selected work*, *How I work*). Not a stack of
-  separate cards.
-- **Evidence row:** bold title → one-sentence result with the number → monospace "Label →" links (`/tools/`, `/demos/`
-  are plain `<a>`, everything else React Router).
-- **CTA:** one primary button per section. The audit card is the only element with a coloured (`primary`) border.
-  E-mail CTAs are `mailto:` with a subject line.
+- **Section label:** plain 1 rem / 500 heading, optional muted link on the right ("See all N", "GitHub").
+- **Row:** title + one muted line (1 line desktop, 2 mobile) + right-aligned date or tag. Used for writing, open source,
+  highlights. No cards. (`Row` in `src/components/ListBits.tsx`.)
+- **Project card** (`WorkCard` / `WorkGrid` in `ListBits.tsx`, data `src/data/build.ts`): no box — the cover is the visual.
+  - 16:9 cover, 12 px radius, 1 px `line` border (hover: border turns `muted`, image scales 1.5 %, off under reduced motion).
+  - Title 0.98 rem / 600; on the right the GitHub star count (`★ n`, mono 0.78 rem) only when the repo is public and the
+    count is > 0. Counts are typed by hand with `STARS_CHECKED` (a date); never estimated.
+  - Description: the item's `line`, ≤ 2 muted lines (clamped), states the measured result.
+  - Footer row, mono 0.74 rem muted: `year · category` left, domain right (`yigitc.tech` or `github.com`).
+  - Grid: 2 columns ≥ 600 px, 1 on mobile; column gap 24 px, row gap 40 px.
+- **/projects** ("Things I have built" + "the long list; the home page keeps only a selection"): search box (42 px,
+  10 px radius, `paper`), then filter pills (32 px, pill radius; inactive = outline `line` + muted text, active = filled
+  `fg` with `bg` text). Filters: All · AI & LLM · Agents · ML & data · Optimisation · Tools · Libraries · Backend · Earlier
+  CAD work; a filter with no items is hidden. List label on the left ("All projects" / filter name), count on the right.
+  Filter and query live in the URL (`?f=ai&q=rag`). Sign renders and listing images sit only under *Earlier CAD work*.
+- **CTA:** one primary button per section. E-mail CTAs are `mailto:` with a subject line. No paid-offer cards.
 - **Status chip:** small outlined pill: `exploring` muted · `building` info blue (MUI `secondary`) · `shipped` primary amber.
-- **Nav:** floating 800 px bar, 12 px radius, wordmark `yigitc` + amber block caret (blinks; static under reduced motion), Direction (≥ sm) · Writing · Projects · Tools · Highlights · Now, GitHub/LinkedIn/email icons (≥ 900 px), theme toggle. X is left out while the account is deactivated.
-- **Footer:** same links everywhere (Now · Direction · 2027 agenda · Writing · Projects · Tools · Ideas · Highlights · About · Nesting tool · Cut list tool · Contact), then the annealing dot field (§10). Every post ends with
-  contact + onward links (rendered by `MarkdownPage.tsx`).
+- **Nav:** floating pill, max 800 px, fully rounded (999 px), 1 px `line` border, translucent (`rgba(13,15,20,.72)` dark /
+  `rgba(247,247,245,.8)` light) with 14 px backdrop blur. Left: the YÇ monogram + wordmark `yigitc` with the amber block
+  caret (wordmark hidden < 600 px). Then Writing · Projects · Highlights · About; GitHub (yigitckk), X (yigitopt),
+  LinkedIn (yigitck) and email icons ≥ 900 px; theme toggle.
+- **Footer:** Projects · Writing · Highlights · About · Contact, the location line, then the annealing dot field (§10),
+  which is also the page-bottom dot texture. Every post ends with contact + onward links (`MarkdownPage.tsx`).
 
 ## 7. Tools and demos
 
@@ -156,7 +167,7 @@ without leaving it, and a desktop visitor (1366 × 768) must still see the uploa
 Load `<link rel="stylesheet" href="/tools/_shared/brand.css">` then `/tools/_shared/product.css` before the tool's own
 `<style>`, and `<script src="/tools/_shared/product.js">` after the tool's scripts. Keep only tool-specific rules inline.
 
-1. **Site bar** (monogram + Now · Writing · Projects · Tools · Ideas · Contact) → `<header class="hero">`, two columns ≥ 900 px:
+1. **Site bar** (monogram + Writing · Projects · Highlights · About) → `<header class="hero">`, two columns ≥ 900 px:
    - left: breadcrumb `Home / Tools / Name` → **h1** (what it does, for whom) → **`.vp`** one-sentence value proposition in the
      buyer's words (the outcome first: "Fewer sheets…", "Buy fewer bars…") → **`.who`** "**For** …" one sentence naming the shop
      and the material → **privacy pill** (only if true) → **`ol.steps`**: exactly 3 steps, bold verb + one short line → one
@@ -180,10 +191,9 @@ Load `<link rel="stylesheet" href="/tools/_shared/brand.css">` then `/tools/_sha
 5. **How it works:** 3–6 sentences + link to the write-up; **Limits** in a `<details>` inside it.
 6. **FAQ** (`section.card.faq`, `<details>` per question, 4–7 questions): file formats in/out · privacy · kerf/gap ·
    rotation/direction · offcuts · accuracy (with the validation numbers). Answers ≤ 3 sentences, link to Limits for the rest.
-7. **Offer CTA** (`section.card.cta.offer#audit`, primary border): the paid question behind the free tool (the measured
-   material audit, free for the first five shops), one primary `mailto:` button with a subject naming the tool, one secondary
-   "Email a question".
-8. **Footer:** site links incl. Tools and the other tool + "free tool, no tracking". Also: favicon links, OG card 1200 × 630,
+7. **Contact CTA** (`section.card.cta.offer#contact`, primary border): one line inviting a question or an odd file, one
+   primary `mailto:` button with a subject naming the tool, one secondary link to the code. No paid offer.
+8. **Footer:** site links (Home · Projects · Writing · Tools · the other tool · About · Contact) + "free tool, no tracking". Also: favicon links, OG card 1200 × 630,
    sitemap entry in `scripts/postbuild.js`, links from posts as plain `<a>`.
 
 **Copy length:** hero text ≤ 70 words before the steps; one idea per section; numbers in the hero must match the study
@@ -193,8 +203,8 @@ screenshots that push the tool below the fold.
 **Tools index** (`/tools`, React route `src/pages/ToolsPage.tsx`, data `src/data/tools.ts`): one product card per tool
 (cover = `public/images/projects/<slug>-tool/cover.webp`, made by `python3 scripts/tool_covers.py` from `hero.svg`), name +
 `shipped · free` chip, value prop, **For**, a `Measured / You get / Is it optimal?` list, "Open the tool" (plain `<a>`) + study +
-project links; then the three labels; then the audit card. Each tool is also a project in `projects.json` (category
-`tools`) and a card in the home **Free tools** strip. Adding a tool = tool page + `tools.ts` entry + project entry + sitemap.
+project links; then the three labels. Each tool is also a project in `projects.json` (category `tools`) and a card on
+`/projects` (filter *Tools*); `/tools` is not in the nav. Adding a tool = tool page + `tools.ts` entry + project entry + sitemap.
 
 **Demo** (`public/demos/<slug>/index.html`): one HTML file (+ optional data JSON), no libraries, no external requests;
 token block from §4; honours `?theme=light|dark`; seeded randomness with the seed shown; engine between
@@ -215,6 +225,20 @@ token block from §4; honours `?theme=light|dark`; seeded randomness with the se
 
 - **Real artefacts only:** pipeline renders, charts from real runs, screenshots of the actual tool. No AI-generated images,
   stock photos, decorative illustration, emoji-as-icon or mascot. Client marks are cropped off, never painted over.
+- **Project covers** (every item in `src/data/build.ts`; `check_brand.py` fails on a missing file): 16:9, 1200 × 675
+  WebP, ≤ 80 KB, stored in `public/images/covers/` (or the project's own folder for CAD renders). One look for all of
+  them, made by `scripts/make_covers.py`:
+  - background `#0d0f14`, 64 px side margins; label DejaVu Sans Mono Bold, amber `#f5a524`, upper case, top-left;
+    headline DejaVu Sans Bold, `#e9ebee`, ≤ 2 lines, **states the measured result**; then ONE chart or diagram from the
+    project's own numbers (series blue `#7cc4f0` then amber; pass/fail green `#4ade80` / red `#f87171`; grid `#23272f`).
+  - **Live tools/pages:** a real headless screenshot in dark mode (1440 × 900), framed as a rounded window rising from the
+    bottom edge under the label (`make_covers.py --tools`). Never a mock-up.
+  - **Studies / repo-only work:** the chart cover above, numbers copied from the post or README (the script cites the
+    source table in each function).
+  - **Libraries** (published packages only): solid colour from `LIB_COLOURS` (one per library), bold mono wordmark, two
+    plain outline shapes.
+  - **Earlier CAD work:** the project's own render. Existing covers in the same dark chart style (field-service, vendor
+    selection, F1, signage pipeline) stay.
 - WebP ≤ 1800 px on the long side, target ≤ 250 KB (hard cap 400 KB); OG cards are typographic PNG 1200 × 630
   (`scripts/og_images.py`); `og.jpg` for projects 1200 px.
 - Every image has meaningful alt text; galleries are `loading=lazy` with width/height set (no layout shift).
@@ -229,8 +253,8 @@ token block from §4; honours `?theme=light|dark`; seeded randomness with the se
 - `prefers-reduced-motion` turns off transitions and all motion. **Allowed ambient motion, nothing else:** (1) the footer
   annealing field (`AnnealingField.tsx`: dithered contour dots in `info` blue, simulated-annealing walkers in amber,
   aria-hidden, ~30 fps, runs only while on screen and while the tab is visible, one still frame under reduced motion,
-  pointer drops a basin); (2) the home project marquee (pauses on hover/focus, becomes a static scroll row under reduced
-  motion); (3) the nav caret blink. No motion in tools, demos or posts beyond what a demo's own controls start.
+  pointer drops a basin); it doubles as the page-bottom dot texture, so no second texture is added; (2) the nav caret
+  blink; (3) the 1.5 % cover zoom on hover (off under reduced motion). No motion in tools, demos or posts beyond what a demo's own controls start.
 - Colour is never the only signal: pass/fail also has a word or icon; chart series also differ by dash or label.
 - `lang="en"`, one h1, landmark elements (`header`, `main`/`section`, `footer`), labelled form fields, `title` on iframes.
 - Touch targets ≥ 36 px on mobile; no horizontal scroll at 390 px (wide tables scroll inside an `overflow-x:auto` wrapper).
@@ -252,10 +276,10 @@ No third-party trackers, fonts or CDNs on tools and demos. Heavy work runs in a 
 ## 12. Checks before merging
 
 1. `python3 scripts/check_brand.py` → 0 FAIL (front matter, banned words, stale promises, demo tokens, tool/product skeleton,
-   `/now` + `/ideas` data).
+   tagline in sync, no retired positioning or links, every project cover exists).
 2. External links: `grep -ohE "https?://[^\")> ]+" src/blog/*.md src/data/*.json | sort -u | xargs -n1 curl -s -o /dev/null -L -m 15 -A "Mozilla/5.0" -w "%{http_code} %{url_effective}\n"`;
    403/999 from Cloudflare/LinkedIn are bot walls: open them once in a real browser.
 3. `npm run build` exits 0; then delete `build/` (disk).
 4. Screenshots light + dark at 1366 and 390 px of every changed page (headless Chrome against `python3 -m http.server`
    on `build/`); look at them.
-5. Numbers repeated on home / `/now` / `/ideas` / OG cards match the source post.
+5. Numbers repeated on home / `/projects` cards / covers / OG cards match the source post.

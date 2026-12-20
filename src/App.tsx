@@ -1,6 +1,6 @@
 // src/App.tsx
 import React, { useState, useEffect, useMemo } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -16,13 +16,10 @@ import Blog from './components/Blog';
 import MarkdownPage from './components/MarkdownPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectPage from './pages/ProjectPage';
-import NowPage from './pages/NowPage';
-import IdeasPage from './pages/IdeasPage';
 import ToolsPage from './pages/ToolsPage';
 import HighlightsPage from './pages/HighlightsPage';
 import AboutPage from './pages/AboutPage';
-import DirectionPage from './pages/DirectionPage';
-import AgendaPage from './pages/AgendaPage';
+import { ARCHIVED_POSTS, RETIRED_ROUTES } from './data/build';
 import ScrollToTop from './components/ScrollToTop';
 import SiteFooter from './components/SiteFooter';
 import { HelmetProvider } from 'react-helmet-async';
@@ -145,13 +142,16 @@ const App: React.FC = () => {
             <Route path="/blog/:slug" element={<MarkdownPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:slug" element={<ProjectPage />} />
-            <Route path="/now" element={<NowPage />} />
-            <Route path="/ideas" element={<IdeasPage />} />
             <Route path="/tools" element={<ToolsPage />} />
             <Route path="/highlights" element={<HighlightsPage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/direction" element={<DirectionPage />} />
-            <Route path="/agenda" element={<AgendaPage />} />
+            {/* Retired pages and unpublished posts: old links land somewhere useful instead of a 404. */}
+            {RETIRED_ROUTES.map((r) => (
+              <Route key={r} path={r} element={<Navigate to="/" replace />} />
+            ))}
+            {ARCHIVED_POSTS.map((s) => (
+              <Route key={s} path={`/blog/${s}`} element={<Navigate to="/blog" replace />} />
+            ))}
           </Routes>
         </Box>
         <SiteFooter />

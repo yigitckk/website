@@ -28,9 +28,9 @@ const person = {
   '@type': 'Person',
   name: 'Yiğit Çelik',
   url: SITE,
-  jobTitle: 'Industrial engineering student · applied AI & ML engineer',
-  description: 'Applied AI and ML: forecasting, optimisation and AI agent systems, measured on real data.',
-  knowsAbout: ['Applied AI engineering', 'Machine learning', 'Forecasting', 'Operations research', 'Optimisation', 'Industrial engineering', 'Decision science (MCDM)'],
+  jobTitle: 'AI & ML engineering · industrial engineering student',
+  description: 'AI engineering, ML engineering and agentic development, measured.',
+  knowsAbout: ['AI engineering', 'Machine learning engineering', 'Agentic development', 'Retrieval-augmented generation', 'Evaluation', 'Forecasting'],
   address: { '@type': 'PostalAddress', addressLocality: 'Manisa', addressCountry: 'TR' },
   sameAs: ['https://github.com/yigitckk', 'https://www.linkedin.com/in/yigitck/'],
 };
@@ -74,9 +74,9 @@ const add = (r, lastmod) => routes.push({ loc: SITE + (r === '/' ? '/' : r), las
 
 const homeMeta = {
   route: '/',
-  title: 'Yiğit Çelik — applied AI & ML, measured',
+  title: 'Yiğit Çelik — AI engineering, ML engineering and agentic development',
   description:
-    'Applied AI and ML: forecasting, optimisation and AI agent systems, measured on real data. Industrial-engineering student: free sheet-nesting and cut-list tools, measured material & quote audits, case studies in forecasting, cutting, scheduling, simulation and RAG.',
+    'AI engineering, ML engineering and agentic development, measured. Write-ups with evaluation sets and honest baselines: retrieval (RAG), forecasting, simulation, optimisation and agents.',
   image: '/images/og/home.png',
   type: 'profile',
   jsonLd: person,
@@ -87,7 +87,7 @@ add('/');
 render({
   route: '/projects',
   title: 'Projects — Yiğit Çelik',
-  description: 'Optimisation & decision science, 3D sign design & parametric CAD, product visualisation and backend projects by Yiğit Çelik — each with the problem, the approach and a measured result.',
+  description: 'Things Yiğit Çelik has built: AI engineering, ML and agent projects first, then optimisation studies, free tools, backend work and earlier CAD work. Each links to a write-up, the code, or both.',
   image: '/images/og/projects.png',
   jsonLd: {
     '@context': 'https://schema.org',
@@ -129,26 +129,10 @@ for (const p of projects) {
 render({
   route: '/blog',
   title: 'Writing — Yiğit Çelik',
-  description: 'Measured case studies in optimisation, simulation, forecasting and retrieval, learning notes with in-browser simulations, and 3D & CAD work — every number from a run I executed.',
+  description: 'Measured write-ups on retrieval (RAG), forecasting, simulation and optimisation, plus learning notes with in-browser simulations. Every number comes from a run I executed.',
   image: '/images/og/blog.png',
 });
 add('/blog');
-
-render({
-  route: '/now',
-  title: 'Now — Yiğit Çelik',
-  description: 'What Yiğit Çelik is working on now: launching a free sheet-nesting tool, measured material & quote audits for sign shops, a weekly optimisation / applied-AI project ladder, and a research semester in Lisbon.',
-  image: '/images/og/now.png',
-});
-add('/now', JSON.parse(fs.readFileSync(path.join(root, 'src/data/now.json'), 'utf8')).updated);
-
-render({
-  route: '/ideas',
-  title: 'Ideas & directions — Yiğit Çelik',
-  description: 'Tools, measured studies, research directions and business-model notes around optimisation, applied AI and decision systems — each with an honest status: exploring, building or shipped.',
-  image: '/images/og/ideas.png',
-});
-add('/ideas', JSON.parse(fs.readFileSync(path.join(root, 'src/data/ideas.json'), 'utf8')).updated);
 
 const blogDir = path.join(root, 'src/blog');
 for (const f of fs.readdirSync(blogDir).filter((x) => x.endsWith('.md'))) {
@@ -192,25 +176,22 @@ render({
 add('/education');
 
 render({
-  route: '/direction',
-  title: 'Direction — the operational problems I work on · Yiğit Çelik',
-  description: 'Five problem families: material, capacity and time, stock, multi-criteria decisions and checkable AI systems. For each: shipped work with measured numbers, an open research question and the next technique.',
-});
-add('/direction');
-
-render({
-  route: '/agenda',
-  title: '2027 agenda — what I will study, research and ship · Yiğit Çelik',
-  description: 'My 2027 agenda in five lanes (academic, operational, technology & systems, economic, human & cultural): research at NOVA FCT, measured studies, tools, and the study tracks behind them, each with a month and a status.',
-});
-add('/agenda');
-
-render({
   route: '/about',
-  title: 'About — how I work · Yiğit Çelik',
-  description: 'Who I am in two paragraphs, the five lanes my work sits in (academic, operational, technology & systems, economic, human & cultural), the five steps every project follows, and my focus areas.',
+  title: 'About · Yiğit Çelik',
+  description: 'AI engineering, ML engineering and agentic development, measured. A short statement, what I work on (AI engineering, ML engineering, agentic development), education and experience.',
 });
 add('/about');
+
+// Retired pages (/direction, /agenda, /now, /ideas) and unpublished posts: a small redirect page so old links don't 404.
+// React Router does the same client-side (src/App.tsx, src/data/build.ts). Not added to the sitemap.
+function redirect(route, target) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved — yigitc.tech</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">yigitc.tech${target}</a></body></html>`;
+  fs.mkdirSync(path.join(build, route), { recursive: true });
+  fs.writeFileSync(path.join(build, `${route}.html`), html);
+  fs.writeFileSync(path.join(build, route, 'index.html'), html);
+}
+for (const r of ['/direction', '/agenda', '/now', '/ideas']) redirect(r, '/');
+for (const s of ['my-2027-agenda-five-lanes-one-method', 'where-im-heading-operational-problems', 'choosing-a-freelance-niche-with-topsis', '3d-sign-visualization-what-i-built-so-far', 'sample-post', 'lambda']) redirect(`/blog/${s}`, '/blog');
 
 // static tools (plain HTML under public/, not SPA routes)
 add('/tools/sheet-nesting/');

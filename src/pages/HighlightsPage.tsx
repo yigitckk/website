@@ -11,7 +11,7 @@ declare const require: {
   context(path: string, deep?: boolean, filter?: RegExp): { keys(): string[] };
 };
 const postCount = require.context('../blog', false, /\.md$/).keys().length;
-const demoCount = 6; // public/demos/* (des-capacity, letter-nesting, negative-tracking, queueing-sim, rag-chunk-size, topsis-niche)
+const demoCount = 4; // demos embedded in published posts: des-capacity, letter-nesting, queueing-sim, rag-chunk-size (negative-tracking and topsis-niche belong to archived posts)
 
 const fmt = (d: string) => {
   if (/^\d{4}$/.test(d)) return d;

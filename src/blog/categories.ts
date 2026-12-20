@@ -1,5 +1,7 @@
 // Blog categories. A post opts in with `category: <key>` in its front matter.
 // Posts without a category still show under "All" (backward compatible).
+// Blog.tsx shows a category chip only when at least one published post uses it, so an empty category (e.g. essays
+// before the first hand-written one) stays hidden. Unpublished posts live in src/blog/_archive/ and are not counted.
 export interface BlogCategory {
   key: string;
   label: string;
@@ -18,19 +20,9 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     description: 'Theory intros with small simulations, written for the sake of learning.',
   },
   {
-    key: '3d-cad',
-    label: '3D & CAD work',
-    description: 'Sign and product visualization: parametric CAD, fabrication files, renders.',
-  },
-  {
     key: 'essays',
     label: 'Essays & reading notes',
     description: 'Written by me, by hand, after reading or thinking something through. No AI drafting.',
-  },
-  {
-    key: 'ideas-notes',
-    label: 'Ideas & notes',
-    description: 'Shorter notes, open questions and work in progress.',
   },
 ];
 

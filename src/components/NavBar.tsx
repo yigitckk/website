@@ -1,14 +1,17 @@
-// src/components/NavBar.tsx — floating bar: wordmark with a blinking caret, page links, profile icons, theme toggle.
+// src/components/NavBar.tsx — floating pill (BRAND_STANDARD §6): monogram + wordmark with a blinking caret on the left,
+// Writing · Projects · Highlights · About, then GitHub / X / LinkedIn / email icons (≥ 900 px) and the theme toggle.
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Box, Typography, IconButton, Tooltip } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import XIcon from '@mui/icons-material/X';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import { useTheme } from '@mui/material/styles';
 import { CONTACT_EMAIL } from './Contact';
+import Monogram from './Monogram';
 
 interface NavBarProps {
   toggleTheme: () => void;
@@ -16,16 +19,15 @@ interface NavBarProps {
 }
 
 const navItems: { to: string; label: string; hideXs?: boolean }[] = [
-  { to: '/direction', label: 'Direction', hideXs: true },
   { to: '/blog', label: 'Writing' },
   { to: '/projects', label: 'Projects' },
-  { to: '/tools', label: 'Tools' },
   { to: '/highlights', label: 'Highlights' },
-  { to: '/now', label: 'Now', hideXs: true },
+  { to: '/about', label: 'About' },
 ];
 
 const profiles = [
   { label: 'GitHub', href: 'https://github.com/yigitckk', icon: <GitHubIcon sx={{ fontSize: 17 }} /> },
+  { label: 'X', href: 'https://x.com/yigitopt', icon: <XIcon sx={{ fontSize: 15 }} /> },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yigitck/', icon: <LinkedInIcon sx={{ fontSize: 18 }} /> },
   { label: 'Email', href: `mailto:${CONTACT_EMAIL}`, icon: <MailOutlineIcon sx={{ fontSize: 18 }} /> },
 ];
@@ -55,9 +57,9 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
           alignItems: 'center',
           justifyContent: 'space-between',
           px: { xs: 1.5, sm: 2 },
-          borderRadius: '12px',
+          borderRadius: '999px',
           border: `1px solid ${theme.palette.divider}`,
-          backgroundColor: dark ? 'rgba(22, 24, 29, 0.82)' : 'rgba(247, 247, 245, 0.86)',
+          backgroundColor: dark ? 'rgba(13, 15, 20, 0.72)' : 'rgba(247, 247, 245, 0.8)',
           backdropFilter: 'blur(14px)',
           WebkitBackdropFilter: 'blur(14px)',
         }}
@@ -76,8 +78,11 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
             fontSize: { xs: '1rem', sm: '1.15rem' },
             letterSpacing: '0.02em',
             flexShrink: 0,
+            gap: 1,
           }}
         >
+          <Monogram size={22} tile={!dark} />
+          <Box component="span" sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center' }}>
           yigitc
           <Box
             component="span"
@@ -93,6 +98,7 @@ const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
               '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
             }}
           />
+          </Box>
         </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.25, sm: 2.25 } }}>

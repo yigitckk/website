@@ -4,7 +4,6 @@ import { Box, Typography, Link as MuiLink, Button } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 import Seo from '../components/Seo';
-import { CONTACT_EMAIL } from '../components/Contact';
 import { SITE_URL } from '../data/projects';
 import { tools, Tool } from '../data/tools';
 
@@ -139,22 +138,6 @@ const ToolsPage: React.FC = () => {
         </Box>
       </Box>
 
-      <Box component="section" sx={{ border: `1px solid ${theme.palette.primary.main}`, borderRadius: 2, backgroundColor: theme.palette.background.paper, p: { xs: 2, sm: 2.5 } }}>
-        <Typography variant="body1" sx={{ fontWeight: 600, mb: 1 }}>
-          Want the numbers for your own shop?
-        </Typography>
-        <Typography variant="body2" sx={{ color: theme.palette.text.secondary, lineHeight: 1.7, mb: 2 }}>
-          In a free measured material audit I run your last 4–8 weeks of cut files or cut lists and compare what you bought with what the
-          same parts need, in money, on one page. Free for the first five shops, in exchange for an anonymised case study.{' '}
-          <MuiLink component={RouterLink} to="/#audit" sx={{ color: theme.palette.primary.main }}>
-            What the audit covers
-          </MuiLink>
-          .
-        </Typography>
-        <Button variant="contained" href={`mailto:${CONTACT_EMAIL}?subject=Free%20material%20audit`}>
-          Ask for a free audit
-        </Button>
-      </Box>
     </Box>
   );
 };

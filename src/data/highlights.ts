@@ -45,14 +45,6 @@ export const highlights: Highlight[] = [
     url: '/blog/cutting-stock-ffd-vs-column-generation',
   },
   {
-    date: '2026-12-05',
-    kind: 'writing',
-    title: 'Choosing a freelance niche with TOPSIS',
-    detail: 'Ten options, seven criteria, 20,000 random weightings: one option stays in the top 3 94% of the time.',
-    where: 'MCDM study',
-    url: '/blog/choosing-a-freelance-niche-with-topsis',
-  },
-  {
     date: '2026-12-04',
     kind: 'shipped',
     title: 'Sheet Nesting tool goes live',
@@ -144,10 +136,12 @@ export const highlights: Highlight[] = [
 
 /** Shown on the home page under "Open source". Descriptions say what the repo proves, not what it is built with. */
 export const openSource: { name: string; desc: string; url: string; lang: string }[] = [
+  { name: 'x402-paid-tool', desc: 'A TOPSIS API that AI agents pay per call over HTTP 402 (testnet).', url: 'https://github.com/yigitckk/x402-paid-tool', lang: 'Python' },
+  { name: 'intermittent-demand-audit', desc: 'Croston, SBA and TSB against a moving average on 2,674 spare-part series, method chosen per part.', url: 'https://github.com/yigitckk/intermittent-demand-audit', lang: 'Python' },
+  { name: 'cad-task-prep', desc: 'Grades a STEP model against a dimensioned drawing with geometric checks, PASS or FAIL.', url: 'https://github.com/yigitckk/cad-task-prep', lang: 'Python' },
+  { name: 'des-capacity', desc: 'SimPy model of a workshop: when a second CNC router pays for itself.', url: 'https://github.com/yigitckk/des-capacity', lang: 'Python' },
   { name: 'cut-stock-1d', desc: 'FFD vs column generation vs ALNS on 75 BPPLIB instances, with the LP bound.', url: 'https://github.com/yigitckk/cut-stock-1d', lang: 'Python' },
   { name: 'letter-nesting', desc: 'True-shape nesting of letter parts: a 100-line heuristic against CP-SAT and sparrow.', url: 'https://github.com/yigitckk/letter-nesting', lang: 'Python' },
-  { name: 'des-capacity', desc: 'SimPy model of a sign shop: when a second CNC router pays for itself.', url: 'https://github.com/yigitckk/des-capacity', lang: 'Python' },
-  { name: 'niche-topsis', desc: 'TOPSIS, VIKOR and PROMETHEE II on a real decision, with rank stability under random weights.', url: 'https://github.com/yigitckk/niche-topsis', lang: 'Python' },
-  { name: 'x402-paid-tool', desc: 'A TOPSIS API that AI agents pay per call over HTTP 402 (testnet).', url: 'https://github.com/yigitckk/x402-paid-tool', lang: 'Python' },
+  { name: 'vendor-selection-mcdm', desc: 'AHP weights with a consistency check, TOPSIS ranking, for supplier selection.', url: 'https://github.com/yigitckk/vendor-selection-mcdm', lang: 'Python' },
   { name: 'job-queue', desc: 'PostgreSQL job queue: FOR UPDATE SKIP LOCKED, bounded retries, dead-letter table.', url: 'https://github.com/yigitckk/job-queue', lang: 'Python' },
 ];

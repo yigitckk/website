@@ -34,7 +34,7 @@
       "summary": "The heuristic from my nesting study, shipped as a browser tool: DXF in, nested sheets, utilisation, material cost and a cut-ready DXF out, with a label that says whether the result is optimal. On 109 real letter faces it needs 2 sheets where hand-laid rows need 4.",
       "date": "2026-12-04",
       "status": "live",
-      "cover": "/images/projects/sheet-nesting-tool/cover.webp",
+      "cover": "/images/covers/sheet-nesting-tool.webp",
       "coverAlt": "Product cover: the tool's sample file, 60 letter parts on 2440 × 1220 mm sheets. Rows of bounding boxes need 3 sheets, the tool's true-shape nest needs 2.",
       "ogImage": "/images/projects/sheet-nesting-tool/og.jpg",
       "gallery": [
@@ -93,7 +93,7 @@
       "summary": "The four methods from my cutting-stock study, shipped as a browser tool: lengths in, a cut pattern per bar, waste, cost and kept offcuts out, plus a lower bound that proves when no plan can do better. On 107 real letter-return strips, first-fit decreasing needs 45; the tool finds 44, the bound.",
       "date": "2026-12-05",
       "status": "live",
-      "cover": "/images/projects/cut-list-tool/cover.webp",
+      "cover": "/images/covers/cut-list-tool.webp",
       "coverAlt": "Product cover: 107 letter-return strips on 2440 mm stock. First-fit decreasing needs 45 strips, the tool 44, which equals the lower bound.",
       "ogImage": "/images/projects/cut-list-tool/og.jpg",
       "gallery": [
@@ -773,7 +773,7 @@
       "summary": "Atomic claim with FOR UPDATE SKIP LOCKED, bounded retries and a dead-letter quarantine — a queue as a pattern, not a broker.",
       "date": "2026-06-24",
       "status": "done",
-      "cover": "/images/projects/job-queue/cover.webp",
+      "cover": "/images/covers/job-queue.webp",
       "coverAlt": "Job queue architecture diagram",
       "ogImage": "/images/projects/job-queue/og.jpg",
       "gallery": [
