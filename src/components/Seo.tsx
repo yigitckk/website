@@ -50,5 +50,5 @@ export const personJsonLd = {
   description: 'AI engineering, ML engineering and agentic development, measured.',
   knowsAbout: ['AI engineering', 'Machine learning engineering', 'Agentic development', 'Retrieval-augmented generation', 'Evaluation', 'Forecasting'],
   address: { '@type': 'PostalAddress', addressLocality: 'Manisa', addressCountry: 'TR' },
-  sameAs: ['https://github.com/yigitckk', 'https://www.linkedin.com/in/yigitck/'],
+  sameAs: ['https://github.com/yigitckk', 'https://x.com/yigitopt', 'https://www.linkedin.com/in/yigitck/'],
 };

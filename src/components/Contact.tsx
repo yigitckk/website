@@ -1,9 +1,9 @@
 // src/components/Contact.tsx — "Get in touch": one row per channel, email first with a Copy button.
-// X is not listed while the account is deactivated (Dec 2026); add it back here and in Seo/postbuild sameAs when it returns.
 import React, { useState } from 'react';
 import { Box, Typography, Link, ButtonBase } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import XIcon from '@mui/icons-material/X';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import NorthEastIcon from '@mui/icons-material/NorthEast';
@@ -13,6 +13,7 @@ export const CONTACT_EMAIL = 'yigitcelik798@gmail.com';
 
 const links = [
   { label: 'GitHub', href: 'https://github.com/yigitckk', icon: <GitHubIcon sx={{ fontSize: 16 }} />, handle: '@yigitckk' },
+  { label: 'X', href: 'https://x.com/yigitopt', icon: <XIcon sx={{ fontSize: 15 }} />, handle: '@yigitopt' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yigitck/', icon: <LinkedInIcon sx={{ fontSize: 17 }} />, handle: 'yigitck' },
   {
     label: 'CV (PDF)',
