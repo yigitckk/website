@@ -9,20 +9,16 @@
 
 Kinds
   study    : matplotlib chart/diagram from the numbers in the linked post or repo README (never invented).
-  tool     : a real dark-mode headless screenshot of a live static page under public/, framed like a landing shot.
   library  : solid-colour wordmark with two plain geometric shapes (one colour per library, LIB_COLOURS).
+  (Tool screenshot covers and the covers of work removed on 2026-12-20 are in git history; see _archive/.)
 
     python3 scripts/make_covers.py                 # all study covers
-    python3 scripts/make_covers.py rag x402        # only these
-    uv run --with playwright python scripts/make_covers.py --tools   # tool screenshots (needs /usr/bin/google-chrome)
+    python3 scripts/make_covers.py rag outreach    # only these
 
 Writes public/images/covers/<key>.webp.
 """
 import io
 import sys
-import threading
-import functools
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -115,79 +111,6 @@ def rag():
     save(fig, plt, "rag-chunk-size")
 
 
-def forecasting():
-    # src/blog/forecasting-a-part-that-moves-twice-a-year.md, test MASE (mean), lower is better
-    rows = [("per-part selection", 0.892), ("moving average, 12 mo", 0.922), ("TSB", 1.001),
-            ("naive mean (ERP-style)", 1.070), ("SBA", 1.313), ("Croston", 1.349)]
-    fig, plt = frame("Intermittent demand · 2,674 real part series", "Choosing the method per part cuts\nerror 16.6% against an ERP-style average")
-    ax = chart_axes(fig, left=MARGIN + 230)
-    ax.grid(axis="y", visible=False)
-    ax.grid(axis="x", color=GRID, lw=1)
-    names = [r[0] for r in rows][::-1]
-    vals = [r[1] for r in rows][::-1]
-    cols = [BLUE if n == "per-part selection" else AMBER if "ERP" in n else "#3a4150" for n in names]
-    ax.barh(names, vals, color=cols, height=0.62)
-    for i, v in enumerate(vals):
-        ax.text(v + 0.015, i, f"{v:.3f}", va="center", size=12, color=FG)
-    ax.set_xlim(0, 1.5)
-    ax.tick_params(axis="y", labelsize=13, labelcolor=FG)
-    ax.set_xlabel("test MASE, mean over parts (lower is better)", size=12, labelpad=8)
-    save(fig, plt, "intermittent-demand")
-
-
-def des():
-    # src/blog/discrete-event-simulation-second-machine.md, late jobs by orders/day
-    lam = ["3.8", "4.0", "4.2"]
-    one = [4.0, 7.6, 14.2]
-    two = [0.04, 0.04, 0.05]
-    fig, plt = frame("Discrete-event simulation · SimPy", "A second router pays once a late\njob costs more than about $270")
-    ax = chart_axes(fig)
-    import numpy as np
-    x = np.arange(3)
-    ax.bar(x - 0.19, one, 0.36, color=AMBER, label="1 router")
-    ax.bar(x + 0.19, [max(v, 0.15) for v in two], 0.36, color=BLUE, label="2 routers")
-    for i, v in enumerate(one):
-        ax.text(i - 0.19, v + 0.4, f"{v:.1f}%", ha="center", size=13, color=FG)
-        ax.text(i + 0.19, 0.6, f"{two[i]:.2f}%", ha="center", size=11, color=MUTED)
-    ax.set_xticks(x, [f"{v} orders/day" for v in lam])
-    ax.set_ylim(0, 16)
-    ax.set_yticks([0, 5, 10, 15], ["0%", "5%", "10%", "15%"])
-    ax.set_ylabel("late jobs", size=12)
-    ax.legend(frameon=False, loc="upper left", fontsize=12, labelcolor=FG)
-    save(fig, plt, "des-second-machine")
-
-
-def cutting():
-    # src/blog/cutting-stock-ffd-vs-column-generation.md: optimum reached on N of 75 public instances
-    meth = ["first-fit decreasing", "column generation", "ALNS"]
-    vals = [18, 28, 32]
-    fig, plt = frame("1D cutting stock · 75 public instances", "Known optimum reached on\n18 → 28 → 32 of 75 instances")
-    ax = chart_axes(fig)
-    ax.bar(meth, vals, color=["#3a4150", BLUE, BLUE], width=0.5)
-    for i, v in enumerate(vals):
-        ax.text(i, v + 1, f"{v} / 75", ha="center", size=14, color=FG)
-    ax.set_ylim(0, 40)
-    ax.set_ylabel("instances solved to the optimum", size=12)
-    ax.tick_params(axis="x", labelsize=13, labelcolor=FG)
-    save(fig, plt, "cutting-stock")
-
-
-def nesting():
-    # src/blog/nesting-letter-parts-heuristic-vs-or-tools.md: 109 letter faces
-    meth = ["rows by hand", "CP-SAT on rectangles", "true-shape heuristic"]
-    vals = [4, 3, 2]
-    fig, plt = frame("Nesting · 109 real letter faces", "4 sheets by hand, 2 with a\ntrue-shape heuristic (£291 → £146)")
-    ax = chart_axes(fig)
-    ax.bar(meth, vals, color=["#3a4150", "#3a4150", BLUE], width=0.5)
-    for i, v in enumerate(vals):
-        ax.text(i, v + 0.1, f"{v} sheets", ha="center", size=14, color=FG)
-    ax.set_ylim(0, 5)
-    ax.set_yticks([0, 1, 2, 3, 4])
-    ax.set_ylabel("acrylic sheets used", size=12)
-    ax.tick_params(axis="x", labelsize=13, labelcolor=FG)
-    save(fig, plt, "letter-nesting")
-
-
 def x402():
     # github.com/yigitckk/x402-paid-tool: the HTTP 402 handshake, testnet only
     fig, plt = frame("x402 · HTTP 402 Payment Required · testnet", "An API that AI agents\npay per call")
@@ -217,88 +140,45 @@ def cad_checker():
     save(fig, plt, "cad-task-prep")
 
 
-def job_queue():
-    # github.com/yigitckk/job-queue: job states
-    fig, plt = frame("Job queue · PostgreSQL, no broker", "Atomic claims, bounded retries,\na dead-letter table")
-    ax = diagram_axes(fig)
-    box(ax, 0.1, 1.9, 2.0, 0.9, "queued", BLUE)
-    box(ax, 3.6, 1.9, 2.0, 0.9, "running", BLUE)
-    box(ax, 7.6, 2.6, 2.6, 0.9, "done", OK)
-    box(ax, 7.6, 0.4, 2.6, 0.9, "dead letter", BAD)
-    arrow(ax, (2.15, 2.35), (3.55, 2.35), "SKIP LOCKED", MUTED, dy=0.1)
-    arrow(ax, (5.65, 2.55), (7.55, 3.0))
-    ax.text(6.4, 2.95, "ok", size=11, color=OK, family="DejaVu Sans Mono", ha="center")
-    arrow(ax, (5.65, 2.1), (7.55, 0.9))
-    ax.text(6.9, 1.75, "max retries", size=11, color=BAD, family="DejaVu Sans Mono", ha="left")
-    ax.annotate("", xy=(1.1, 1.85), xytext=(4.6, 1.85), arrowprops=dict(arrowstyle="-|>", color=AMBER, lw=1.5, connectionstyle="arc3,rad=-0.45"))
-    ax.text(2.85, 0.75, "retry with backoff", ha="center", size=11, color=AMBER, family="DejaVu Sans Mono")
-    save(fig, plt, "job-queue")
+def outreach():
+    # src/data/projects.json "outreach-eval" (from ~/projects/outreach-eval/analysis/02_v1_v2_karsilastirma.md):
+    # blind A/B of drafter v1 vs v2 over 30 pairs
+    cats = ["v2 better", "v1 better", "both good", "both bad"]
+    vals = [8, 0, 0, 22]
+    fig, plt = frame("LLM evaluation · blind A/B · 30 pairs", "v2 won every pick, but I would\nsend neither in 22 of 30 pairs")
+    ax = chart_axes(fig)
+    ax.bar(cats, [max(v, 0.25) for v in vals], color=[BLUE, "#3a4150", "#3a4150", BAD], width=0.5)
+    for i, v in enumerate(vals):
+        ax.text(i, max(v, 0.25) + 0.6, str(v), ha="center", size=15, color=FG)
+    ax.set_ylim(0, 26)
+    ax.set_yticks([0, 10, 20])
+    ax.set_ylabel("pairs", size=12)
+    ax.tick_params(axis="x", labelsize=13, labelcolor=FG)
+    save(fig, plt, "outreach-eval")
 
 
-STUDIES = {"rag": rag, "forecasting": forecasting, "des": des, "cutting": cutting, "nesting": nesting,
-           "x402": x402, "cad": cad_checker, "job-queue": job_queue}
+def lrg():
+    # llm-regression-gate v0.1 (not yet public): library wordmark
+    library("llm-regression-gate", "llm-regression-gate", LIB_COLOURS[0], size=64)  # 72 px runs into the circle
+
+
+STUDIES = {"rag": rag, "x402": x402, "cad": cad_checker, "outreach": outreach, "lrg": lrg}
 
 
 # ----------------------------------------------------------------------------------------------- library covers
-def library(key, name, colour):
-    """Solid-colour wordmark cover with two plain shapes. Used for published packages only."""
+def library(key, name, colour, size=72):
+    """Solid-colour wordmark cover with two plain shapes, for packages (llm-regression-gate: v0.1, not yet public)."""
     from PIL import Image, ImageDraw, ImageFont
     im = Image.new("RGB", (W, H), colour)
     d = ImageDraw.Draw(im)
     d.ellipse((W - 420, -140, W + 120, 400), outline=(255, 255, 255), width=3)
     d.rectangle((W - 300, H - 230, W - 120, H - 50), outline=(255, 255, 255), width=3)
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 72)
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", size)
     d.text((MARGIN, H / 2), name, font=font, fill=(255, 255, 255), anchor="lm")
     OUT.mkdir(parents=True, exist_ok=True)
     im.save(OUT / f"{key}.webp", "WEBP", quality=90)
 
 
-# ----------------------------------------------------------------------------------------------- tool covers
-TOOLS = {"sheet-nesting-tool": ("/tools/sheet-nesting/", "Sheet Nesting · free browser tool"),
-         "cut-list-tool": ("/tools/cut-list/", "Cut List Optimiser · free browser tool")}
-
-
-def tools():
-    from PIL import Image, ImageDraw, ImageFont, ImageFilter
-    from playwright.sync_api import sync_playwright
-    handler = functools.partial(SimpleHTTPRequestHandler, directory=str(ROOT / "public"))
-    SimpleHTTPRequestHandler.log_message = lambda *a, **k: None
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    base = f"http://127.0.0.1:{srv.server_address[1]}"
-    mono = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 17)
-    with sync_playwright() as pw:
-        b = pw.chromium.launch(executable_path="/usr/bin/google-chrome")
-        page = b.new_page(viewport={"width": 1440, "height": 900}, color_scheme="dark", device_scale_factor=1)
-        page.add_init_script("localStorage.setItem('themeChoice','dark')")
-        for key, (url, label) in TOOLS.items():
-            page.goto(base + url, wait_until="networkidle")
-            page.wait_for_timeout(400)
-            shot = Image.open(io.BytesIO(page.screenshot())).convert("RGB")
-            # landing-shot frame: label top-left, the page as a rounded window rising from the bottom edge
-            canvas = Image.new("RGB", (W, H), BG)
-            d = ImageDraw.Draw(canvas)
-            d.text((MARGIN, 44), label.upper(), font=mono, fill=AMBER)
-            win_w = W - 2 * MARGIN
-            s = shot.resize((win_w, int(shot.height * win_w / shot.width)), Image.LANCZOS)
-            top = 92
-            s = s.crop((0, 0, win_w, H - top + 20))
-            mask = Image.new("L", s.size, 0)
-            ImageDraw.Draw(mask).rounded_rectangle((0, 0, s.width - 1, s.height + 40), radius=14, fill=255)
-            canvas.paste(s, (MARGIN, top), mask)
-            ImageDraw.Draw(canvas).rounded_rectangle((MARGIN - 1, top - 1, MARGIN + win_w, H + 40), radius=14, outline="#343944", width=2)
-            out = OUT / f"{key}.webp"
-            OUT.mkdir(parents=True, exist_ok=True)
-            canvas.save(out, "WEBP", quality=88)
-            print(out.relative_to(ROOT), f"{out.stat().st_size // 1024} KB")
-        b.close()
-    srv.shutdown()
-
-
 if __name__ == "__main__":
-    args = sys.argv[1:]
-    if "--tools" in args:
-        tools()
-    else:
-        for k in (args or STUDIES):
-            STUDIES[k]()
+    for k in (sys.argv[1:] or STUDIES):
+        STUDIES[k]()

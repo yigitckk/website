@@ -5,13 +5,13 @@ import { Link as RouterLink } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 import Seo from '../components/Seo';
 import { highlights, highlightKinds, openSource } from '../data/highlights';
-import { tools } from '../data/tools';
+import { projects } from '../data/projects';
 
 declare const require: {
   context(path: string, deep?: boolean, filter?: RegExp): { keys(): string[] };
 };
 const postCount = require.context('../blog', false, /\.md$/).keys().length;
-const demoCount = 4; // demos embedded in published posts: des-capacity, letter-nesting, queueing-sim, rag-chunk-size (negative-tracking and topsis-niche belong to archived posts)
+const demoCount = 1; // demos embedded in published posts: rag-chunk-size (the others belong to archived posts and live in _archive/)
 
 const fmt = (d: string) => {
   if (/^\d{4}$/.test(d)) return d;
@@ -23,10 +23,10 @@ const HighlightsPage: React.FC = () => {
   const theme = useTheme();
   const muted = theme.palette.text.secondary;
   const stats = [
-    { n: tools.length, label: 'free tools' },
+    { n: projects.length, label: 'project pages' },
     { n: demoCount, label: 'in-browser demos' },
     { n: postCount, label: 'posts' },
-    { n: openSource.length, label: 'study repositories' },
+    { n: openSource.length, label: 'public repositories' },
   ];
 
   const link = (url: string, children: React.ReactNode) =>
@@ -48,7 +48,7 @@ const HighlightsPage: React.FC = () => {
     <Box sx={{ pt: { xs: 3, sm: 5 } }}>
       <Seo
         title="Highlights — Yiğit Çelik"
-        description="A sourced record of what I have shipped, written and studied: free tools, measured write-ups, open-source repositories and study. Every entry links to the thing it describes."
+        description="A sourced record of what I have built, written and studied in AI engineering, ML engineering and agentic development. Every entry links to the thing it describes."
         path="/highlights"
       />
       <Typography component="h1" sx={{ fontSize: { xs: '1.15rem', sm: '1.2rem' }, fontWeight: 500, mb: 1 }}>

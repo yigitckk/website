@@ -96,13 +96,13 @@ const Blog: React.FC = () => {
 
   return (
     <Box sx={{ width: '100%', py: theme.spacing(4) }}>
-      <Seo title="Writing — Yiğit Çelik" description="Measured write-ups on retrieval (RAG), forecasting, simulation and optimisation, plus learning notes with in-browser simulations. Every number comes from a run I executed." image="/images/og/blog.png" path="/blog" />
+      <Seo title="Writing — Yiğit Çelik" description="Measured write-ups on AI engineering: retrieval (RAG), LLM evaluation and agents. Every number comes from a run I executed." image="/images/og/blog.png" path="/blog" />
       <Box sx={{ mb: theme.spacing(3) }}>
         <Typography variant="h4" component="h1" sx={{ fontWeight: 700, fontSize: { xs: '1.6rem', sm: '2rem' }, color: theme.palette.text.primary, mb: 1 }}>
           Writing
         </Typography>
         <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
-          Make it, measure it, write it down. Write-ups on retrieval (RAG), forecasting, simulation and optimisation, and learning notes with in-browser simulations. Every number comes from a run I executed, and every post ends with its limits.
+          Make it, measure it, write it down. Write-ups on retrieval (RAG), LLM evaluation and agents. Every number comes from a run I executed, and every post ends with its limits.
         </Typography>
       </Box>
 

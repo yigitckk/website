@@ -1,6 +1,6 @@
 # yigitc.tech — Brand & UX quality standard
 
-Binding for the React site, `public/tools/*` and `public/demos/*`. Version 2026-12-20 (repositioning: AI engineering, ML engineering and agentic development; one calm home; /projects with search, filters and designed covers; /direction, /agenda, /now, /ideas and the audit offer retired).
+Binding for the React site and `public/demos/*` (and `public/tools/*` if a tool ever returns). Version 2026-12-20 (repositioning: AI engineering, ML engineering and agentic development; one calm home; /projects with designed covers; content pruned to AI/ML/agent work; /direction, /agenda, /now, /ideas and the audit offer retired).
 Turkish summary + operations checklist: Obsidian `👑 Sovereign Empire/Marka_ve_Kalite_Standardi_2026-12-05.md`.
 Machine checks: `python3 scripts/check_brand.py` (§12). If this file and the code disagree, fix one of them in the same commit.
 
@@ -18,8 +18,23 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
 
 - **Identity (owner's call, 2026-12-20):** AI engineering, ML engineering, applied AI/ML and agentic development. Every
   piece of work is measured: evaluation sets, honest baselines, regression gates. Industrial engineering is his degree, not
-  the headline. Manufacturing, nesting, stock and material topics are **not** positioning; the sheet-nesting tool and the
-  OR studies stay as projects. No "problem families", no lanes, no paid-offer sections.
+  the headline. Manufacturing, nesting, stock and material topics are **not** positioning. No "problem families", no
+  lanes, no paid-offer sections.
+- **Pruning decision (owner's call, 2026-12-20): only AI / ML / agent work stays on the site.** Kept: the RAG chunk-size
+  study (post `chunk-size-vs-retrieval-quality`), `x402-paid-tool` (a TOPSIS API agents pay per call), `outreach-eval`
+  (hand-labelling an LLM email drafter; repo private, the deck PDF is linked), `llm-regression-gate` v0.1 (not yet public,
+  no link) and the drawing-to-CAD checker (`cad-task-prep`). **Removed:** Cut List and Sheet Nesting tools and `/tools`,
+  F1 strategy lab, field-service route optimiser, vendor selection MCDM, niche-topsis, DES second machine, forecasting /
+  intermittent-demand audit, cutting stock, letter nesting, job queue, auth service, plotpoint, the signage pipeline,
+  every sign / wallpaper / Etsy / product render ("Earlier CAD work") and user segmentation; their posts (cutting stock,
+  DES, forecasting, nesting, queueing, job-queue and auth-service postmortems, user segmentation) moved to
+  `src/blog/_archive/`. Static files of removed work (tools, demos, covers, galleries, OG cards) moved to `_archive/` at
+  the repo root, outside `public/`, so they are kept but not deployed. Every old URL redirects: removed projects, `/tools`
+  and the tool pages → `/projects`; archived posts and their demos → `/blog` (`src/data/redirects.json`, read by
+  `src/data/build.ts` for React Router `<Navigate>` and by `scripts/postbuild.js` for meta-refresh stubs). /projects has
+  no search or filter pills while the list is this short. Home *Open source* lists only public repos of kept work
+  (x402-paid-tool, cad-task-prep); add llm-regression-gate when it is public. `check_brand.py` fails on links to removed
+  work. New work must be AI engineering, ML engineering or agentic development to go on the site.
 - **Tagline:** *AI engineering, ML engineering and agentic development, measured.*
   Lives in `src/components/About.tsx` (`TAGLINE`), `src/components/Seo.tsx`, `scripts/postbuild.js` (home meta),
   `public/index.html`, `scripts/og_images.py`. Change all together and re-run `python3 scripts/og_images.py home`.
@@ -33,12 +48,12 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
   (`areas`, ~10 items condensed from an AI/ML curriculum). It is a study map, never a claim of expertise.
 - **About (`/about`, in this order):** short statement (`STATEMENT`, DRAFT-marked) → What I work on → Education and
   experience links (education, experience, certifications, highlights, CV).
-- **Home, in this order (one calm page, cobanov.dev-style):** hero → What I work on → Things I build (6 project cards,
-  `SELECTED` in `build.ts`, "See all N") → Writing (6 latest technical posts, title + summary + month) → Open source
+- **Home, in this order (one calm page, cobanov.dev-style):** hero → What I work on → Things I build (all project
+  cards while there are ≤ 6, `SELECTED` in `build.ts`, "All projects" link) → Writing (6 latest technical posts, title + summary + month) → Open source
   (public repos, one line each) → Highlights (5 latest) → Get in touch. Sections are separated by a 1 px divider, headed
   by a plain 1 rem label with a muted link on the right.
-- **Nav:** Writing · Projects · Highlights · About. `/tools/*` pages stay live and are reached from their projects, not
-  the nav. `/direction`, `/agenda`, `/now` and `/ideas` are retired: React Router and `postbuild.js` redirect them to `/`.
+- **Nav:** Writing · Projects · Highlights · About. `/tools` and the tool pages were removed on 2026-12-20 and redirect
+  to `/projects`. `/direction`, `/agenda`, `/now` and `/ideas` are retired: React Router and `postbuild.js` redirect them to `/`.
 - **Writing kinds:** technical studies (measured, AI tools allowed while building) vs **Essays & reading notes** (category
   `essays`, written by the owner by hand, no AI drafting — never generate these). Empty blog categories are hidden.
   Subjective or plan posts ("I counted my year", agendas) are not published. Unpublished posts move to
@@ -51,9 +66,10 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
 - Plain British English (*utilisation, colour, optimise*), first person, short sentences, active verbs.
 - **No number, no claim.** Every result states the number, how it was measured, and its limits. A number repeated on another
   page (home and /projects cards, covers, OG cards, project pages) must match the source post exactly. Current anchors:
-  nesting 4 → 3 → 2 sheets, £291 → £146 (109 faces); DES 7.6% late at 4 orders/day (85% load), break-even ≈ $270 per late
-  job; queueing 80% → 90% busy = 4 h → 9 h; RAG dense 87% → 48% at 512-word chunks; forecasting −16.6% MASE, 95% → 99% fill
-  ≈ 5× capital.
+  RAG dense 87% → 48% at 512-word chunks (300 SQuAD questions); outreach-eval validator vs hand labels 59% agreement,
+  Cohen's κ 0.19; blind A/B v1 vs v2 over 30 pairs = 8 / 0 / 0 / 22 (v2 better / v1 better / both good / both bad); v3
+  passed the gate 24/24 yet lost the blind test 1 to 7 against v2.2 (first 9 pairs); llm-regression-gate v0.1 = 52 tests,
+  zero runtime dependencies.
 - **Banned words:** revolutionary, cutting-edge, seamless, AI-powered, sovereign, world-class, leverage, unlock,
   game-changing, next-gen, supercharge. Also avoid unearned adjectives (*expert, passionate, robust* without a test).
 - **Promise only what exists.** Code not public → "available on request". Never "will be published", "coming soon",
@@ -141,11 +157,10 @@ focus ring) ≥ 3:1; `series-2` never carries text. React theme = `src/App.tsx`;
   - Description: the item's `line`, ≤ 2 muted lines (clamped), states the measured result.
   - Footer row, mono 0.74 rem muted: `year · category` left, domain right (`yigitc.tech` or `github.com`).
   - Grid: 2 columns ≥ 600 px, 1 on mobile; column gap 24 px, row gap 40 px.
-- **/projects** ("Things I have built" + "the long list; the home page keeps only a selection"): search box (42 px,
-  10 px radius, `paper`), then filter pills (32 px, pill radius; inactive = outline `line` + muted text, active = filled
-  `fg` with `bg` text). Filters: All · AI & LLM · Agents · ML & data · Optimisation · Tools · Libraries · Backend · Earlier
-  CAD work; a filter with no items is hidden. List label on the left ("All projects" / filter name), count on the right.
-  Filter and query live in the URL (`?f=ai&q=rag`). Sign renders and listing images sit only under *Earlier CAD work*.
+- **/projects** ("Things I have built" + one muted line): list label "All projects" on the left, count on the right,
+  then the card grid. Since the 2026-12-20 pruning there are five projects, so no search box and no filter pills; bring
+  them back (search 42 px, 10 px radius, `paper`; pills 32 px, filled when active, empty ones hidden, state in `?f=&q=`)
+  only if the list grows past about ten. Card footer category labels: AI & LLM · Agents · Evaluation · Libraries.
 - **CTA:** one primary button per section. E-mail CTAs are `mailto:` with a subject line. No paid-offer cards.
 - **Status chip:** small outlined pill: `exploring` muted · `building` info blue (MUI `secondary`) · `shipped` primary amber.
 - **Nav:** floating pill, max 800 px, fully rounded (999 px), 1 px `line` border, translucent (`rgba(13,15,20,.72)` dark /
@@ -159,7 +174,8 @@ focus ring) ≥ 3:1; `series-2` never carries text. React theme = `src/App.tsx`;
 
 ### 7a. Product/tool pages
 
-A tool page is also the product page: a visitor must learn **what it is, who it is for, and whether the answer is any good**
+*No tool ships since the 2026-12-20 pruning (archived in `_archive/public/tools/`). The rules below stay for any tool that
+returns.* A tool page is also the product page: a visitor must learn **what it is, who it is for, and whether the answer is any good**
 without leaving it, and a desktop visitor (1366 × 768) must still see the upload zone above the fold. Reference:
 `public/tools/sheet-nesting/` and `public/tools/cut-list/`; analysis behind it: Obsidian
 `👑 Sovereign Empire/Urun_Sayfasi_UX_Analizi_2026-12-05.md` (Mert Cobanov's product pages: what we copied and what we didn't).
@@ -232,13 +248,12 @@ token block from §4; honours `?theme=light|dark`; seeded randomness with the se
     headline DejaVu Sans Bold, `#e9ebee`, ≤ 2 lines, **states the measured result**; then ONE chart or diagram from the
     project's own numbers (series blue `#7cc4f0` then amber; pass/fail green `#4ade80` / red `#f87171`; grid `#23272f`).
   - **Live tools/pages:** a real headless screenshot in dark mode (1440 × 900), framed as a rounded window rising from the
-    bottom edge under the label (`make_covers.py --tools`). Never a mock-up.
+    bottom edge under the label. Never a mock-up. (The `--tools` mode left `make_covers.py` with the tools; it is in git
+    history.)
   - **Studies / repo-only work:** the chart cover above, numbers copied from the post or README (the script cites the
     source table in each function).
-  - **Libraries** (published packages only): solid colour from `LIB_COLOURS` (one per library), bold mono wordmark, two
-    plain outline shapes.
-  - **Earlier CAD work:** the project's own render. Existing covers in the same dark chart style (field-service, vendor
-    selection, F1, signage pipeline) stay.
+  - **Libraries:** solid colour from `LIB_COLOURS` (one per library), bold mono wordmark, two plain outline shapes
+    (`llm-regression-gate`, 64 px so the wordmark clears the circle).
 - WebP ≤ 1800 px on the long side, target ≤ 250 KB (hard cap 400 KB); OG cards are typographic PNG 1200 × 630
   (`scripts/og_images.py`); `og.jpg` for projects 1200 px.
 - Every image has meaningful alt text; galleries are `loading=lazy` with width/height set (no layout shift).

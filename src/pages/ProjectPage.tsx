@@ -144,7 +144,7 @@ const ProjectPage: React.FC = () => {
       {project.links.length > 0 && (
         <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: 4 }}>
           {project.links.map((l) => {
-            const external = l.url.startsWith('http') || l.url.startsWith('/tools/') || l.url.startsWith('/demos/');
+            const external = l.url.startsWith('http') || l.url.startsWith('/demos/') || l.url.startsWith('/files/') || /\.pdf$/i.test(l.url);
             const icon = l.url.includes('github.com') ? <GitHubIcon sx={{ fontSize: 16 }} /> : <LaunchIcon sx={{ fontSize: 16 }} />;
             return external ? (
               <Button key={l.url} href={l.url} {...(l.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} variant="outlined" size="small" startIcon={icon}>
@@ -200,7 +200,7 @@ const ProjectPage: React.FC = () => {
       )}
 
       <Typography variant="body2" sx={{ color: theme.palette.text.secondary, mb: 5 }}>
-        A similar problem in your shop or team?{' '}
+        A similar problem in your team?{' '}
         <MuiLink href="mailto:yigitcelik798@gmail.com" sx={{ color: theme.palette.primary.main }}>
           Email me
         </MuiLink>{' '}

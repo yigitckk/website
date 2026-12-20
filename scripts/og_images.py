@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Typographic Open Graph cards (1200 × 630) for the site's index pages and the nesting tool.
+"""Typographic Open Graph cards (1200 × 630) for the site's index pages (tool and study cards of work removed on 2026-12-20 are in _archive/).
 
 No imagery, no generated art: monogram, page name, one plain sentence, one measured line.
 Re-run after changing positioning copy:  python3 scripts/og_images.py [card ...]
@@ -19,17 +19,9 @@ CARDS = {
     "home": ("Yiğit Çelik", "AI engineering, ML engineering and agentic development, measured.",
              "Evaluation sets · honest baselines · regression gates"),
     "blog": ("Writing", "Measured write-ups and learning notes: problem → approach → measured result → limits.",
-             "RAG · forecasting · simulation · optimisation"),
-    "projects": ("Things I have built", "AI engineering, ML and agent projects, optimisation studies and free tools.",
+             "RAG · LLM evaluation · agents"),
+    "projects": ("Things I have built", "AI engineering, ML engineering and agent projects, each one measured.",
                  "Each links to a write-up, the code, or both"),
-    "sheet-nesting": ("Sheet Nesting", "Free true-shape DXF nesting for sign & laser shops. Runs in your browser; files never leave your computer.",
-                      "109 real letter faces: 2 sheets where hand-laid rows needed 4"),
-    "nesting-study": ("Nesting letter parts", "Same 109 acrylic letter faces, three methods: rows by hand, CP-SAT on bounding rectangles, a true-shape heuristic.",
-                      "4 sheets → 3 → 2 · measured, with the limits"),
-    "cut-list": ("Cut List Optimiser", "Free 1D cutting for bars, tubes and raceways: cut patterns, waste, cost and the gap to the best possible. Runs in your browser.",
-                 "Same engine as the benchmark: FFD, column generation, ALNS"),
-    "cutting-stock-study": ("Cutting bars to length", "First-fit decreasing vs column generation vs ALNS on 75 public instances and 18 sign-shop lists built from real job geometry.",
-                            "Optimum on 18 → 28 → 32 of 75 · 45 bars → 44 = bound"),
 }
 
 HTML = """<!doctype html><html><head><meta charset="utf-8"><style>
@@ -61,4 +53,4 @@ def main(only=None) -> None:
 
 if __name__ == "__main__":
     import sys
-    main(sys.argv[1:] or None)  # optional card names, e.g.  python3 scripts/og_images.py cut-list
+    main(sys.argv[1:] or None)  # optional card names, e.g.  python3 scripts/og_images.py blog

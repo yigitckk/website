@@ -16,10 +16,9 @@ import Blog from './components/Blog';
 import MarkdownPage from './components/MarkdownPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectPage from './pages/ProjectPage';
-import ToolsPage from './pages/ToolsPage';
 import HighlightsPage from './pages/HighlightsPage';
 import AboutPage from './pages/AboutPage';
-import { ARCHIVED_POSTS, RETIRED_ROUTES } from './data/build';
+import { ARCHIVED_POSTS, REDIRECTS } from './data/build';
 import ScrollToTop from './components/ScrollToTop';
 import SiteFooter from './components/SiteFooter';
 import { HelmetProvider } from 'react-helmet-async';
@@ -142,13 +141,14 @@ const App: React.FC = () => {
             <Route path="/blog/:slug" element={<MarkdownPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:slug" element={<ProjectPage />} />
-            <Route path="/tools" element={<ToolsPage />} />
             <Route path="/highlights" element={<HighlightsPage />} />
             <Route path="/about" element={<AboutPage />} />
-            {/* Retired pages and unpublished posts: old links land somewhere useful instead of a 404. */}
-            {RETIRED_ROUTES.map((r) => (
-              <Route key={r} path={r} element={<Navigate to="/" replace />} />
+            {/* Retired pages, removed work (2026-12-20 pruning) and unpublished posts: old links land somewhere useful
+                instead of a 404. Same list as the postbuild meta-refresh stubs (src/data/redirects.json). */}
+            {REDIRECTS.map((r) => (
+              <Route key={r.from} path={r.from} element={<Navigate to={r.to} replace />} />
             ))}
+            <Route path="/tools/*" element={<Navigate to="/projects" replace />} />
             {ARCHIVED_POSTS.map((s) => (
               <Route key={s} path={`/blog/${s}`} element={<Navigate to="/blog" replace />} />
             ))}

@@ -1,0 +1,54 @@
+{
+  "_comment": "Old URLs of retired pages and removed work (2026-12-20 pruning, docs/BRAND_STANDARD.md §1). Read by src/data/build.ts (React Router <Navigate>) and scripts/postbuild.js (meta-refresh stubs, noindex, not in the sitemap). Archived post slugs are taken from src/blog/_archive/*.md.",
+  "toHome": [
+    "/direction",
+    "/agenda",
+    "/now",
+    "/ideas"
+  ],
+  "toProjects": [
+    "/tools",
+    "/tools/sheet-nesting",
+    "/tools/cut-list",
+    "/projects/sheet-nesting-tool",
+    "/projects/cut-list-tool",
+    "/projects/halo-lit-channel-letter-sign",
+    "/projects/lobby-3d-logo-sign-metal-finishes",
+    "/projects/hexagon-metal-logo-sign-halo-lit",
+    "/projects/cafe-storefront-channel-letter-sign",
+    "/projects/storefront-sign-etsy-listing-gallery",
+    "/projects/wallpaper-true-scale-room-renders",
+    "/projects/skincare-set-product-renders",
+    "/projects/desk-lamp-product-renders",
+    "/projects/signage-cad-fabrication-pipeline",
+    "/projects/f1-strategy-lab",
+    "/projects/vendor-selection-mcdm",
+    "/projects/field-service-route-optimizer",
+    "/projects/auth-service",
+    "/projects/job-queue",
+    "/projects/plotpoint-space"
+  ],
+  "toBlog": [
+    "/demos/des-capacity",
+    "/demos/letter-nesting",
+    "/demos/negative-tracking",
+    "/demos/queueing-sim",
+    "/demos/topsis-niche"
+  ],
+  "archivedPosts": [
+    "3d-sign-visualization-what-i-built-so-far",
+    "auth-service-postmortem",
+    "choosing-a-freelance-niche-with-topsis",
+    "cutting-stock-ffd-vs-column-generation",
+    "discrete-event-simulation-second-machine",
+    "forecasting-a-part-that-moves-twice-a-year",
+    "job-queue-postmortem",
+    "lambda",
+    "my-2027-agenda-five-lanes-one-method",
+    "nesting-letter-parts-heuristic-vs-or-tools",
+    "queueing-intuition-90-percent-busy",
+    "sample-post",
+    "user_segmentation_blog",
+    "where-im-heading-operational-problems"
+  ]
+}

@@ -8,7 +8,7 @@
  *    data-rh so Helmet replaces them instead of duplicating).
  *  - writes build/404.html as SPA fallback for any unknown path.
  *  - writes build/sitemap.xml (robots.txt is static in public/).
- * Data source: src/data/projects.json + src/blog/*.md front matter.
+ * Data source: src/data/projects.json + src/blog/*.md front matter + src/data/redirects.json (retired and removed URLs).
  */
 const fs = require('fs');
 const path = require('path');
@@ -76,7 +76,7 @@ const homeMeta = {
   route: '/',
   title: 'Yiğit Çelik — AI engineering, ML engineering and agentic development',
   description:
-    'AI engineering, ML engineering and agentic development, measured. Write-ups with evaluation sets and honest baselines: retrieval (RAG), forecasting, simulation, optimisation and agents.',
+    'AI engineering, ML engineering and agentic development, measured. Write-ups and projects with evaluation sets, honest baselines and human labels: retrieval (RAG), LLM evaluation and agents.',
   image: '/images/og/home.png',
   type: 'profile',
   jsonLd: person,
@@ -87,7 +87,7 @@ add('/');
 render({
   route: '/projects',
   title: 'Projects — Yiğit Çelik',
-  description: 'Things Yiğit Çelik has built: AI engineering, ML and agent projects first, then optimisation studies, free tools, backend work and earlier CAD work. Each links to a write-up, the code, or both.',
+  description: 'Things Yiğit Çelik has built in AI engineering, ML engineering and agentic development: a RAG ablation, an LLM drafter checked against hand labels, a regression-gate package, an API agents pay per call and a drawing-to-CAD checker.',
   image: '/images/og/projects.png',
   jsonLd: {
     '@context': 'https://schema.org',
@@ -129,7 +129,7 @@ for (const p of projects) {
 render({
   route: '/blog',
   title: 'Writing — Yiğit Çelik',
-  description: 'Measured write-ups on retrieval (RAG), forecasting, simulation and optimisation, plus learning notes with in-browser simulations. Every number comes from a run I executed.',
+  description: 'Measured write-ups on AI engineering: retrieval (RAG), LLM evaluation and agents. Every number comes from a run I executed.',
   image: '/images/og/blog.png',
 });
 add('/blog');
@@ -154,17 +154,9 @@ for (const f of fs.readdirSync(blogDir).filter((x) => x.endsWith('.md'))) {
 }
 
 render({
-  route: '/tools',
-  title: 'Free tools — Yiğit Çelik',
-  description: 'Free browser tools for sign shops and fabricators: true-shape sheet nesting from DXF and a cut-list optimiser for bars and tubes. Files stay on your computer, and every result says how close it is to the best possible.',
-  image: '/images/projects/sheet-nesting-tool/og.jpg',
-});
-add('/tools');
-
-render({
   route: '/highlights',
   title: 'Highlights — Yiğit Çelik',
-  description: 'A sourced record of what I have shipped, written and studied: free tools, measured write-ups, open-source repositories and study. Every entry links to the thing it describes.',
+  description: 'A sourced record of what I have built, written and studied in AI engineering, ML engineering and agentic development. Every entry links to the thing it describes.',
 });
 add('/highlights');
 
@@ -182,20 +174,26 @@ render({
 });
 add('/about');
 
-// Retired pages (/direction, /agenda, /now, /ideas) and unpublished posts: a small redirect page so old links don't 404.
-// React Router does the same client-side (src/App.tsx, src/data/build.ts). Not added to the sitemap.
+// Retired pages, removed work (2026-12-20 pruning: tools, non-AI projects, their demos) and unpublished posts: a small
+// redirect page so old links don't 404. React Router does the same client-side (src/App.tsx via src/data/build.ts).
+// Not added to the sitemap.
 function redirect(route, target) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved — yigitc.tech</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">yigitc.tech${target}</a></body></html>`;
   fs.mkdirSync(path.join(build, route), { recursive: true });
   fs.writeFileSync(path.join(build, `${route}.html`), html);
   fs.writeFileSync(path.join(build, route, 'index.html'), html);
 }
-for (const r of ['/direction', '/agenda', '/now', '/ideas']) redirect(r, '/');
-for (const s of ['my-2027-agenda-five-lanes-one-method', 'where-im-heading-operational-problems', 'choosing-a-freelance-niche-with-topsis', '3d-sign-visualization-what-i-built-so-far', 'sample-post', 'lambda']) redirect(`/blog/${s}`, '/blog');
-
-// static tools (plain HTML under public/, not SPA routes)
-add('/tools/sheet-nesting/');
-add('/tools/cut-list/');
+const redirects = JSON.parse(fs.readFileSync(path.join(root, 'src/data/redirects.json'), 'utf8'));
+let nRedirects = 0;
+for (const [key, target] of [['toHome', '/'], ['toProjects', '/projects'], ['toBlog', '/blog']]) {
+  for (const r of redirects[key]) {
+    redirect(r, target);
+    nRedirects += 1;
+  }
+}
+const archived = fs.readdirSync(path.join(root, 'src/blog/_archive')).filter((x) => x.endsWith('.md')).map((x) => x.replace(/\.md$/, ''));
+for (const s of archived) redirect(`/blog/${s}`, '/blog');
+nRedirects += archived.length;
 
 // SPA fallback for unknown paths (GitHub Pages serves 404.html with status 404)
 fs.writeFileSync(path.join(build, '404.html'), fs.readFileSync(path.join(build, 'index.html'), 'utf8'));
@@ -205,4 +203,4 @@ const sitemap =
   routes.map((r) => `  <url><loc>${r.loc}</loc><lastmod>${r.lastmod}</lastmod></url>`).join('\n') +
   '\n</urlset>\n';
 fs.writeFileSync(path.join(build, 'sitemap.xml'), sitemap);
-console.log(`postbuild: ${routes.length} routes pre-rendered (meta only), sitemap.xml + 404.html written`);
+console.log(`postbuild: ${routes.length} routes pre-rendered (meta only), ${nRedirects} redirect stubs, sitemap.xml + 404.html written`);

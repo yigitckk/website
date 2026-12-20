@@ -8,10 +8,13 @@ Checks
             stale promises ("will be published", "coming soon"); no leftover HTML comments.
   demos   : favicon, ?theme= support, standalone back-link, canonical token values.
   tools   : load /tools/_shared/brand.css + product.css, favicon, Limits, privacy line, product template (hero, who,
-            3 steps, figure, verdict badge, optimality box, FAQ, contact CTA), banned words.
+            3 steps, figure, verdict badge, optimality box, FAQ, contact CTA), banned words. (No tools ship since the
+            2026-12-20 pruning; they live in _archive/public/tools/. The check stays for any tool that comes back.)
   position: the tagline is identical in every file that carries it (§1); the retired positioning (problem families,
             /now, /ideas, /direction, /agenda, the material & quote audit offer) does not come back in src/ or tools.
-  covers  : every item in src/data/build.ts points at an existing 16:9 cover (§9).
+  covers  : every item in src/data/build.ts and src/data/projects.json points at an existing cover / OG image (§9).
+  pruning : (2026-12-20, §1) no page links to removed work (tools, removed projects, archived posts and demos);
+            every removed URL has a redirect; links to /projects/<slug> and /blog/<slug> resolve.
 External links are not fetched here (bot walls make that flaky); see the standard for the curl loop.
 """
 import json, re, sys, pathlib
@@ -55,7 +58,7 @@ for f in sorted((ROOT / 'src/blog').glob('*.md')):
             fail(f'{f.name}: stale promise "{w}"')
     if '<!--' in body:
         warn(f'{f.name}: HTML comment left in post')
-    if f.name not in ('auth-service-postmortem.md', 'job-queue-postmortem.md', 'user_segmentation_blog.md') and not re.search(r'^#+ .*limit', body, re.I | re.M):
+    if not re.search(r'^#+ .*limit', body, re.I | re.M):
         warn(f'{f.name}: no "Limits" heading')
 
 # ---- demos
@@ -122,6 +125,46 @@ build_ts = (ROOT / 'src/data/build.ts').read_text()
 for c in re.findall(r"cover: '([^']+)'", build_ts):
     if not (ROOT / 'public' / c.lstrip('/')).exists():
         fail(f'build.ts: cover {c} does not exist')
+projects = json.loads((ROOT / 'src/data/projects.json').read_text())['projects']
+for p in projects:
+    for k in ('cover', 'ogImage'):
+        if p.get(k) and not (ROOT / 'public' / p[k].lstrip('/')).exists():
+            fail(f'projects.json {p["slug"]}: {k} {p[k]} does not exist')
+    for l in p['links']:
+        if l['url'].startswith('/') and not l['url'].startswith('/projects/') and not (ROOT / 'public' / l['url'].lstrip('/')).exists():
+            fail(f'projects.json {p["slug"]}: link {l["url"]} is not a file under public/')
+
+# ---- pruning (§1, 2026-12-20): removed work stays off the site, its old URLs redirect
+red = json.loads((ROOT / 'src/data/redirects.json').read_text())
+archived = sorted(f.stem for f in (ROOT / 'src/blog/_archive').glob('*.md'))
+if sorted(red['archivedPosts']) != archived:
+    fail('src/data/redirects.json: archivedPosts out of sync with src/blog/_archive/*.md')
+removed = red['toHome'] + red['toProjects'] + red['toBlog'] + [f'/blog/{s}' for s in archived]
+live_slugs = {p['slug'] for p in projects}
+live_posts = {f.stem for f in (ROOT / 'src/blog').glob('*.md')}
+for s in [r[len('/projects/'):] for r in red['toProjects'] if r.startswith('/projects/')]:
+    if s in live_slugs: fail(f'redirects.json: /projects/{s} redirects but the project is still live')
+for d in ('public/tools',):
+    if (ROOT / d).exists() and any((ROOT / d).glob('*/index.html')) and '/tools' in red['toProjects']:
+        fail(f'{d}: tools are back in public/ but /tools still redirects')
+for r_ in red['toBlog']:
+    if (ROOT / 'public' / r_.lstrip('/')).exists(): fail(f'{r_}: still in public/ but redirected')
+link_re = re.compile(r'''(?:to|href|url)\s*[=:]\s*[{"'`]*(/(?:projects|blog|tools|demos)/[A-Za-z0-9_./-]*)|\]\((/(?:projects|blog|tools|demos)/[^)\s#?]*)''')
+scan2 = [f for f in (ROOT / 'src').rglob('*') if f.suffix in ('.ts', '.tsx', '.json', '.md') and '_archive' not in f.parts and f.name != 'redirects.json']
+scan2 += [ROOT / 'public/index.html'] + list((ROOT / 'public/demos').glob('*/index.html'))
+for f in scan2:
+    for m in link_re.finditer(f.read_text()):
+        u = (m.group(1) or m.group(2)).rstrip('/')
+        if u.startswith('/demos/') or u.startswith('/tools/') and not u.endswith('.html'):
+            base = '/'.join(u.split('/')[:3])
+        else:
+            base = u
+        if any(base == x or u == x for x in removed) or u.startswith('/tools'):
+            fail(f'{f.relative_to(ROOT)}: links to removed work {u}')
+        elif u.startswith('/projects/') and u.split('/')[2] not in live_slugs:
+            fail(f'{f.relative_to(ROOT)}: links to unknown project {u}')
+        elif u.startswith('/blog/') and u.split('/')[2] not in live_posts:
+            fail(f'{f.relative_to(ROOT)}: links to unknown post {u}')
 
 for w in warns: print('WARN', w)
 for m in fails: print('FAIL', m)

@@ -21,44 +21,36 @@ export const highlightKinds: { kind: HighlightKind; label: string }[] = [
 
 export const highlights: Highlight[] = [
   {
-    date: '2026-12-05',
+    date: '2026-12-20',
+    kind: 'study',
+    title: 'Hand-labelling an LLM email drafter',
+    detail: "The rule validator agreed with my hand labels at Cohen's κ 0.19; a rebuilt drafter passed every rule 24/24 and still lost my blind test 1 to 7.",
+    where: 'Project',
+    url: '/projects/outreach-eval',
+  },
+  {
+    date: '2026-12-20',
     kind: 'shipped',
-    title: 'Cut List Optimiser goes live',
-    detail: 'Free 1D cutting tool for bars and tubes. On 107 letter-return strips it needs 44 bars, equal to the lower bound; first-fit decreasing needs 45.',
-    where: 'yigitc.tech',
-    url: '/tools/cut-list/',
+    title: 'llm-regression-gate v0.1',
+    detail: 'Rules, mutation tests and a kappa report with a bootstrap CI; an lrg CLI, 52 tests, no runtime dependencies. Not yet public.',
+    where: 'Project',
+    url: '/projects/llm-regression-gate',
+  },
+  {
+    date: '2026-12-14',
+    kind: 'code',
+    title: 'Drawing-to-CAD checker on GitHub',
+    detail: 'cad-task-prep grades a STEP model against a dimensioned drawing with geometric checks, PASS or FAIL.',
+    where: 'GitHub',
+    url: 'https://github.com/yigitckk/cad-task-prep',
   },
   {
     date: '2026-12-05',
     kind: 'code',
-    title: 'Five study repositories made public',
-    detail: 'cut-stock-1d, letter-nesting, des-capacity, niche-topsis and x402-paid-tool, each with the data and scripts behind its write-up.',
+    title: 'An API that AI agents pay per call',
+    detail: 'x402-paid-tool: a TOPSIS ranking endpoint behind HTTP 402 payments, testnet only; replayed and tampered payments are rejected.',
     where: 'GitHub',
-    url: 'https://github.com/yigitckk?tab=repositories',
-  },
-  {
-    date: '2026-12-05',
-    kind: 'writing',
-    title: 'Cutting bars to length: FFD vs column generation vs ALNS',
-    detail: '75 public instances: first-fit decreasing reaches the optimum on 18, column generation on 28, ALNS on 32.',
-    where: 'Case study',
-    url: '/blog/cutting-stock-ffd-vs-column-generation',
-  },
-  {
-    date: '2026-12-04',
-    kind: 'shipped',
-    title: 'Sheet Nesting tool goes live',
-    detail: 'True-shape DXF nesting in the browser for sign and laser shops. 109 real letter faces: 4 sheets by hand, 2 nested.',
-    where: 'yigitc.tech',
-    url: '/tools/sheet-nesting/',
-  },
-  {
-    date: '2026-12-04',
-    kind: 'writing',
-    title: 'Discrete-event simulation: when does a second machine pay off?',
-    detail: 'A CNC router 85% busy ships 7.6% of jobs late; a leased second router pays once a late job costs more than about $270.',
-    where: 'Simulation study',
-    url: '/blog/discrete-event-simulation-second-machine',
+    url: 'https://github.com/yigitckk/x402-paid-tool',
   },
   {
     date: '2026-12-03',
@@ -67,38 +59,6 @@ export const highlights: Highlight[] = [
     detail: 'A small RAG ablation on 300 SQuAD questions: 512-word chunks drop dense retrieval from 87% to 48%.',
     where: 'Ablation',
     url: '/blog/chunk-size-vs-retrieval-quality',
-  },
-  {
-    date: '2026-10-29',
-    kind: 'writing',
-    title: 'Forecasting a part that moves twice a year',
-    detail: '2,674 real spare-part series: choosing the method per part cuts error 16.6% against an ERP-style average.',
-    where: 'Audit write-up',
-    url: '/blog/forecasting-a-part-that-moves-twice-a-year',
-  },
-  {
-    date: '2026-10-27',
-    kind: 'shipped',
-    title: 'Signage CAD → fabrication pipeline in production use',
-    detail: 'One spec file drives CAD, cut DXF, a technical PDF and renders behind QA gates; first runs on new job types found 9 and then 8 real bugs.',
-    where: 'Project',
-    url: '/projects/signage-cad-fabrication-pipeline',
-  },
-  {
-    date: '2026-10-27',
-    kind: 'code',
-    title: 'Route, vendor-selection and F1 strategy studies',
-    detail: 'CVRP with OR-Tools (58.0% less driving on a synthetic fleet), AHP + TOPSIS vendor ranking, and 1,070 pit-stop pairs from the 2024 season.',
-    where: 'Projects',
-    url: '/projects',
-  },
-  {
-    date: '2026-06-24',
-    kind: 'code',
-    title: 'Backend foundations: auth service and job queue',
-    detail: 'JWT auth with sessions and revocation, then a PostgreSQL job queue with atomic claims and a dead-letter table, each with a postmortem.',
-    where: 'Postmortems',
-    url: '/blog/job-queue-postmortem',
   },
   {
     date: '2024-10',
@@ -134,14 +94,9 @@ export const highlights: Highlight[] = [
   },
 ];
 
-/** Shown on the home page under "Open source". Descriptions say what the repo proves, not what it is built with. */
+/** Shown on the home page under "Open source". Descriptions say what the repo proves, not what it is built with.
+ *  Only public repos of work still on the site (2026-12-20 pruning); add llm-regression-gate once it is public. */
 export const openSource: { name: string; desc: string; url: string; lang: string }[] = [
   { name: 'x402-paid-tool', desc: 'A TOPSIS API that AI agents pay per call over HTTP 402 (testnet).', url: 'https://github.com/yigitckk/x402-paid-tool', lang: 'Python' },
-  { name: 'intermittent-demand-audit', desc: 'Croston, SBA and TSB against a moving average on 2,674 spare-part series, method chosen per part.', url: 'https://github.com/yigitckk/intermittent-demand-audit', lang: 'Python' },
   { name: 'cad-task-prep', desc: 'Grades a STEP model against a dimensioned drawing with geometric checks, PASS or FAIL.', url: 'https://github.com/yigitckk/cad-task-prep', lang: 'Python' },
-  { name: 'des-capacity', desc: 'SimPy model of a workshop: when a second CNC router pays for itself.', url: 'https://github.com/yigitckk/des-capacity', lang: 'Python' },
-  { name: 'cut-stock-1d', desc: 'FFD vs column generation vs ALNS on 75 BPPLIB instances, with the LP bound.', url: 'https://github.com/yigitckk/cut-stock-1d', lang: 'Python' },
-  { name: 'letter-nesting', desc: 'True-shape nesting of letter parts: a 100-line heuristic against CP-SAT and sparrow.', url: 'https://github.com/yigitckk/letter-nesting', lang: 'Python' },
-  { name: 'vendor-selection-mcdm', desc: 'AHP weights with a consistency check, TOPSIS ranking, for supplier selection.', url: 'https://github.com/yigitckk/vendor-selection-mcdm', lang: 'Python' },
-  { name: 'job-queue', desc: 'PostgreSQL job queue: FOR UPDATE SKIP LOCKED, bounded retries, dead-letter table.', url: 'https://github.com/yigitckk/job-queue', lang: 'Python' },
 ];

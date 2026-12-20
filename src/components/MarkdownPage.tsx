@@ -299,9 +299,6 @@ const MarkdownPage: React.FC = () => {
           <MuiLink component={RouterLink} to="/projects" sx={{ color: theme.palette.primary.main }}>
             Projects
           </MuiLink>
-          <MuiLink href="/tools/sheet-nesting/" sx={{ color: theme.palette.primary.main }}>
-            Sheet nesting tool
-          </MuiLink>
         </Box>
       </Box>
     </Box>

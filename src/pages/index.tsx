@@ -11,7 +11,7 @@ import { HERO, TAGLINE } from '../components/About';
 import Contact from '../components/Contact';
 import Seo, { personJsonLd } from '../components/Seo';
 import { Section, Row, WorkGrid, Pillars, fmtMonth } from '../components/ListBits';
-import { work, selected, pillars, areas } from '../data/build';
+import { selected, pillars, areas } from '../data/build';
 import { highlights, openSource } from '../data/highlights';
 
 declare const require: {
@@ -58,7 +58,7 @@ const HomePage: React.FC = () => {
     <Box>
       <Seo
         title="Yiğit Çelik — AI engineering, ML engineering and agentic development"
-        description={`${TAGLINE} Write-ups with evaluation sets and honest baselines: retrieval (RAG), forecasting, simulation, optimisation and agents.`}
+        description={`${TAGLINE} Write-ups and projects with evaluation sets, honest baselines and human labels: retrieval (RAG), LLM evaluation and agents.`}
         path="/"
         type="profile"
         image="/images/og/home.png"
@@ -77,7 +77,7 @@ const HomePage: React.FC = () => {
         <Pillars pillars={pillars} areas={areas} />
       </Section>
 
-      <Section id="build" title="Things I build" link={{ to: '/projects', label: `See all ${work.length}` }}>
+      <Section id="build" title="Things I build" link={{ to: '/projects', label: 'All projects' }}>
         <WorkGrid items={selected} />
       </Section>
 
