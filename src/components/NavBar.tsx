@@ -1,8 +1,9 @@
-// src/components/NavBar.tsx — floating pill (BRAND_STANDARD §6): monogram + wordmark with a blinking caret on the left,
-// Writing · Projects · Highlights · About, then GitHub / X / LinkedIn / email icons (≥ 900 px) and the theme toggle.
+// src/components/NavBar.tsx — a plain top bar (BRAND_STANDARD §6): the name on the left; Projects · Writing ·
+// Highlights · About; small GitHub / X / LinkedIn / email icons and the theme toggle. Static, in the page flow, no motion.
+// It shares the 720 px column with <main>. Below 600 px the links drop to a second line.
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Box, Typography, IconButton, Tooltip } from '@mui/material';
+import { Box, Typography, IconButton } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import XIcon from '@mui/icons-material/X';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
@@ -11,16 +12,15 @@ import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import { useTheme } from '@mui/material/styles';
 import { CONTACT_EMAIL } from './Contact';
-import Monogram from './Monogram';
 
 interface NavBarProps {
   toggleTheme: () => void;
   themeMode: 'light' | 'dark';
 }
 
-const navItems: { to: string; label: string; hideXs?: boolean }[] = [
-  { to: '/blog', label: 'Writing' },
+const navItems: { to: string; label: string }[] = [
   { to: '/projects', label: 'Projects' },
+  { to: '/blog', label: 'Writing' },
   { to: '/highlights', label: 'Highlights' },
   { to: '/about', label: 'About' },
 ];
@@ -35,111 +35,71 @@ const profiles = [
 const NavBar: React.FC<NavBarProps> = ({ toggleTheme, themeMode }) => {
   const theme = useTheme();
   const location = useLocation();
-  const dark = theme.palette.mode === 'dark';
   const isActive = (to: string) => location.pathname === to || location.pathname.startsWith(`${to}/`);
-  const sep = <Box aria-hidden sx={{ width: '1px', height: 18, backgroundColor: theme.palette.divider, mx: { xs: 0.25, sm: 1 } }} />;
-  const iconSx = { color: theme.palette.text.secondary, '&:hover': { color: theme.palette.text.primary } };
+  const iconSx = { color: theme.palette.text.secondary, p: '6px', '&:hover': { color: theme.palette.text.primary } };
 
   return (
-    <Box
-      component="header"
-      sx={{ position: 'fixed', top: { xs: 8, sm: 14 }, left: 0, right: 0, px: { xs: 1, sm: 2 }, zIndex: theme.zIndex.appBar + 10, pointerEvents: 'none' }}
-    >
+    <Box component="header" sx={{ maxWidth: 720, mx: 'auto', px: { xs: 2.5, sm: 3 }, pt: { xs: 2.5, sm: 4 } }}>
       <Box
         component="nav"
         aria-label="Main"
-        sx={{
-          pointerEvents: 'auto',
-          maxWidth: 800,
-          mx: 'auto',
-          height: { xs: 48, sm: 54 },
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          px: { xs: 1.5, sm: 2 },
-          borderRadius: '999px',
-          border: `1px solid ${theme.palette.divider}`,
-          backgroundColor: dark ? 'rgba(13, 15, 20, 0.72)' : 'rgba(247, 247, 245, 0.8)',
-          backdropFilter: 'blur(14px)',
-          WebkitBackdropFilter: 'blur(14px)',
-        }}
+        sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: 2, rowGap: 1 }}
       >
-        <Box
+        <Typography
           component={Link}
           to="/"
-          aria-label="yigitc.tech home"
+          sx={{ fontWeight: 600, fontSize: '1rem', color: theme.palette.text.primary, textDecoration: 'none', whiteSpace: 'nowrap' }}
+        >
+          Yiğit Çelik
+        </Typography>
+
+        <Box
           sx={{
             display: 'flex',
             alignItems: 'center',
-            textDecoration: 'none',
-            color: theme.palette.text.primary,
-            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-            fontWeight: 600,
-            fontSize: { xs: '1rem', sm: '1.15rem' },
-            letterSpacing: '0.02em',
-            flexShrink: 0,
-            gap: 1,
+            gap: { xs: 2.25, sm: 2.5 },
+            order: { xs: 2, sm: 1 },
+            width: { xs: '100%', sm: 'auto' },
+            ml: { sm: 'auto' },
+            mr: { sm: 1 },
           }}
         >
-          <Monogram size={22} tile={!dark} />
-          <Box component="span" sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center' }}>
-          yigitc
-          <Box
-            component="span"
-            aria-hidden
-            sx={{
-              display: 'inline-block',
-              width: '0.55em',
-              height: '1.05em',
-              ml: '2px',
-              backgroundColor: theme.palette.primary.main,
-              animation: 'navCaret 1.1s steps(1) infinite',
-              '@keyframes navCaret': { '50%': { opacity: 0 } },
-              '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
-            }}
-          />
-          </Box>
-        </Box>
-
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.25, sm: 2.25 } }}>
-          {navItems.map(({ to, label, hideXs }) => (
+          {navItems.map(({ to, label }) => (
             <Typography
               key={to}
               component={Link}
               to={to}
               aria-current={isActive(to) ? 'page' : undefined}
               sx={{
-                display: hideXs ? { xs: 'none', sm: 'inline' } : 'inline',
-                fontSize: { xs: '0.8rem', sm: '0.9rem' },
+                fontSize: '0.9375rem',
                 color: isActive(to) ? theme.palette.text.primary : theme.palette.text.secondary,
+                fontWeight: isActive(to) ? 500 : 400,
                 textDecoration: 'none',
-                transition: 'color .15s ease',
                 '&:hover': { color: theme.palette.text.primary },
               }}
             >
               {label}
             </Typography>
           ))}
-          <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center' }}>
-            {sep}
-            {profiles.map((p) => (
-              <Tooltip key={p.label} title={p.label}>
-                <IconButton
-                  size="small"
-                  component="a"
-                  href={p.href}
-                  target={p.href.startsWith('mailto:') ? undefined : '_blank'}
-                  rel="noopener noreferrer"
-                  aria-label={p.label}
-                  sx={iconSx}
-                >
-                  {p.icon}
-                </IconButton>
-              </Tooltip>
-            ))}
-          </Box>
-          {sep}
-          <IconButton size="small" onClick={toggleTheme} aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} sx={iconSx}>
+        </Box>
+
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.25, sm: 0.5 }, order: { xs: 1, sm: 2 } }}>
+          {profiles.map((p) => (
+            <IconButton
+              key={p.label}
+              size="small"
+              component="a"
+              href={p.href}
+              target={p.href.startsWith('mailto:') ? undefined : '_blank'}
+              rel="noopener noreferrer"
+              aria-label={p.label}
+              title={p.label}
+              sx={iconSx}
+            >
+              {p.icon}
+            </IconButton>
+          ))}
+          <IconButton size="small" onClick={toggleTheme} aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title="Theme" sx={iconSx}>
             {themeMode === 'dark' ? <LightModeOutlinedIcon sx={{ fontSize: 18 }} /> : <DarkModeOutlinedIcon sx={{ fontSize: 18 }} />}
           </IconButton>
         </Box>

@@ -5,13 +5,16 @@
   box-sizing: border-box;
 }
 
-/* First-paint colours before React mounts; public/index.html sets data-theme from the
-   saved choice or prefers-color-scheme. MUI CssBaseline takes over afterwards. */
-:root { color-scheme: dark; --bg: #16181d; --fg: #e9ebee; --thumb: #3a3f4a; }
-:root[data-theme='light'] { color-scheme: light; --bg: #f7f7f5; --fg: #16181d; --thumb: #c3c7cd; }
+/* First-paint colours before React mounts; public/index.html sets data-theme (light unless the visitor chose dark).
+   MUI CssBaseline takes over afterwards. Inter is self-hosted (@font-face in public/index.html). */
+:root { color-scheme: light; --bg: #f7f7f5; --fg: #16181d; --thumb: #c3c7cd; }
+:root[data-theme='dark'] { color-scheme: dark; --bg: #16181d; --fg: #e9ebee; --thumb: #3a3f4a; }
 
 body {
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
   background-color: var(--bg);
   color: var(--fg);
   overflow-x: hidden;

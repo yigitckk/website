@@ -31,6 +31,8 @@ export interface WorkItem {
   repo?: string; // github.com/yigitckk/<repo>
   stars?: number;
   tags?: string[];
+  /** The project's own microsite. Unset until the site exists; the card and project page then show "Project site →". */
+  site?: string;
 }
 
 export const STARS_CHECKED = '2026-12-20'; // all public repos had 0 stars on this date
@@ -50,6 +52,7 @@ const fromProject = (slug: string, cat: FilterKey, over: Partial<WorkItem> = {})
     cover: p.cover,
     repo: gh ? gh.url.split('/').pop() : undefined,
     tags: p.tags,
+    site: (p as { site?: string }).site,
     ...over,
   };
 };
@@ -100,25 +103,22 @@ export const work: WorkItem[] = [
 export const SELECTED = work.map((w) => w.key);
 export const selected: WorkItem[] = SELECTED.map((k) => work.find((w) => w.key === k)!);
 
-/** What I work on: the three pillars (home + /about). */
+/** What I work on: the three pillars. Home shows only the names, as one line under the hero; /about shows the lines. */
 export const pillars: { name: string; line: string }[] = [
   { name: 'AI engineering', line: 'LLM applications, retrieval, evaluation, and tools and protocols such as MCP.' },
   { name: 'ML engineering', line: 'Models and forecasting, from training to serving and monitoring.' },
   { name: 'Agentic development', line: 'Agents and multi-agent systems, with approvals and safety built in.' },
 ];
 
-/** A study map condensed from an AI/ML curriculum. It lists where I build and study, not claimed expertise. */
-export const areas: string[] = [
-  'Maths for ML',
-  'ML fundamentals',
-  'Deep learning',
-  'Computer vision',
-  'NLP and transformers',
-  'LLM engineering',
-  'Generative and multimodal models',
-  'Tools and protocols (MCP)',
-  'Agents and multi-agent systems',
-  'Production, evaluation and safety',
+/** Home "Libraries": packages I maintain. Only llm-regression-gate, marked coming soon until it is public (owner's call,
+ *  2026-12-21; BRAND_STANDARD §1). Hide the section by emptying the list. */
+export const libraries: { name: string; line: string; url: string; status: string }[] = [
+  {
+    name: 'llm-regression-gate',
+    line: 'Regression gates for LLM outputs: rules, mutation tests and a kappa report with a bootstrap CI. 52 tests, no runtime dependencies.',
+    url: '/projects/llm-regression-gate',
+    status: 'coming soon',
+  },
 ];
 
 /** Posts taken off the blog (files in src/blog/_archive/). Old links redirect to /blog. */

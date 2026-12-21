@@ -1,6 +1,6 @@
 # yigitc.tech — Brand & UX quality standard
 
-Binding for the React site and `public/demos/*` (and `public/tools/*` if a tool ever returns). Version 2026-12-20 (repositioning: AI engineering, ML engineering and agentic development; one calm home; /projects with designed covers; content pruned to AI/ML/agent work; /direction, /agenda, /now, /ideas and the audit offer retired).
+Binding for the React site and `public/demos/*` (and `public/tools/*` if a tool ever returns). Version 2026-12-21 (plain profile: one sans, light by default, plain nav and footer without motion, simpler home; before that 2026-12-20: repositioning to AI engineering, ML engineering and agentic development, content pruned to AI/ML/agent work, /direction, /agenda, /now, /ideas and the audit offer retired).
 Turkish summary + operations checklist: Obsidian `👑 Sovereign Empire/Marka_ve_Kalite_Standardi_2026-12-05.md`.
 Machine checks: `python3 scripts/check_brand.py` (§12). If this file and the code disagree, fix one of them in the same commit.
 
@@ -32,27 +32,38 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
   the repo root, outside `public/`, so they are kept but not deployed. Every old URL redirects: removed projects, `/tools`
   and the tool pages → `/projects`; archived posts and their demos → `/blog` (`src/data/redirects.json`, read by
   `src/data/build.ts` for React Router `<Navigate>` and by `scripts/postbuild.js` for meta-refresh stubs). /projects has
-  no search or filter pills while the list is this short. Home *Open source* lists only public repos of kept work
-  (x402-paid-tool, cad-task-prep); add llm-regression-gate when it is public. `check_brand.py` fails on links to removed
+  no search or filter pills while the list is this short. Home *Libraries* lists only llm-regression-gate, marked
+  *coming soon* until it is public (owner's call, 2026-12-21; the only allowed use of that phrase, see §2); the public
+  repos (x402-paid-tool, cad-task-prep) are reached through their project cards. `check_brand.py` fails on links to removed
   work. New work must be AI engineering, ML engineering or agentic development to go on the site.
 - **Tagline:** *AI engineering, ML engineering and agentic development, measured.*
   Lives in `src/components/About.tsx` (`TAGLINE`), `src/components/Seo.tsx`, `scripts/postbuild.js` (home meta),
   `public/index.html`, `scripts/og_images.py`. Change all together and re-run `python3 scripts/og_images.py home`.
   `check_brand.py` fails when a copy drifts.
-- **Hero (home, `HERO` in About.tsx):** headline *Building AI systems you can check* + ≤ 50 words: who I am, what I build,
-  how it is measured, Lisbon from February 2027. No adjectives about myself. The current text is a draft marked
-  `// DRAFT: owner to rewrite in own voice`.
-- **What I work on** (home + /about, `pillars` in `src/data/build.ts`): AI engineering (LLM apps, retrieval, evaluation,
-  tools & protocols such as MCP) · ML engineering (models, forecasting, training, serving, monitoring) · Agentic
-  development (agents, multi-agent systems, approvals and safety). Under them a muted *Areas I build and study in* list
-  (`areas`, ~10 items condensed from an AI/ML curriculum). It is a study map, never a claim of expertise.
+- **Hero (home, `HERO` in About.tsx):** headline *Building AI systems you can check* + two short lines (`HERO.lines`,
+  ≤ 50 words together): who I am, what I build and how it is measured; Lisbon from February 2027. No adjectives about
+  myself. The current text is a draft marked `// DRAFT: owner to rewrite in own voice`.
+- **What I work on** (`pillars` in `src/data/build.ts`): AI engineering (LLM apps, retrieval, evaluation, tools &
+  protocols such as MCP) · ML engineering (models, forecasting, training, serving, monitoring) · Agentic development
+  (agents, multi-agent systems, approvals and safety). On the home page only the three names, as ONE muted line under
+  the hero, not a section; /about shows them with their lines. The *Areas I build and study in* list was dropped on
+  2026-12-21 as padding.
 - **About (`/about`, in this order):** short statement (`STATEMENT`, DRAFT-marked) → What I work on → Education and
   experience links (education, experience, certifications, highlights, CV).
-- **Home, in this order (one calm page, cobanov.dev-style):** hero → What I work on → Things I build (all project
-  cards while there are ≤ 6, `SELECTED` in `build.ts`, "All projects" link) → Writing (6 latest technical posts, title + summary + month) → Open source
-  (public repos, one line each) → Highlights (5 latest) → Get in touch. Sections are separated by a 1 px divider, headed
-  by a plain 1 rem label with a muted link on the right.
-- **Nav:** Writing · Projects · Highlights · About. `/tools` and the tool pages were removed on 2026-12-20 and redirect
+- **Home, in this order (one plain page, close to cobanov.dev; owner's call 2026-12-21):**
+  1. hero: one headline, two short lines, the three pillar names as one muted line;
+  2. Things I build: all project cards with covers while there are ≤ 6 (`SELECTED` in `build.ts`, "All projects" link);
+  3. Writing: 6 latest technical posts, title + summary + month;
+  4. Libraries: `libraries` in `build.ts`, today only llm-regression-gate marked *coming soon*; the section hides when
+     the list is empty;
+  5. Highlights: 5 latest;
+  6. Get in touch.
+
+  Sections are separated by a 1 px divider, headed by a plain 1 rem / 600 label with a muted link on the right.
+- **Per-project sites:** each project gets its own microsite, built separately; the main site only links to it. Data
+  field `site?: string` on `WorkItem` (`build.ts`) and `Project` (`projects.json`), unset for now. When set, the card
+  shows *Project site →* under its footer and the project page shows a *Project site →* button before the other links.
+- **Nav:** Projects · Writing · Highlights · About (§6). `/tools` and the tool pages were removed on 2026-12-20 and redirect
   to `/projects`. `/direction`, `/agenda`, `/now` and `/ideas` are retired: React Router and `postbuild.js` redirect them to `/`.
 - **Writing kinds:** technical studies (measured, AI tools allowed while building) vs **Essays & reading notes** (category
   `essays`, written by the owner by hand, no AI drafting — never generate these). Empty blog categories are hidden.
@@ -73,7 +84,8 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
 - **Banned words:** revolutionary, cutting-edge, seamless, AI-powered, sovereign, world-class, leverage, unlock,
   game-changing, next-gen, supercharge. Also avoid unearned adjectives (*expert, passionate, robust* without a test).
 - **Promise only what exists.** Code not public → "available on request". Never "will be published", "coming soon",
-  "stay tuned". A planned item gives a month or no date, and moves to *shipped* with a link when done.
+  "stay tuned". One exception, the owner's call of 2026-12-21: the home *Libraries* row for llm-regression-gate says
+  *coming soon* until the package is public (§1). A planned item gives a month or no date, and moves to *shipped* with a link when done.
 - **Status words (fixed):** `exploring` (thinking; may never happen) · `building` (being made) · `shipped` (published, linked).
 - **Post shape:** problem → approach → measured result → **Limits** (a heading with that word) → onward links.
   Front matter: `title`, ISO `uploadDate` (`YYYY-MM-DD`), `category`, `tags`, `summary` (1–3 sentences, contains the
@@ -83,27 +95,30 @@ Calm Tech's rule survives: information appears when you look for it, nothing sho
 
 ## 3. Typography
 
-Font stack `Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` (system fallback; Inter is not
-self-hosted yet). Monospace (`ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`) **only** for meta: dates,
-"Label →" links, status chips, units, code. Numbers in tables and result cards use `font-variant-numeric: tabular-nums`.
+**One readable sans for everything:** Inter (variable, weights 100–900), **self-hosted** from `public/fonts/`
+(Latin + Latin Extended subsets from Fontsource 5.3.2, so ğ ş ı İ render in Inter; `@font-face` and a preload of the
+Latin file in `public/index.html`). Licence: SIL Open Font License 1.1, which allows bundling and self-hosting; the
+licence text ships next to the files as `public/fonts/OFL-Inter.txt`. Stack
+`Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, so the system sans covers the first paint.
+Monospace (`ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`) **only** for code, package names and star counts;
+dates, meta and links are in the sans. Numbers in tables, dates and result cards use `font-variant-numeric: tabular-nums`.
+
+**Light mode is the default** for every visitor; dark only after the visitor picks it with the toggle (stored as
+`localStorage.themeChoice`). Both themes use the §4 tokens.
 
 | role | desktop | mobile | weight / line-height |
 |---|---|---|---|
-| hero name (h1, home) | 2.5 rem | 1.9 rem | 700 / 1.2, letter-spacing −0.02em |
-| page h1 | 2 rem | 1.6 rem | 700 / 1.2 |
-| tagline | 1.25 rem | 1.1 rem | 500 / 1.45, max 620 px |
-| post h1-in-markdown (h5) | 1.5 rem | 1.5 rem | 700 |
+| hero headline (h1, home) | 2 rem | 1.625 rem | 600 / 1.25, letter-spacing −0.015em |
+| page h1 | 2 rem | 1.6–1.625 rem | 600 / 1.25 |
+| hero lines | 1.0625 rem (17 px) | 1 rem | 400 / 1.6, column ≤ 680 px |
+| body, post body, project body | 1.0625 rem (17 px) | 1 rem (16 px) | 400 / 1.6–1.65, column 680–720 px |
 | post h2 (h6, underlined) | 1.25 rem | 1.25 rem | 600 |
-| post h3 | 1 rem | 1 rem | 600 |
-| body | 1 rem | 0.95 rem | 400 / 1.8 |
-| post body | 0.96 rem | 0.96 rem | 400 / 1.85, column 672–720 px |
-| small / card text | 0.875 rem | 0.875 rem | 400 / 1.65 |
-| meta, caption | 0.8 rem | 0.8 rem | 400 |
-| section label | 0.75 rem overline | same | 700, letter-spacing 2 px, `muted` |
-| tool h1 / step label | 26 px / 13 px caps | 22 px / 13 px | 700 / 600, letter-spacing .06em |
-| tool result number | 22 px | 22 px | 700 tabular |
+| section label / project h2 | 1 rem / 1.125 rem | same | 600 |
+| row title, card title | 1 rem | 1 rem | 500 / 600, line-height 1.5 |
+| row and card line (muted) | 0.9375 rem | 0.9375 rem | 400 / 1.6 |
+| meta (dates, card footer, nav links) | 0.8125–0.9375 rem | same | 400 |
 
-One h1 per page. Headings never skip a level. No all-caps except section labels.
+One h1 per page. Headings never skip a level. No all-caps, no overline labels.
 
 ## 4. Colour tokens
 
@@ -142,7 +157,7 @@ focus ring) ≥ 3:1; `series-2` never carries text. React theme = `src/App.tsx`;
 - 8 px grid (MUI `spacing(1)` = 8 px). Card padding 16 px (12 px mobile); gap between items in a card 8–12 px; between page
   sections 48–64 px.
 - Widths: site container and reading column 720 px (posts render at ~672 px inside it); tool pages 1120 px; demo iframes are fluid at the post width.
-- Breakpoints: mobile ≤ 600 px (MUI `sm`), tool layout collapses at 760 px. Test at **390 px** and **1366 px**.
+- Breakpoints: mobile ≤ 600 px (MUI `sm`), tool layout collapses at 760 px. Test at **390 px** and **1366–1440 px**.
 - Radius: cards 8–10 px, buttons/inputs 7–8 px, chips pill. Borders 1 px. No shadow at rest; hover = border turns `primary`.
 
 ## 6. Site components
@@ -151,11 +166,12 @@ focus ring) ≥ 3:1; `series-2` never carries text. React theme = `src/App.tsx`;
 - **Row:** title + one muted line (1 line desktop, 2 mobile) + right-aligned date or tag. Used for writing, open source,
   highlights. No cards. (`Row` in `src/components/ListBits.tsx`.)
 - **Project card** (`WorkCard` / `WorkGrid` in `ListBits.tsx`, data `src/data/build.ts`): no box — the cover is the visual.
-  - 16:9 cover, 12 px radius, 1 px `line` border (hover: border turns `muted`, image scales 1.5 %, off under reduced motion).
-  - Title 0.98 rem / 600; on the right the GitHub star count (`★ n`, mono 0.78 rem) only when the repo is public and the
+  - 16:9 cover, 10 px radius, 1 px `line` border (hover: border turns `muted`; no zoom, no lift).
+  - Title 1 rem / 600; on the right the GitHub star count (`★ n`, mono 0.8 rem) only when the repo is public and the
     count is > 0. Counts are typed by hand with `STARS_CHECKED` (a date); never estimated.
   - Description: the item's `line`, ≤ 2 muted lines (clamped), states the measured result.
-  - Footer row, mono 0.74 rem muted: `year · category` left, domain right (`yigitc.tech` or `github.com`).
+  - Footer row, sans 0.8125 rem muted, tabular numbers: `year · category` left, domain right (`yigitc.tech` or `github.com`).
+  - *Project site →* (primary colour) under the footer, only when `site` is set (placeholder, unset today; §1).
   - Grid: 2 columns ≥ 600 px, 1 on mobile; column gap 24 px, row gap 40 px.
 - **/projects** ("Things I have built" + one muted line): list label "All projects" on the left, count on the right,
   then the card grid. Since the 2026-12-20 pruning there are five projects, so no search box and no filter pills; bring
@@ -163,12 +179,14 @@ focus ring) ≥ 3:1; `series-2` never carries text. React theme = `src/App.tsx`;
   only if the list grows past about ten. Card footer category labels: AI & LLM · Agents · Evaluation · Libraries.
 - **CTA:** one primary button per section. E-mail CTAs are `mailto:` with a subject line. No paid-offer cards.
 - **Status chip:** small outlined pill: `exploring` muted · `building` info blue (MUI `secondary`) · `shipped` primary amber.
-- **Nav:** floating pill, max 800 px, fully rounded (999 px), 1 px `line` border, translucent (`rgba(13,15,20,.72)` dark /
-  `rgba(247,247,245,.8)` light) with 14 px backdrop blur. Left: the YÇ monogram + wordmark `yigitc` with the amber block
-  caret (wordmark hidden < 600 px). Then Writing · Projects · Highlights · About; GitHub (yigitckk), X (yigitopt),
-  LinkedIn (yigitck) and email icons ≥ 900 px; theme toggle.
-- **Footer:** Projects · Writing · Highlights · About · Contact, the location line, then the annealing dot field (§10),
-  which is also the page-bottom dot texture. Every post ends with contact + onward links (`MarkdownPage.tsx`).
+- **Nav** (`NavBar.tsx`, since 2026-12-21): a plain bar in the page flow (not fixed, not floating, no blur, no
+  motion), in the same 720 px column as the content. Left: the name *Yiğit Çelik* (sans 1 rem / 600, links home).
+  Right: Projects · Writing · Highlights · About (0.9375 rem, muted; the current page in `fg`), then small icon links
+  for GitHub (yigitckk), X (x.com/yigitopt), LinkedIn (yigitck) and email, and the theme toggle. Below 600 px the icons
+  stay on the name's line and the four links take a second line. No monogram, no caret, no blinking or pulsing light.
+- **Footer** (`SiteFooter.tsx`): a 1 px divider, then Projects · Writing · Highlights · About · Contact and the location
+  line. Nothing else: the annealing dot field was removed on 2026-12-21. Every post ends with contact + onward links
+  (`MarkdownPage.tsx`).
 
 ## 7. Tools and demos
 
@@ -265,11 +283,9 @@ token block from §4; honours `?theme=light|dark`; seeded randomness with the se
 
 - Contrast per §4. Visible focus ring on every interactive element (`:focus-visible`, 2 px `info`).
 - Everything works by keyboard: upload zone opens on Enter/Space, sliders are native `<input type=range>`.
-- `prefers-reduced-motion` turns off transitions and all motion. **Allowed ambient motion, nothing else:** (1) the footer
-  annealing field (`AnnealingField.tsx`: dithered contour dots in `info` blue, simulated-annealing walkers in amber,
-  aria-hidden, ~30 fps, runs only while on screen and while the tab is visible, one still frame under reduced motion,
-  pointer drops a basin); it doubles as the page-bottom dot texture, so no second texture is added; (2) the nav caret
-  blink; (3) the 1.5 % cover zoom on hover (off under reduced motion). No motion in tools, demos or posts beyond what a demo's own controls start.
+- `prefers-reduced-motion` turns off transitions. **No ambient motion on the site** (2026-12-21: the footer annealing
+  field, the nav caret blink and the cover zoom were removed). Hover only changes colours. No motion in tools, demos or
+  posts beyond what a demo's own controls start.
 - Colour is never the only signal: pass/fail also has a word or icon; chart series also differ by dash or label.
 - `lang="en"`, one h1, landmark elements (`header`, `main`/`section`, `footer`), labelled form fields, `title` on iframes.
 - Touch targets ≥ 36 px on mobile; no horizontal scroll at 390 px (wide tables scroll inside an `overflow-x:auto` wrapper).

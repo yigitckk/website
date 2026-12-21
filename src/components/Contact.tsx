@@ -56,15 +56,15 @@ const Contact: React.FC<{ title?: string }> = ({ title = 'Get in touch' }) => {
   );
 
   const rowSx = { display: 'flex', alignItems: 'center', gap: 1.5, py: 1.25 };
-  const name = { fontSize: '0.95rem', color: theme.palette.text.primary, lineHeight: 1.3 };
-  const sub = { fontSize: '0.78rem', color: theme.palette.text.secondary, lineHeight: 1.3 };
+  const name = { fontSize: '1rem', color: theme.palette.text.primary, lineHeight: 1.3 };
+  const sub = { fontSize: '0.8125rem', color: theme.palette.text.secondary, lineHeight: 1.3 };
 
   return (
     <Box component="section" sx={{ width: '100%' }}>
-      <Typography component="h2" sx={{ fontSize: '1rem', fontWeight: 500, mb: 1 }}>
+      <Typography component="h2" sx={{ fontSize: '1rem', fontWeight: 600, mb: 1 }}>
         {title}
       </Typography>
-      <Typography sx={{ color: theme.palette.text.secondary, mb: 2, lineHeight: 1.7, fontSize: '0.95rem', maxWidth: 560 }}>
+      <Typography sx={{ color: theme.palette.text.secondary, mb: 2, lineHeight: 1.6, fontSize: '1rem', maxWidth: 640 }}>
         Email reaches me fastest: a project, a role, a question about something I wrote. Based in Manisa, Türkiye; in Lisbon from February 2027.
       </Typography>
 

@@ -35,6 +35,8 @@ export interface Project {
   gallery: ProjectImage[];
   tags: string[];
   links: ProjectLink[];
+  /** The project's own microsite (built separately). Unset for now; when set, the page shows "Project site →". */
+  site?: string;
   /** Markdown strings rendered as the Problem / Approach / Result sections. */
   sections: {
     problem: string;

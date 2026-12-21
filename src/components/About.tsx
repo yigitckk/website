@@ -7,16 +7,19 @@ import { Box, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import Seo from './Seo';
 import { Section, Row, Pillars } from './ListBits';
-import { pillars, areas } from '../data/build';
+import { pillars } from '../data/build';
 
 export const TAGLINE = 'AI engineering, ML engineering and agentic development, measured.';
 
-/** Home hero: one headline, then who I am and what I build in ≤ 50 words. No adjectives about myself. */
+/** Home hero: one headline, then two short lines (who I am and what I build; where I am). ≤ 50 words, no adjectives
+ *  about myself. The three pillars follow as one muted line (rendered in src/pages/index.tsx). */
 export const HERO = {
   headline: 'Building AI systems you can check',
   // DRAFT: owner to rewrite in own voice
-  intro:
-    "I'm Yiğit Çelik. I build AI and ML systems and AI agents, and I measure them: evaluation sets, honest baselines, regression gates. I study industrial engineering; from February 2027 I'm doing research at NOVA FCT in Lisbon.",
+  lines: [
+    "I'm Yiğit Çelik. I build AI and ML systems and AI agents, and I measure them: evaluation sets, honest baselines, regression gates.",
+    "I study industrial engineering; from February 2027 I'm doing research at NOVA FCT in Lisbon.",
+  ],
 };
 
 // DRAFT: owner to rewrite in own voice
@@ -48,14 +51,14 @@ const About: React.FC = () => {
           About
         </Typography>
         {STATEMENT.map((p) => (
-          <Typography key={p.slice(0, 24)} sx={{ color: theme.palette.text.primary, lineHeight: 1.8, fontSize: { xs: '0.95rem', sm: '1rem' }, maxWidth: 640, mb: 1.5 }}>
+          <Typography key={p.slice(0, 24)} sx={{ color: theme.palette.text.primary, lineHeight: 1.6, fontSize: { xs: '1rem', sm: '1.0625rem' }, maxWidth: 680, mb: 1.5 }}>
             {p}
           </Typography>
         ))}
       </Box>
 
       <Section id="work" title="What I work on">
-        <Pillars pillars={pillars} areas={areas} />
+        <Pillars pillars={pillars} />
       </Section>
 
       <Section id="record" title="Education and experience">

@@ -85,8 +85,7 @@ const Blog: React.FC = () => {
   };
 
   const filterChipSx = (selected: boolean) => ({
-    fontFamily: 'monospace',
-    fontSize: '0.75rem',
+    fontSize: '0.8125rem',
     fontWeight: selected ? 700 : 500,
     cursor: 'pointer',
     backgroundColor: selected ? (theme.palette.mode === 'dark' ? 'rgba(245, 165, 36, 0.12)' : 'rgba(168, 82, 10, 0.08)') : 'transparent',
@@ -170,8 +169,8 @@ const Blog: React.FC = () => {
                     label={new Date(post.uploadDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                     size="small"
                     sx={{
-                      fontFamily: 'monospace',
-                      fontSize: '0.72rem',
+                      fontSize: '0.75rem',
+                      fontVariantNumeric: 'tabular-nums',
                       backgroundColor: 'transparent',
                       border: `1px solid ${theme.palette.divider}`,
                       color: theme.palette.text.secondary,
@@ -193,8 +192,7 @@ const Blog: React.FC = () => {
                       clickable
                       onClick={() => setCategory(post.category as string)}
                       sx={{
-                        fontFamily: 'monospace',
-                        fontSize: '0.68rem',
+                        fontSize: '0.72rem',
                         height: 22,
                         color: theme.palette.primary.main,
                         backgroundColor: theme.palette.mode === 'dark' ? 'rgba(245, 165, 36, 0.10)' : 'rgba(168, 82, 10, 0.07)',

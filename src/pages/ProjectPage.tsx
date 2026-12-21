@@ -1,4 +1,5 @@
-// src/pages/ProjectPage.tsx — blog-style detail page for one project
+// src/pages/ProjectPage.tsx — blog-style detail page for one project. Reading column ≤ 720 px, body 17 px / 1.6,
+// one sans; a "Project site →" link appears first when `site` is set (per-project microsites are built separately).
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -8,7 +9,8 @@ import { useTheme } from '@mui/material/styles';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LaunchIcon from '@mui/icons-material/Launch';
 import Seo from '../components/Seo';
-import { ProjectCard } from '../components/Projects';
+import { WorkGrid } from '../components/ListBits';
+import { work } from '../data/build';
 import { getProject, getCategory, projects, SITE_URL, Project } from '../data/projects';
 
 const SECTION_TITLES: [keyof Project['sections'], string][] = [
@@ -53,19 +55,24 @@ const ProjectPage: React.FC = () => {
   };
 
   const gallery = project.gallery.filter((g) => g.src !== project.cover);
-  const related = projects.filter((p) => p.category === project.category && p.slug !== project.slug).slice(0, 2);
+  const related = projects
+    .filter((p) => p.category === project.category && p.slug !== project.slug)
+    .map((p) => work.find((w) => w.key === p.slug))
+    .filter((w): w is NonNullable<typeof w> => Boolean(w))
+    .slice(0, 2);
 
   const mdSx = {
-    color: theme.palette.text.secondary,
-    lineHeight: 1.8,
-    fontSize: '0.95rem',
-    '& p': { mb: 1.5 },
+    color: theme.palette.text.primary,
+    lineHeight: 1.6,
+    fontSize: { xs: '1rem', sm: '1.0625rem' },
+    maxWidth: 680,
+    '& p': { mb: 1.75 },
     '& ul, & ol': { pl: 3, mb: 1.5 },
     '& li': { mb: 0.5 },
     '& strong': { color: theme.palette.text.primary },
     '& code': {
-      fontFamily: 'monospace',
-      fontSize: '0.85em',
+      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+      fontSize: '0.875em',
       px: 0.5,
       borderRadius: 0.5,
       backgroundColor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
@@ -74,8 +81,7 @@ const ProjectPage: React.FC = () => {
       borderLeft: `3px solid ${theme.palette.primary.main}`,
       pl: 2,
       my: 2,
-      fontStyle: 'italic',
-      fontSize: '0.85rem',
+      color: theme.palette.text.secondary,
     },
     '& a': { color: theme.palette.primary.main },
   } as const;
@@ -95,7 +101,7 @@ const ProjectPage: React.FC = () => {
         component={RouterLink}
         to={cat ? `/projects?category=${cat.slug}` : '/projects'}
         size="small"
-        sx={{ mb: 3, color: theme.palette.text.secondary, fontFamily: 'monospace', fontSize: '0.8rem', '&:hover': { color: theme.palette.primary.main } }}
+        sx={{ mb: 3, px: 0, minWidth: 0, color: theme.palette.text.secondary, fontWeight: 400, fontSize: '0.875rem', '&:hover': { color: theme.palette.text.primary, backgroundColor: 'transparent' } }}
       >
         ← {cat ? cat.label : 'All projects'}
       </Button>
@@ -118,15 +124,15 @@ const ProjectPage: React.FC = () => {
         }}
       />
 
-      <Typography variant="caption" sx={{ color: theme.palette.primary.main, fontFamily: 'monospace', fontWeight: 600 }}>
+      <Typography sx={{ color: theme.palette.text.secondary, fontSize: '0.875rem', fontVariantNumeric: 'tabular-nums' }}>
         {cat?.label}
         {project.status ? ` · ${project.status}` : ''}
         {project.date ? ` · ${project.date.replace(/-/g, '.')}` : ''}
       </Typography>
-      <Typography variant="h4" component="h1" sx={{ fontWeight: 700, fontSize: { xs: '1.5rem', sm: '2rem' }, lineHeight: 1.25, mt: 1, mb: 1.5 }}>
+      <Typography variant="h4" component="h1" sx={{ fontWeight: 600, fontSize: { xs: '1.625rem', sm: '2rem' }, lineHeight: 1.25, letterSpacing: '-0.015em', mt: 1, mb: 1.5 }}>
         {project.title}
       </Typography>
-      <Typography variant="body1" sx={{ color: theme.palette.text.secondary, mb: 2.5, fontSize: '1.05rem' }}>
+      <Typography variant="body1" sx={{ color: theme.palette.text.secondary, mb: 2.5, fontSize: { xs: '1.0625rem', sm: '1.125rem' }, lineHeight: 1.6, maxWidth: 680 }}>
         {project.summary}
       </Typography>
 
@@ -141,8 +147,14 @@ const ProjectPage: React.FC = () => {
         ))}
       </Stack>
 
-      {project.links.length > 0 && (
+      {(project.site || project.links.length > 0) && (
         <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: 4 }}>
+          {/* Placeholder: the project's own microsite. `site` is unset for every project for now. */}
+          {project.site && (
+            <Button href={project.site} target="_blank" rel="noopener" variant="contained" size="small" disableElevation>
+              Project site →
+            </Button>
+          )}
           {project.links.map((l) => {
             const external = l.url.startsWith('http') || l.url.startsWith('/demos/') || l.url.startsWith('/files/') || /\.pdf$/i.test(l.url);
             const icon = l.url.includes('github.com') ? <GitHubIcon sx={{ fontSize: 16 }} /> : <LaunchIcon sx={{ fontSize: 16 }} />;
@@ -161,7 +173,7 @@ const ProjectPage: React.FC = () => {
 
       {SECTION_TITLES.map(([key, label]) => (
         <Box component="section" key={key} sx={{ mb: 4 }}>
-          <Typography variant="overline" component="h2" sx={{ color: theme.palette.text.secondary, letterSpacing: 2, fontWeight: 700, display: 'block', mb: 1 }}>
+          <Typography component="h2" sx={{ color: theme.palette.text.primary, fontSize: '1.125rem', fontWeight: 600, mb: 1 }}>
             {label}
           </Typography>
           <Box sx={mdSx}>
@@ -172,7 +184,7 @@ const ProjectPage: React.FC = () => {
 
       {gallery.length > 0 && (
         <Box component="section" sx={{ mb: 5 }}>
-          <Typography variant="overline" component="h2" sx={{ color: theme.palette.text.secondary, letterSpacing: 2, fontWeight: 700, display: 'block', mb: 1.5 }}>
+          <Typography component="h2" sx={{ color: theme.palette.text.primary, fontSize: '1.125rem', fontWeight: 600, mb: 1.5 }}>
             Gallery
           </Typography>
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: gallery.length > 1 ? '1fr 1fr' : '1fr' }, gap: 2 }}>
@@ -199,7 +211,7 @@ const ProjectPage: React.FC = () => {
         </Box>
       )}
 
-      <Typography variant="body2" sx={{ color: theme.palette.text.secondary, mb: 5 }}>
+      <Typography sx={{ color: theme.palette.text.secondary, fontSize: '1rem', mb: 5 }}>
         A similar problem in your team?{' '}
         <MuiLink href="mailto:yigitcelik798@gmail.com" sx={{ color: theme.palette.primary.main }}>
           Email me
@@ -209,14 +221,10 @@ const ProjectPage: React.FC = () => {
 
       {related.length > 0 && (
         <Box component="section" sx={{ borderTop: `1px solid ${theme.palette.divider}`, pt: 4 }}>
-          <Typography variant="overline" component="h2" sx={{ color: theme.palette.text.secondary, letterSpacing: 2, fontWeight: 700, display: 'block', mb: 1.5 }}>
+          <Typography component="h2" sx={{ color: theme.palette.text.primary, fontSize: '1.125rem', fontWeight: 600, mb: 1.5 }}>
             More in {cat?.label}
           </Typography>
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
-            {related.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
-            ))}
-          </Box>
+          <WorkGrid items={related} />
         </Box>
       )}
     </Box>

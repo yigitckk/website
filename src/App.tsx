@@ -26,25 +26,13 @@ import { HelmetProvider } from 'react-helmet-async';
 import './styles/main.css';
 
 const App: React.FC = () => {
-  // Theme: follow the OS (prefers-color-scheme) until the visitor picks one with the toggle.
-  // An explicit pick is stored under 'themeChoice'. (The old 'themeMode' key was written on
-  // every visit, so it can't tell a real choice from the old dark default — it is ignored.)
-  const systemMode = (): 'light' | 'dark' =>
-    typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  // Theme: light by default (BRAND_STANDARD §3/§4); dark only when the visitor picks it with the toggle.
+  // The pick is stored under 'themeChoice'. (The old 'themeMode' key is ignored.)
   const [choice, setChoice] = useState<'light' | 'dark' | null>(() => {
     const v = typeof window !== 'undefined' ? localStorage.getItem('themeChoice') : null;
     return v === 'light' || v === 'dark' ? v : null;
   });
-  const [system, setSystem] = useState<'light' | 'dark'>(systemMode);
-  const mode: 'light' | 'dark' = choice ?? system;
-
-  useEffect(() => {
-    if (!window.matchMedia) return undefined;
-    const mq = window.matchMedia('(prefers-color-scheme: light)');
-    const onChange = () => setSystem(mq.matches ? 'light' : 'dark');
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
+  const mode: 'light' | 'dark' = choice ?? 'light';
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', mode);
@@ -81,7 +69,10 @@ const App: React.FC = () => {
           divider: mode === 'dark' ? 'rgba(255, 255, 255, 0.10)' : 'rgba(0, 0, 0, 0.10)',
         },
         typography: {
+          // One sans for everything (self-hosted Inter, SIL OFL); mono only for code and numbers. BRAND_STANDARD §3.
           fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+          body1: { fontSize: '1rem', lineHeight: 1.6 },
+          body2: { fontSize: '0.9375rem', lineHeight: 1.6 },
         },
         shape: {
           borderRadius: 8,
@@ -124,7 +115,7 @@ const App: React.FC = () => {
             maxWidth: 720,
             mx: 'auto',
             px: { xs: 2.5, sm: 3 },
-            pt: { xs: '72px', sm: '92px' },
+            pt: { xs: 1, sm: 2 },
             pb: 2,
             minHeight: '100vh',
             backgroundColor: 'transparent',

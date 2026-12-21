@@ -81,8 +81,7 @@ const MarkdownPage: React.FC = () => {
         sx={{
           mb: 3,
           color: theme.palette.text.secondary,
-          fontFamily: 'monospace',
-          fontSize: '0.8rem',
+          fontSize: '0.875rem',
           textTransform: 'none',
           '&:hover': { color: theme.palette.primary.main },
         }}
@@ -134,7 +133,7 @@ const MarkdownPage: React.FC = () => {
                   py: 0.25,
                   borderRadius: 1,
                   fontSize: '0.85em',
-                  fontFamily: 'monospace',
+                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
                 }}
                 {...props}
               >
@@ -165,7 +164,7 @@ const MarkdownPage: React.FC = () => {
               variant="body2"
               // a paragraph holding an image becomes a <div>, so the <figure> isn't nested in a <p>
               component={node?.children?.some((c: any) => c.tagName === 'img') ? 'div' : 'p'}
-              sx={{ fontSize: '0.96rem', lineHeight: 1.85, mb: 2, color: theme.palette.text.primary, overflowWrap: 'anywhere' }}
+              sx={{ fontSize: { xs: '1rem', sm: '1.0625rem' }, lineHeight: 1.65, mb: 2, color: theme.palette.text.primary, overflowWrap: 'anywhere' }}
             >
               {children}
             </Typography>
@@ -248,17 +247,17 @@ const MarkdownPage: React.FC = () => {
             </Box>
           ),
           ul: ({ children }) => (
-            <Box component="ul" sx={{ pl: 3, mb: 2, fontSize: '0.96rem', color: theme.palette.text.primary }}>
+            <Box component="ul" sx={{ pl: 3, mb: 2, fontSize: { xs: '1rem', sm: '1.0625rem' }, color: theme.palette.text.primary }}>
               {children}
             </Box>
           ),
           ol: ({ children }) => (
-            <Box component="ol" sx={{ pl: 3, mb: 2, fontSize: '0.96rem', color: theme.palette.text.primary }}>
+            <Box component="ol" sx={{ pl: 3, mb: 2, fontSize: { xs: '1rem', sm: '1.0625rem' }, color: theme.palette.text.primary }}>
               {children}
             </Box>
           ),
           li: ({ children }) => (
-            <Typography component="li" sx={{ fontSize: '0.96rem', lineHeight: 1.8, mb: 0.5, color: theme.palette.text.primary, overflowWrap: 'anywhere' }}>
+            <Typography component="li" sx={{ fontSize: { xs: '1rem', sm: '1.0625rem' }, lineHeight: 1.65, mb: 0.5, color: theme.palette.text.primary, overflowWrap: 'anywhere' }}>
               {children}
             </Typography>
           ),
@@ -292,7 +291,7 @@ const MarkdownPage: React.FC = () => {
           </MuiLink>
           .
         </Typography>
-        <Box sx={{ display: 'flex', gap: 2.5, flexWrap: 'wrap', fontFamily: 'monospace', fontSize: '0.8rem' }}>
+        <Box sx={{ display: 'flex', gap: 2.5, flexWrap: 'wrap', fontSize: '0.9375rem' }}>
           <MuiLink component={RouterLink} to="/blog" sx={{ color: theme.palette.primary.main }}>
             ← All writing
           </MuiLink>
