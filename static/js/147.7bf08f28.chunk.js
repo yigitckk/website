@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkportfolio_website=self.webpackChunkportfolio_website||[]).push([[147],{2147:(e,s,t)=>{e.exports=t.p+"static/media/user_segmentation_blog.d823ee7984cb24e12e38.md"}}]);

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkportfolio_website=self.webpackChunkportfolio_website||[]).push([[42],{6042:(e,s,i)=>{e.exports=i.p+"static/media/choosing-a-freelance-niche-with-topsis.7d947c7b82c322107f87.md"}}]);

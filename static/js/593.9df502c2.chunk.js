@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkportfolio_website=self.webpackChunkportfolio_website||[]).push([[593],{8593:(e,s,t)=>{e.exports=t.p+"static/media/my-2027-agenda-five-lanes-one-method.d726eb19bd356c26327e.md"}}]);

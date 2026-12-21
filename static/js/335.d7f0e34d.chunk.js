@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkportfolio_website=self.webpackChunkportfolio_website||[]).push([[335],{3335:(e,i,o)=>{e.exports=o.p+"static/media/where-im-heading-operational-problems.a91180714500467a69fb.md"}}]);

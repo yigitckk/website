@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkportfolio_website=self.webpackChunkportfolio_website||[]).push([[423],{7423:(e,c,s)=>{e.exports=s.p+"static/media/lambda.53a8169c926c743c09cc.md"}}]);

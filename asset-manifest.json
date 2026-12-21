@@ -1,10 +1,24 @@
 {
   "files": {
-    "main.css": "/static/css/main.57f23e95.css",
-    "main.js": "/static/js/main.5e6c6175.js",
+    "main.css": "/static/css/main.1211c020.css",
+    "main.js": "/static/js/main.b7a5161b.js",
+    "static/js/599.5f180fd2.chunk.js": "/static/js/599.5f180fd2.chunk.js",
+    "static/js/923.9ae3198b.chunk.js": "/static/js/923.9ae3198b.chunk.js",
+    "static/js/42.5f968670.chunk.js": "/static/js/42.5f968670.chunk.js",
+    "static/js/216.d3440f47.chunk.js": "/static/js/216.d3440f47.chunk.js",
+    "static/js/461.ead79325.chunk.js": "/static/js/461.ead79325.chunk.js",
+    "static/js/513.23064be4.chunk.js": "/static/js/513.23064be4.chunk.js",
+    "static/js/470.0eb57045.chunk.js": "/static/js/470.0eb57045.chunk.js",
+    "static/js/423.ad565c22.chunk.js": "/static/js/423.ad565c22.chunk.js",
+    "static/js/593.9df502c2.chunk.js": "/static/js/593.9df502c2.chunk.js",
+    "static/js/611.0765b764.chunk.js": "/static/js/611.0765b764.chunk.js",
+    "static/js/361.15a34f57.chunk.js": "/static/js/361.15a34f57.chunk.js",
+    "static/js/801.b94de498.chunk.js": "/static/js/801.b94de498.chunk.js",
+    "static/js/147.7bf08f28.chunk.js": "/static/js/147.7bf08f28.chunk.js",
+    "static/js/335.d7f0e34d.chunk.js": "/static/js/335.d7f0e34d.chunk.js",
     "static/media/choosing-a-freelance-niche-with-topsis.md": "/static/media/choosing-a-freelance-niche-with-topsis.7d947c7b82c322107f87.md",
     "static/media/discrete-event-simulation-second-machine.md": "/static/media/discrete-event-simulation-second-machine.84089fce29c76d9132c9.md",
-    "static/media/cutting-stock-ffd-vs-column-generation.md": "/static/media/cutting-stock-ffd-vs-column-generation.494bc4046fcf5e847af3.md",
+    "static/media/cutting-stock-ffd-vs-column-generation.md": "/static/media/cutting-stock-ffd-vs-column-generation.3281dd9ca8ccaadbed64.md",
     "static/media/3d-sign-visualization-what-i-built-so-far.md": "/static/media/3d-sign-visualization-what-i-built-so-far.f92e6507adbec2bc2c13.md",
     "static/media/nesting-letter-parts-heuristic-vs-or-tools.md": "/static/media/nesting-letter-parts-heuristic-vs-or-tools.5a8dd780255bcf664a3b.md",
     "static/media/forecasting-a-part-that-moves-twice-a-year.md": "/static/media/forecasting-a-part-that-moves-twice-a-year.884d1c5d1fe691a0a753.md",
@@ -16,13 +30,13 @@
     "static/media/where-im-heading-operational-problems.md": "/static/media/where-im-heading-operational-problems.a91180714500467a69fb.md",
     "static/media/user_segmentation_blog.md": "/static/media/user_segmentation_blog.d823ee7984cb24e12e38.md",
     "static/media/job-queue-postmortem.md": "/static/media/job-queue-postmortem.b7302e77dedfc2fbef9c.md",
-    "static/media/auth-service-postmortem.md": "/static/media/auth-service-postmortem.7297a6f28d2a356ff50e.md",
     "index.html": "/index.html",
-    "main.57f23e95.css.map": "/static/css/main.57f23e95.css.map",
-    "main.5e6c6175.js.map": "/static/js/main.5e6c6175.js.map"
+    "static/media/auth-service-postmortem.md": "/static/media/auth-service-postmortem.7297a6f28d2a356ff50e.md",
+    "main.1211c020.css.map": "/static/css/main.1211c020.css.map",
+    "main.b7a5161b.js.map": "/static/js/main.b7a5161b.js.map"
   },
   "entrypoints": [
-    "static/css/main.57f23e95.css",
-    "static/js/main.5e6c6175.js"
+    "static/css/main.1211c020.css",
+    "static/js/main.b7a5161b.js"
   ]
 }

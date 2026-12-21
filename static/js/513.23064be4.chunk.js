@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkportfolio_website=self.webpackChunkportfolio_website||[]).push([[513],{8513:(e,t,a)=>{e.exports=a.p+"static/media/forecasting-a-part-that-moves-twice-a-year.884d1c5d1fe691a0a753.md"}}]);
