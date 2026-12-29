@@ -76,7 +76,7 @@ const homeMeta = {
   route: '/',
   title: 'Yiğit Çelik — AI engineering, ML engineering and agentic development',
   description:
-    'AI engineering, ML engineering and agentic development, measured. Write-ups and projects with evaluation sets, honest baselines and human labels: retrieval (RAG), LLM evaluation and agents.',
+    'AI engineering, ML engineering and agentic development, measured.',
   image: '/images/og/home.png',
   type: 'profile',
   jsonLd: person,
@@ -87,7 +87,7 @@ add('/');
 render({
   route: '/projects',
   title: 'Projects — Yiğit Çelik',
-  description: 'Things Yiğit Çelik has built in AI engineering, ML engineering and agentic development: a RAG ablation, an LLM drafter checked against hand labels, a regression-gate package, an API agents pay per call and a drawing-to-CAD checker.',
+  description: 'Things Yiğit Çelik has built in AI engineering, ML engineering and agentic development: an API that agents pay per call.',
   image: '/images/og/projects.png',
   jsonLd: {
     '@context': 'https://schema.org',
@@ -129,7 +129,7 @@ for (const p of projects) {
 render({
   route: '/blog',
   title: 'Writing — Yiğit Çelik',
-  description: 'Measured write-ups on AI engineering: retrieval (RAG), LLM evaluation and agents. Every number comes from a run I executed.',
+  description: 'Write-ups on AI engineering, ML engineering and agents.',
   image: '/images/og/blog.png',
 });
 add('/blog');

@@ -58,7 +58,7 @@ const HomePage: React.FC = () => {
     <Box>
       <Seo
         title="Yiğit Çelik — AI engineering, ML engineering and agentic development"
-        description={`${TAGLINE} Write-ups and projects with evaluation sets, honest baselines and human labels: retrieval (RAG), LLM evaluation and agents.`}
+        description={`${TAGLINE}`}
         path="/"
         type="profile"
         image="/images/og/home.png"

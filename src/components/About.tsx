@@ -17,7 +17,7 @@ export const HERO = {
   headline: 'Building AI systems you can check',
   // DRAFT: owner to rewrite in own voice
   lines: [
-    "I'm Yiğit Çelik. I build AI and ML systems and AI agents, and I measure them: evaluation sets, honest baselines, regression gates.",
+    "I'm Yiğit Çelik. I build AI and ML systems and AI agents.",
     "I study industrial engineering; from February 2027 I'm doing research at NOVA FCT in Lisbon.",
   ],
 };

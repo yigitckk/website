@@ -10,7 +10,7 @@ import { SITE_URL } from '../data/projects';
 import { work } from '../data/build';
 
 const DESCRIPTION =
-  'Things Yiğit Çelik has built in AI engineering, ML engineering and agentic development: a RAG ablation, an LLM drafter checked against hand labels, a regression-gate package, an API agents pay per call and a drawing-to-CAD checker.';
+  'Things Yiğit Çelik has built in AI engineering, ML engineering and agentic development: an API that agents pay per call.';
 
 const ProjectsPage: React.FC = () => {
   const theme = useTheme();

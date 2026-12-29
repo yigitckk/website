@@ -26,19 +26,23 @@
     "/projects/field-service-route-optimizer",
     "/projects/auth-service",
     "/projects/job-queue",
-    "/projects/plotpoint-space"
+    "/projects/plotpoint-space",
+    "/projects/outreach-eval",
+    "/projects/llm-regression-gate"
   ],
   "toBlog": [
     "/demos/des-capacity",
     "/demos/letter-nesting",
     "/demos/negative-tracking",
     "/demos/queueing-sim",
-    "/demos/topsis-niche"
+    "/demos/topsis-niche",
+    "/demos/rag-chunk-size"
   ],
   "archivedPosts": [
     "3d-sign-visualization-what-i-built-so-far",
     "auth-service-postmortem",
     "choosing-a-freelance-niche-with-topsis",
+    "chunk-size-vs-retrieval-quality",
     "cutting-stock-ffd-vs-column-generation",
     "discrete-event-simulation-second-machine",
     "forecasting-a-part-that-moves-twice-a-year",
