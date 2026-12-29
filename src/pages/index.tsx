@@ -1,5 +1,5 @@
 // src/pages/index.tsx — home, one plain page: hero (headline, two lines, the pillars as one line) → things I build →
-// writing → libraries → highlights → get in touch (docs/BRAND_STANDARD.md §1). Layout follows a cobanov.dev-style
+// writing → libraries → get in touch (docs/BRAND_STANDARD.md §1). Layout follows a cobanov.dev-style
 // personal site: plain section labels, a muted "See all" on the right, rows of title + one line + date, no motion.
 // Numbers repeated here must match their source post (BRAND_STANDARD §2).
 import React, { useEffect, useState } from 'react';
@@ -12,7 +12,6 @@ import Contact from '../components/Contact';
 import Seo, { personJsonLd } from '../components/Seo';
 import { Section, Row, WorkGrid, fmtMonth } from '../components/ListBits';
 import { selected, pillars, libraries } from '../data/build';
-import { highlights } from '../data/highlights';
 
 declare const require: {
   context(path: string, deep?: boolean, filter?: RegExp): { keys(): string[]; <T>(id: string): T };
@@ -101,14 +100,6 @@ const HomePage: React.FC = () => {
           </Box>
         </Section>
       )}
-
-      <Section id="highlights" title="Highlights" link={{ to: '/highlights', label: `See all ${highlights.length}` }}>
-        <Box component="ul" sx={{ p: 0, m: 0 }}>
-          {highlights.slice(0, 5).map((h) => (
-            <Row key={h.title} to={h.url} title={h.title} sub={h.where} right={fmtMonth(h.date)} />
-          ))}
-        </Box>
-      </Section>
 
       <Box id="contact" sx={{ py: { xs: 4, sm: 5 }, borderTop: `1px solid ${theme.palette.divider}`, scrollMarginTop: '24px' }}>
         <Contact />

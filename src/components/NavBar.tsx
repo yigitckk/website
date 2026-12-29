@@ -21,7 +21,6 @@ interface NavBarProps {
 const navItems: { to: string; label: string }[] = [
   { to: '/projects', label: 'Projects' },
   { to: '/blog', label: 'Writing' },
-  { to: '/highlights', label: 'Highlights' },
   { to: '/about', label: 'About' },
 ];
 

@@ -18,21 +18,18 @@ export const HERO = {
   // DRAFT: owner to rewrite in own voice
   lines: [
     "I'm Yiğit Çelik. I build AI and ML systems and AI agents.",
-    "I study industrial engineering; from February 2027 I'm doing research at NOVA FCT in Lisbon.",
   ],
 };
 
 // DRAFT: owner to rewrite in own voice
 const STATEMENT = [
   'I build AI and ML systems and AI agents. Each project starts from a question and a metric, gets a small evaluation set and an honest baseline, and ends with a write-up that states its limits.',
-  "I study industrial engineering. From February 2027 I'm doing research at NOVA FCT in Lisbon.",
 ];
 
 const record: { to: string; title: string; sub: string }[] = [
   { to: '/education', title: 'Education', sub: 'Industrial Engineering & Management, Pamukkale University; exchange year at Białystok University of Technology.' },
   { to: '/experience', title: 'Experience', sub: 'Research scholar on a TÜBİTAK 1001 optimisation project, Oct 2024 – Feb 2025.' },
   { to: '/certifications', title: 'Certifications', sub: 'Courses and certificates, with links to the archive.' },
-  { to: '/highlights', title: 'Highlights', sub: 'A sourced record of what I have shipped, written and studied.' },
   { to: 'https://github.com/yigitckk/aboutMe/blob/main/YiğitÇelikcv.pdf', title: 'CV (PDF)', sub: 'On GitHub.' },
 ];
 

@@ -16,7 +16,6 @@ import Blog from './components/Blog';
 import MarkdownPage from './components/MarkdownPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectPage from './pages/ProjectPage';
-import HighlightsPage from './pages/HighlightsPage';
 import AboutPage from './pages/AboutPage';
 import { ARCHIVED_POSTS, REDIRECTS } from './data/build';
 import ScrollToTop from './components/ScrollToTop';
@@ -132,7 +131,6 @@ const App: React.FC = () => {
             <Route path="/blog/:slug" element={<MarkdownPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:slug" element={<ProjectPage />} />
-            <Route path="/highlights" element={<HighlightsPage />} />
             <Route path="/about" element={<AboutPage />} />
             {/* Retired pages, removed work (2026-12-20 pruning) and unpublished posts: old links land somewhere useful
                 instead of a 404. Same list as the postbuild meta-refresh stubs (src/data/redirects.json). */}

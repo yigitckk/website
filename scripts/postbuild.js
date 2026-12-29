@@ -154,13 +154,6 @@ for (const f of fs.readdirSync(blogDir).filter((x) => x.endsWith('.md'))) {
 }
 
 render({
-  route: '/highlights',
-  title: 'Highlights — Yiğit Çelik',
-  description: 'A sourced record of what I have built, written and studied in AI engineering, ML engineering and agentic development. Every entry links to the thing it describes.',
-});
-add('/highlights');
-
-render({
   route: '/education',
   title: 'Education — Yiğit Çelik',
   description: 'Industrial Engineering & Management at Pamukkale University and an exchange year at Białystok University of Technology.',

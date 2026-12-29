@@ -4,7 +4,8 @@
     "/direction",
     "/agenda",
     "/now",
-    "/ideas"
+    "/ideas",
+    "/highlights"
   ],
   "toProjects": [
     "/tools",

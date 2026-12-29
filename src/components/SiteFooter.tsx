@@ -8,7 +8,6 @@ import { useTheme } from '@mui/material/styles';
 const links: { label: string; to: string }[] = [
   { label: 'Projects', to: '/projects' },
   { label: 'Writing', to: '/blog' },
-  { label: 'Highlights', to: '/highlights' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/#contact' },
 ];
