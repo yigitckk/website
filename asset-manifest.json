@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.1211c020.css",
-    "main.js": "/static/js/main.736239ab.js",
+    "main.js": "/static/js/main.70a336ff.js",
     "static/js/599.5f180fd2.chunk.js": "/static/js/599.5f180fd2.chunk.js",
     "static/js/923.9ae3198b.chunk.js": "/static/js/923.9ae3198b.chunk.js",
     "static/js/42.5f968670.chunk.js": "/static/js/42.5f968670.chunk.js",
@@ -34,10 +34,10 @@
     "index.html": "/index.html",
     "static/media/auth-service-postmortem.md": "/static/media/auth-service-postmortem.7297a6f28d2a356ff50e.md",
     "main.1211c020.css.map": "/static/css/main.1211c020.css.map",
-    "main.736239ab.js.map": "/static/js/main.736239ab.js.map"
+    "main.70a336ff.js.map": "/static/js/main.70a336ff.js.map"
   },
   "entrypoints": [
     "static/css/main.1211c020.css",
-    "static/js/main.736239ab.js"
+    "static/js/main.70a336ff.js"
   ]
 }
