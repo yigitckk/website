@@ -38,6 +38,17 @@ export const STARS_CHECKED = '2026-12-20'; // all public repos had 0 stars on th
 
 export const work: WorkItem[] = [
   {
+    key: 'maze-space-searching',
+    title: 'Maze solver: BFS vs DFS',
+    line: 'A Tkinter maze solver and editor from my AI course: breadth-first and depth-first search, shown step by step.',
+    url: 'https://github.com/yigitckk/MazeSpaceSearching',
+    year: '2025',
+    cat: 'ai',
+    cover: '/images/covers/maze-space-searching.webp',
+    repo: 'MazeSpaceSearching',
+    tags: ['search', 'BFS', 'DFS', 'Python'],
+  },
+  {
     key: 'x402-paid-tool',
     title: 'An API that AI agents pay per call',
     line: 'A TOPSIS ranking endpoint behind HTTP 402 (x402) payments, testnet only; replayed and tampered payments are rejected.',
